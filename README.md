@@ -1,8 +1,21 @@
-# (재)안산시부산향우회 회원관리 앱 — 정식 배포(PWA) 준비 폴더 · **v2.0.3**
+# (재)안산시부산향우회 회원관리 앱 — 정식 배포(PWA) 준비 폴더 · **v2.0.4**
 
-이 폴더는 `(재)안산시부산향우회` 회원관리 앱 **정식 버전 v2.0.3**을 **GitHub Pages 같은 `https://` 주소에 올려
+이 폴더는 `(재)안산시부산향우회` 회원관리 앱 **정식 버전 v2.0.4**을 **GitHub Pages 같은 `https://` 주소에 올려
 폰 홈 화면에 앱처럼 설치(PWA)** 할 수 있도록 준비한 배포 세트입니다.
 
+> **v2.0.4 변경 사항 — 하단 흐르는 광고 바(티커) · PC·폰 통합 관리자 페이지**
+> - **하단 흐르는 광고 바(티커 배너) 추가**: 하단 5탭(`홈/회원/행사/소식/관리`) **바로 위**에 고정(높이 32px · 본문 하단 패딩 124px 자동 확보)되고, `./ads.json?t=timestamp`를 network-first로 읽어 **대상 `전체 공통`·`향우회` + 게시 ON + 오늘 날짜가 노출 기간 안**인 광고만 배열 순서대로 흐릅니다. 실패/오프라인이면 `localStorage('moa_club_ads_v1')` 폴백, 둘 다 비면 **완전히 숨김(높이 0 · 기존 화면과 100% 동일)**. 광고에 URL이 있으면 새 창(`target="_blank" rel="noopener noreferrer"`)으로 열리고 `×`로 그 세션 동안만 숨길 수 있습니다. `html.inapp-zoom` 980px 환경에서도 탭 높이를 측정해 자동 정렬됩니다.
+> - **`ads.json` 추가**: `{"version":"1.0","updatedAt":"2026-12-30","speed":20,"ads":[]}` — 빈 상태로 시작합니다(가짜 광고 0건).
+> - **서비스 워커 v2.0.4**: 캐시 `ansan-busan-v2.0.4`, `ads.json`은 **network-first**(항상 최신 광고 → 오프라인일 때만 캐시 폴백).
+> - **🖥️ 통합 광고·관리자 페이지(`admin/index.html`) 추가** — **PC·폰 겸용 반응형**:
+>   - 주소: **https://chanho0223-cmyk.github.io/ansan-busan/admin/** (단일 HTML · 외부 CDN 0건 · 오프라인에서도 열림)
+>   - **최초 접속 시 관리자 비밀번호 설정 잠금 게이트**: 하드코딩된 기본 비밀번호 없음 — 첫 방문자가 4~12자리 비밀번호를 직접 설정 → **SHA-256 해시**로 이 브라우저에만 저장. 잠금 · 재로그인 · 비밀번호 변경 지원.
+>   - **좌측 메뉴(PC ≥900px: 네이비 사이드바 / 폰 <900px: 상단 슬림 헤더 + 하단 고정 4탭 바 `📊 홈 · 📢 광고 · 🚀 배포 · 🔒 잠금`)**: `📊 통합 대시보드`(향우회·파크골프 현황 카드 · 활성 광고 수 · 향우회 라이브 앱 링크 · 파크골프 회원관리 안내 · 라이브 미리보기), `📢 하단 흐르는 광고 관리`(광고 등록/수정/삭제 · 문구/대상 앱/연결 URL(`https://` 자동 보정 · `javascript:`·`data:` 차단)/색상 프리셋(네이비·골드 · 다크레드·흰색 · 딥그린·흰색 · 블랙·노랑 · 직접 선택)/속도(느림 32s · 보통 20s · 빠름 12s)/노출 기간/게시 ON·OFF/▲▼ 순서/복제/실시간 하단 마퀴 미리보기(향우회·파크골프 탭 전환, 마우스 올리면 일시정지)/정직한 클릭 통계 안내), `🚀 전체 회원 배포`(ads.json 다운로드 · 내용 복사 · 불러오기 · 백업 JSON 내보내기/복원 · GitHub 업로드 바로가기).
+>   - **폰(390·360px · 인앱 980px) 대응**: `vpGuard`(`html.inapp-zoom`) 포함, 1열 카드 · 버튼 높이 44px 이상 · 광고 폼 1열 배치.
+>   - **관리자 페이지 바로가기**: 앱의 **[관리 → 백업·설정]** 안(관리자·회장·총무 권한에게만 보이는 카드)에 `🖥️ 통합 광고·관리자 페이지 열기` 링크가 있습니다.
+>   - **모든 회원 폰에 반영하는 방법**: 관리자 페이지 [🚀 전체 회원 배포]에서 **ads.json 다운로드** → **GitHub 업로드 바로가기**(`https://github.com/chanho0223-cmyk/ansan-busan/upload/gh-pages`)에서 그 파일을 업로드 → Commit → 1~2분 뒤 모든 회원 폰 앱에 자동 반영.
+> - **파크골프 앱(`downloads/파크골프_회원관리.html`)에도 같은 광고 바 연동**: 기존 파일 끝에 독립 `<style>/<script>` 블록만 추가(기존 기능·데이터·회칙·디자인 무변경). 온라인일 때 `ads.json`(대상 `전체 공통`·`파크골프`)을, 오프라인일 때 `localStorage('club_ads_shared_v1')`를 읽으며, 광고가 0건이면 완전히 숨겨집니다.
+>
 > **v2.0.3 변경 사항 — 설치 앱(standalone) 980px 축소 버그 수정**
 > - **`vpGuard()`의 `display-mode: standalone` 제외 조건 제거**: 홈 화면 설치 앱(standalone)으로 실행해도 Chrome의 `데스크톱 사이트` 설정이 켜져 있으면 `innerWidth ≈ 980px` PC 폭으로 열려 화면이 작게 축소되던 문제를 보정합니다. 이제 standalone이어도 모바일 기기이고 `innerWidth > 기준폭 × 1.35`이면 `html.inapp-zoom`(zoom = innerWidth ÷ 기준폭, 예: 980/390 ≈ 2.513)이 정상적으로 발동합니다.
 > - 정상 standalone 모바일(360~412px, `innerWidth ≤ 기준폭 × 1.35`)과 실제 PC 데스크톱(1280px+, 모바일 기기 아님)에서는 발동하지 않아 기존 화면과 100% 동일합니다.
@@ -32,8 +45,8 @@
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 앱 본체 (단일 HTML · 외부 CDN/네트워크 의존 0건 · 오프라인 동작 · 아이콘·향우회기 인라인 포함) |
-| `manifest.webmanifest` | 앱 이름·아이콘·테마 색·설치 설정 (version `2.0.3`) |
-| `sw.js` | 오프라인 캐시 서비스 워커 (캐시 `ansan-busan-v2.0.3`, index.html·네비게이션 network-first, 같은 출처 파일만 캐시) |
+| `manifest.webmanifest` | 앱 이름·아이콘·테마 색·설치 설정 (version `2.0.4`) |
+| `sw.js` | 오프라인 캐시 서비스 워커 (캐시 `ansan-busan-v2.0.4`, index.html·네비게이션·ads.json network-first, 같은 출처 파일만 캐시) |
 | `icons/icon-512.png` | 공식 앱 아이콘 (512×512) |
 | `icons/icon-192.png` | 공식 앱 아이콘 (192×192) |
 | `icons/apple-touch-icon.png` | 아이폰 홈 화면 아이콘 (180×180) |
@@ -41,14 +54,20 @@
 | `icons/icon-64.png` | 파비콘용 (인라인 data URL로 index.html에 포함) |
 | `assets/splash-flag.jpg` | 오프닝 3초 스플래시 향우회기 (1080×720 · index.html에 인라인 포함) |
 | `assets/emblem-round.jpg` | 앱 내부 원형 엠블럼 (160×160 · index.html에 인라인 포함) |
+| `ads.json` | 하단 흐르는 광고 데이터 (초기: 빈 상태 `ads: []`) — 관리자 페이지가 내보내는 파일과 같은 형식 |
+| `admin/index.html` | PC·폰 겸용 통합 광고·관리자 페이지 (단일 HTML · 외부 CDN 0건 · 비밀번호 잠금 게이트 · 좌측 사이드바/하단 4탭 반응형) |
 | `README.md` | 이 안내 문서 |
 
-> 참고: `downloads/안산시부산향우회_회원관리.html` 은 같은 앱의 **단일 파일 오프라인 버전 v2.0.3**입니다.
+> 참고: `downloads/안산시부산향우회_회원관리.html` 은 같은 앱의 **단일 파일 오프라인 버전 v2.0.4**입니다.
 > 파일을 더블클릭해 PC·폰에서 바로 열어도 100% 동작합니다. (manifest·sw 등록 코드만 제외)
 
 ## 배포 방법 (GitHub Pages)
 
-- 공개 주소: **https://chanho0223-cmyk.github.io/ansan-busan/** (저장소 `chanho0223-cmyk/ansan-busan`, `gh-pages` 브랜치 루트)
+- 공개 주소
+  - 향우회 앱: **https://chanho0223-cmyk.github.io/ansan-busan/**
+  - PC·폰 통합 광고·관리자 페이지: **https://chanho0223-cmyk.github.io/ansan-busan/admin/**
+  - 광고 데이터 JSON: **https://chanho0223-cmyk.github.io/ansan-busan/ads.json**
+  - (저장소 `chanho0223-cmyk/ansan-busan`, GitHub Pages 소스 = `gh-pages` 브랜치 루트. `main`·`gh-pages` 양쪽에 같은 파일을 커밋·푸시합니다)
 - 이 폴더(`work/ansan-busan-pages/`)의 파일을 `main`·`gh-pages` 양쪽에 커밋·푸시하면 1~2분 뒤 반영됩니다.
   - 소스 수정 후 `python3 work/ansan-busan-src/build.py` 를 실행하면 `index.html`(이 폴더)과 `downloads/안산시부산향우회_회원관리.html`(단일 파일)이 함께 생성됩니다.
 - 폰에서 주소를 연 뒤:
@@ -99,6 +118,8 @@
 
 ## 문의·수정
 
-- 원본 앱 파일: `downloads/안산시부산향우회_회원관리.html` (단일 HTML v2.0.3)
+- 원본 앱 파일: `downloads/안산시부산향우회_회원관리.html` (단일 HTML v2.0.4)
+- 통합 광고·관리자 페이지: `work/ansan-busan-pages/admin/index.html` = `downloads/향우회_파크골프_PC관리자.html` (PC·폰 겸용 단일 HTML)
+- 파크골프 회원관리 앱: `downloads/파크골프_회원관리.html` (하단 흐르는 광고 바 연동)
 - 회칙: `downloads/안산시부산향우회_회칙초안.md` (내용은 정식 회칙 — 파일명은 기존 경로 유지)
 - 앱 안 [회칙 보기]의 내용과 회칙 `.md` 파일은 완전히 동일합니다(빌드 시 그대로 삽입).

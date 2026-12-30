@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 인앱 WebView(viewport 메타 무시 → 980px PC 폭으로 열림) 자동 보정.
+     관리자 페이지는 PC(≥900px) 좌측 사이드바 / 폰(<900px) 상단 헤더 + 하단 4탭 바 레이아웃을
+     html.inapp-zoom · html.is-mobile 클래스로 전환한다. -->
+<script>
+(function(){
+  var de=document.documentElement;
+  function isMobileDevice(){
+    try{
+      var ua=navigator.userAgent||'';
+      var uaMobile=/Android|iPhone|iPad|iPod|KAKAOTALK|NAVER/i.test(ua);
+      var touch=(navigator.maxTouchPoints||0)>0;
+      var sw=(window.screen&&screen.width)||0, sh=(window.screen&&screen.height)||0;
+      var sMin=Math.min(sw||9999, sh||9999);
+      return (uaMobile||touch) && sMin>0 && sMin<=600;
+    }catch(e){ return false; }
+  }
+  function vpGuard(){
+    try{
+      var iw=window.innerWidth||de.clientWidth||0;
+      var ih=window.innerHeight||de.clientHeight||0;
+      var sw=(window.screen&&screen.width)||0, sh=(window.screen&&screen.height)||0;
+      var sMin=Math.min(sw||9999, sh||9999), sMax=Math.max(sw||0, sh||0);
+      var ua=''; try{ ua=navigator.userAgent||''; }catch(e){}
+      var uaPhone=/iPhone|iPod|Android.*Mobile|KAKAOTALK|NAVER/i.test(ua);
+      var mobile=isMobileDevice();
+      var targetW=0;
+      if(mobile && iw>0){
+        var portrait=(ih>=iw);
+        targetW=portrait?sMin:sMax;
+      }else if(uaPhone && iw>=700 && (sw===0 || sMin>600)){
+        targetW=390;
+      }
+      var z=0;
+      if(targetW>0 && iw>0 && iw>targetW*1.35){
+        z=iw/targetW;
+        if(z>3.2) z=3.2;
+      }
+      var on=z>0;
+      de.classList.toggle('inapp-zoom', on);
+      if(on){
+        var zr=Math.round(z*1000)/1000;
+        var vw=iw/z, vh=ih/z;
+        de.style.setProperty('--vp-zoom', String(zr));
+        de.style.setProperty('--vp-w', vw.toFixed(1)+'px');
+        de.style.setProperty('--vp-h', vh.toFixed(1)+'px');
+        de.classList.toggle('vp-narrow', vw<=380.5);
+        de.setAttribute('data-vp-z', String(zr));
+      }else{
+        de.style.removeProperty('--vp-zoom');
+        de.style.removeProperty('--vp-w');
+        de.style.removeProperty('--vp-h');
+        de.classList.remove('vp-narrow');
+        de.setAttribute('data-vp-z', '1');
+      }
+      de.setAttribute('data-vp-iw', String(iw));
+      de.setAttribute('data-vp-sw', String(sw));
+    }catch(e){}
+  }
+  vpGuard();
+  window.addEventListener('resize', vpGuard);
+  window.addEventListener('orientationchange', function(){ setTimeout(vpGuard, 120); });
+  window.addEventListener('pageshow', function(){ vpGuard(); setTimeout(vpGuard, 150); });
+  window.addEventListener('load', vpGuard);
+  document.addEventListener('DOMContentLoaded', vpGuard);
+  window.__vpGuard=vpGuard;
+})();
+</script>
+<title>향우회·파크골프 통합 관리자 (PC·폰)</title>
+<meta name="description" content="(재)안산시부산향우회 · ASC파크골프 지도자4기 통합 관리자 — 하단 흐르는 광고(티커 배너) 관리 · ads.json 배포">
+<meta name="theme-color" content="#0B3C5D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="향우회 통합관리자">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3C5D'/%3E%3Cpath d='M14 24h12l14-9v34l-14-9H14z' fill='%23F5E7CB'/%3E%3Cpath d='M46 24a10 10 0 0 1 0 16' stroke='%23F5E7CB' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy-900:#06273F; --navy:#0B3C5D; --navy-600:#15567E; --navy-100:#E1EDF5; --navy-50:#EEF5FA;
+  --gold:#C8963E; --gold-600:#A27526; --gold-100:#F5E7CB; --gold-50:#FCF7EC;
+  --ink:#0F2130; --ink2:#33495C; --muted:#5E7183; --line:#DBE4EC; --bg:#F1F4F8; --card:#FFFFFF;
+  --red:#BF3A2B; --red-soft:#FBEAE7; --ok:#1D7A55; --ok-soft:#E2F2EA; --amber:#A86400; --amber-soft:#FCF0DC;
+  --shadow:0 1px 2px rgba(9,38,60,.06), 0 8px 22px rgba(9,38,60,.07);
+  --shadow-sm:0 1px 2px rgba(9,38,60,.07), 0 2px 8px rgba(9,38,60,.05);
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;font-size:16px}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;font-size:1rem;line-height:1.5;letter-spacing:-.2px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit;font-size:inherit;border:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;padding:0;letter-spacing:inherit}
+input,select,textarea{font-family:inherit;font-size:1rem;color:var(--ink);letter-spacing:inherit}
+a{color:var(--navy-600)}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid rgba(200,150,62,.65);outline-offset:2px;border-radius:8px}
+
+/* ===== 버튼 ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:800;font-size:.92rem;background:#EEF2F6;color:var(--navy);border:1px solid var(--line);text-decoration:none;cursor:pointer;white-space:nowrap;line-height:1.2}
+.btn:hover{filter:brightness(.98)}
+.btn.primary{background:linear-gradient(180deg,#15567E,#0B3C5D);color:#fff;border-color:#0B3C5D}
+.btn.gold{background:linear-gradient(180deg,#D9A94F,#C8963E);color:#3A2808;border-color:#A27526}
+.btn.danger{background:var(--red-soft);color:var(--red);border-color:#F0C7C1}
+.btn.white{background:#fff;color:var(--navy);border-color:#fff}
+.btn.big{min-height:52px;width:100%;font-size:1rem;border-radius:14px;white-space:normal;text-align:center;padding:6px 14px}
+.btn.sm{min-height:36px;padding:0 10px;font-size:.82rem;border-radius:10px}
+.btn.block{width:100%}
+html.is-mobile .btn{min-height:46px}
+html.is-mobile .btn.big{min-height:54px}
+
+/* ===== 잠금 게이트 ===== */
+.gate{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:calc(18px + env(safe-area-inset-top,0px)) 14px 24px;background:linear-gradient(160deg,#06273F,#0B3C5D 52%,#15567E);overflow-y:auto}
+.gate-card{width:100%;max-width:420px;margin-top:8vh;background:#fff;border-radius:22px;padding:24px 20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+html.is-mobile .gate-card{margin-top:4vh;padding:20px 16px}
+.gate-emoji{width:56px;height:56px;border-radius:16px;background:var(--navy-50);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 10px}
+.gate-t{font-size:1.22rem;font-weight:900;text-align:center;letter-spacing:-.4px}
+.gate-s{font-size:.84rem;color:var(--muted);text-align:center;line-height:1.55;margin:6px 0 16px}
+.err{background:var(--red-soft);color:var(--red);border:1px solid #F0C7C1;border-radius:10px;padding:9px 12px;font-size:.82rem;font-weight:700;margin:8px 0}
+
+/* ===== 앱 셸 ===== */
+.app{display:none}
+.app.on{display:block}
+html.is-desktop .app.on{display:flex;min-height:100vh}
+.sidebar{display:none}
+html.is-desktop .sidebar{display:flex;flex-direction:column;width:256px;flex:0 0 256px;position:fixed;top:0;bottom:0;left:0;background:linear-gradient(180deg,#06273F 0%,#0B3C5D 55%,#0d4568 100%);color:#fff;padding:20px 14px 16px;overflow-y:auto;z-index:40}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:12px}
+.brand-badge{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.brand-t{font-size:1.05rem;font-weight:900}
+.brand-s{font-size:.7rem;color:#BFD6E6;margin-top:1px}
+.side-nav{display:flex;flex-direction:column;gap:6px;flex:1}
+.side-btn{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border-radius:12px;font-size:.94rem;font-weight:800;color:#DCEBF6;text-align:left;width:100%}
+.side-btn:hover{background:rgba(255,255,255,.08)}
+.side-btn.on{background:rgba(255,255,255,.17);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+.side-btn span{font-size:1.1rem}
+.side-foot{border-top:1px solid rgba(255,255,255,.14);padding-top:10px;margin-top:10px}
+.side-note{font-size:.72rem;color:#A9C6DA;line-height:1.5;padding:0 8px 8px}
+.side-btn.ghost{color:#F5E7CB;border:1px solid rgba(245,231,203,.3)}
+.main-wrap{flex:1;min-width:0}
+html.is-desktop .main-wrap{margin-left:256px;padding:26px 30px 44px;max-width:1560px}
+.mobile-header,.mobile-tabs{display:none}
+html.is-mobile .mobile-header{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:55;background:linear-gradient(180deg,#0B3C5D,#0d4568);color:#fff;margin:-12px -12px 10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;min-height:54px;box-shadow:0 2px 10px rgba(6,39,63,.25)}
+.mh-t{font-size:1rem;font-weight:900;letter-spacing:-.3px}
+.mh-lock{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:.84rem;font-weight:800}
+html.is-mobile .main-wrap{padding:12px 12px calc(90px + env(safe-area-inset-bottom,0px))}
+html.is-mobile .mobile-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 14px rgba(9,38,60,.12)}
+.mtab{flex:1;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.74rem;font-weight:800;color:var(--muted);position:relative}
+.mtab .mi{font-size:1.25rem;line-height:1.1}
+.mtab.on{color:var(--navy)}
+.mtab.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+
+/* ===== 공통 ===== */
+.view-head{margin:0 0 14px}
+.view-head h1{font-size:1.45rem;font-weight:900;letter-spacing:-.5px}
+.sub{font-size:.86rem;color:var(--muted);line-height:1.5;margin-top:4px}
+html.is-mobile .view-head h1{font-size:1.2rem}
+html.is-mobile .sub{font-size:.82rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:16px;margin-bottom:14px}
+html.is-mobile .card{padding:14px;border-radius:14px;margin-bottom:12px}
+.card h2{font-size:1.02rem;font-weight:900;margin-bottom:8px;letter-spacing:-.3px}
+.tiny{font-size:.74rem;color:var(--muted);line-height:1.5;margin-top:8px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+html.is-mobile .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+.kpi-n{font-size:1.5rem;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi-l{font-size:.78rem;color:var(--muted);font-weight:700;margin-top:2px}
+.org-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+html.is-mobile .org-grid{grid-template-columns:1fr;gap:10px}
+.org-card{border-radius:var(--r);padding:16px;color:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.org-card.navy{background:linear-gradient(150deg,#0B3C5D,#15567E)}
+.org-card.green{background:linear-gradient(150deg,#0F4A26,#1F7A42)}
+.oc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.oc-emoji{font-size:1.6rem}
+.oc-name{font-size:1.08rem;font-weight:900}
+.oc-ver{font-size:.72rem;color:#FCE9BE;font-weight:800;background:rgba(255,255,255,.16);padding:2px 8px;border-radius:99px}
+.oc-desc{font-size:.84rem;line-height:1.55;color:#DCEBF6}
+.oc-stat{font-size:.86rem;font-weight:800;background:rgba(0,0,0,.2);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.quick-row{display:flex;flex-wrap:wrap;gap:8px}
+html.is-mobile .quick-row .btn{flex:1 1 100%}
+
+/* ===== 미리보기 (실시간 흐르는 광고) ===== */
+.pv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pv-title{font-size:1rem;font-weight:900}
+.pv-tabs{display:inline-flex;background:#E9EFF5;border-radius:12px;padding:3px;gap:2px}
+.pv-tab{min-height:40px;padding:0 14px;border-radius:10px;font-size:.85rem;font-weight:800;color:var(--muted)}
+.pv-tab.on{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+html.is-mobile .pv-tab{min-height:44px;padding:0 8px;flex:1}
+html.is-mobile .pv-tabs{display:flex;width:100%}
+.pv-phone{max-width:390px;margin:0 auto;border-radius:24px;border:6px solid #16293B;background:#F4F6F9;overflow:hidden;box-shadow:0 10px 30px rgba(9,38,60,.18)}
+html.is-mobile .pv-phone{max-width:100%;border-width:4px;border-radius:20px}
+.pv-screen{position:relative;display:flex;flex-direction:column;height:212px;background:#F4F6F9}
+html.is-desktop .pv-screen{height:168px}
+html.is-mobile .pv-screen{height:170px}
+.pv-body{flex:1;min-height:0;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.pv-fake{height:13px;border-radius:7px;background:#E1E8EF}
+.pv-fake.w45{width:45%}
+.pv-fake.w70{width:70%}
+.pv-fake.w60{width:60%}
+.pv-fake.big{height:34px;border-radius:10px;background:#E6EDF3}
+.pv-ticker{position:relative;height:32px;flex:0 0 32px;display:flex;align-items:center;overflow:hidden;background:#0B3C5D;color:#F5E7CB;font-size:.8rem;font-weight:800}
+.pv-ticker .pv-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:pvMarqA var(--pv-dur,20s) linear infinite}
+.pv-ticker:hover .pv-track{animation-play-state:paused}
+.pv-empty{display:none;align-items:center;justify-content:center;width:100%;height:100%;font-size:.72rem;font-weight:700;padding:0 10px;text-align:center;line-height:1.3}
+.pv-ticker.empty .pv-track{display:none}
+.pv-ticker.empty .pv-empty{display:flex}
+.pv-block{display:inline-flex;align-items:center;height:32px}
+.pv-chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;white-space:nowrap;text-decoration:none;color:inherit}
+.pv-sep{display:inline-flex;align-items:center;padding:0 4px;opacity:.75}
+.pv-nav{display:flex;background:#fff;border-top:1px solid var(--line);height:44px;flex:0 0 44px}
+.pv-nav span{flex:1;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.pv-hint{font-size:.76rem;color:var(--muted);text-align:center;padding:8px 0 2px}
+
+/* ===== 광고 관리 ===== */
+.ads-layout{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:14px}
+.ads-side{display:flex;flex-direction:column;min-width:0}
+html.is-mobile .ads-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fl{font-size:.82rem;font-weight:800;color:var(--ink2)}
+.fl em{font-style:normal;color:var(--red);font-size:.74rem;margin-left:4px}
+.inp{width:100%;min-height:46px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;font-size:1rem}
+textarea.inp{resize:vertical;line-height:1.45;min-height:64px}
+.inp:focus{outline:2px solid rgba(200,150,62,.55);outline-offset:1px;border-color:var(--gold)}
+.hint{font-size:.74rem;color:var(--muted)}
+.fld-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.sw{position:relative;cursor:pointer}
+.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw>span{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 10px;border-radius:10px;font-size:.8rem;font-weight:800;border:2px solid transparent;white-space:nowrap}
+.sw input:checked+span{border-color:var(--gold);box-shadow:0 0 0 2px rgba(200,150,62,.35)}
+.sw .sw-custom{background:#fff;color:var(--navy);border:2px dashed #B9C7D4}
+.sw input:checked+.sw-custom{border-style:solid;border-color:var(--gold)}
+html.is-mobile .sw>span{min-height:44px}
+.custom-colors{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap;flex-basis:100%}
+.custom-colors label{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700}
+.custom-colors input[type=color]{width:58px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:2px}
+.switch{position:relative;display:inline-flex;align-items:center;width:56px;height:32px;flex:0 0 auto;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch .slider{position:absolute;inset:0;border-radius:99px;background:#C7D2DC;transition:background .15s}
+.switch .slider::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.switch input:checked+.slider{background:var(--ok)}
+.switch input:checked+.slider::after{transform:translateX(24px)}
+.switch-row{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+.switch-row>div{display:flex;flex-direction:column;gap:2px}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.list-head h2{margin:0}
+.ad-item{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;box-shadow:var(--shadow-sm);margin-bottom:10px}
+.ad-item.off{opacity:.72;background:#FAFBFD}
+.ad-item.editing{border-color:var(--gold);box-shadow:0 0 0 2px rgba(200,150,62,.3)}
+html.is-desktop .ad-item{padding:10px 12px;gap:6px}
+html.is-desktop .ad-swatch{padding:6px 10px}
+html.is-desktop .ad-actions .btn.sm{min-height:36px}
+.ad-top{display:flex;align-items:flex-start;gap:10px}
+.ad-order{flex:0 0 auto;width:28px;height:28px;border-radius:8px;background:var(--navy-50);color:var(--navy);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.82rem}
+.ad-swatch{flex:1;min-width:0;border-radius:10px;padding:8px 12px;font-weight:800;font-size:.9rem;line-height:1.4;word-break:break-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ad-meta{display:flex;flex-wrap:wrap;gap:5px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:99px;background:#EEF2F6;color:var(--ink2)}
+.badge.on{background:var(--ok-soft);color:var(--ok)}
+.badge.off{background:#EEF2F6;color:var(--muted)}
+.badge.warn{background:var(--amber-soft);color:var(--amber)}
+.badge.url{background:var(--navy-50);color:var(--navy-600)}
+.ad-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+html.is-mobile .ad-actions .btn{flex:1 1 auto;min-height:46px;font-size:.86rem;padding:0 8px}
+html.is-mobile .ad-actions .switch{order:-1}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:28px 14px;border:1.5px dashed #C9D5E0;border-radius:14px;color:var(--muted);font-size:.86rem;background:#FAFBFD;line-height:1.5}
+.empty .em{font-size:1.6rem}
+
+/* ===== 배포 ===== */
+.notice{display:flex;gap:8px;background:var(--navy-50);border:1px solid #C9DDEC;color:#123F5C;border-radius:12px;padding:12px 14px;font-size:.86rem;line-height:1.55;margin-bottom:14px}
+.btn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+html.is-mobile .btn-grid{grid-template-columns:1fr}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.code{background:#0F2130;color:#DCEBF6;border-radius:12px;padding:12px;font-size:.76rem;line-height:1.5;overflow:auto;max-height:260px;margin:10px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;word-break:normal}
+.steps{margin:6px 0 12px;padding-left:20px;font-size:.88rem;line-height:1.75}
+
+/* ===== 모달·토스트 ===== */
+.modal{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,27,45,.55)}
+.modal-card{width:100%;max-width:540px;max-height:86vh;overflow:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.modal-card h2{font-size:1.05rem;font-weight:900;margin-bottom:10px}
+.modal-card .m-body{font-size:.88rem;line-height:1.65;color:var(--ink2)}
+.modal-card .m-body b{color:var(--ink)}
+.modal-card .m-body ul{margin:6px 0 0;padding-left:18px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);z-index:300;background:#0A2438;color:#fff;font-size:.86rem;font-weight:700;padding:10px 16px;border-radius:14px;max-width:calc(100vw - 32px);text-align:center;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+html.is-mobile #toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+</style>
+</head>
+<body>
+
+<!-- 잠금 게이트: 최초 방문 = 비밀번호 설정 / 이후 = 비밀번호 입력 -->
+<div class="gate" id="gate" hidden>
+  <div class="gate-card" id="gateCard"></div>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="sidebar" aria-label="관리자 메뉴">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">📢</div>
+      <div>
+        <div class="brand-t">통합 관리자</div>
+        <div class="brand-s">(재)안산시부산향우회 · ASC파크골프</div>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <button type="button" class="side-btn" data-nav="dashboard"><span>📊</span> 통합 대시보드</button>
+      <button type="button" class="side-btn" data-nav="ads"><span>📢</span> 하단 흐르는 광고 관리</button>
+      <button type="button" class="side-btn" data-nav="deploy"><span>🚀</span> 전체 회원 배포</button>
+    </nav>
+    <div class="side-foot">
+      <div class="side-note">광고는 이 브라우저에 즉시 저장됩니다.<br>모든 회원 폰 반영은 [전체 회원 배포]에서 ads.json으로.</div>
+      <button type="button" class="side-btn ghost" data-nav="lock"><span>🔒</span> 잠금 · 비밀번호 변경</button>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="mobile-header">
+      <div class="mh-t">📢 향우회·파크골프 통합 관리자</div>
+      <button type="button" class="mh-lock" data-act="lock-now" aria-label="지금 잠금">🔒 잠금</button>
+    </header>
+    <main class="main" id="main"></main>
+  </div>
+
+  <nav class="mobile-tabs" aria-label="관리자 메뉴">
+    <button type="button" class="mtab" data-nav="dashboard"><span class="mi">📊</span><span>홈</span></button>
+    <button type="button" class="mtab" data-nav="ads"><span class="mi">📢</span><span>광고</span></button>
+    <button type="button" class="mtab" data-nav="deploy"><span class="mi">🚀</span><span>배포</span></button>
+    <button type="button" class="mtab" data-nav="lock"><span class="mi">🔒</span><span>잠금</span></button>
+  </nav>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <div class="m-body" id="modalBody"></div>
+    <button type="button" class="btn primary big" style="margin-top:14px" data-act="modal-close">확인</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   0. 상수 · 상태
+   ============================================================ */
+var LS_AUTH='moa_admin_auth_v1';
+var LS_ADS='moa_admin_ads_v1';
+var LS_CACHE_APP='moa_club_ads_v1';     /* 향우회 앱 오프라인 폴백 캐시 */
+var LS_CACHE_PG='club_ads_shared_v1';   /* 파크골프 앱 로컬 폴백 캐시 */
+var SS_UNLOCK='moa_admin_unlocked_v1';
+var LIVE_ADS_URL='https://chanho0223-cmyk.github.io/ansan-busan/ads.json';
+var GITHUB_UPLOAD=  'https://github.com/chanho0223-cmyk/ansan-busan/upload/gh-pages';
+var APP_URL='https://chanho0223-cmyk.github.io/ansan-busan/';
+var ADMIN_URL='https://chanho0223-cmyk.github.io/ansan-busan/admin/';
+
+var PRESETS={
+  navy:{bg:'#0B3C5D',fg:'#F5E7CB',label:'네이비·골드'},
+  red:{bg:'#7A1220',fg:'#FFFFFF',label:'다크레드·흰색'},
+  green:{bg:'#0F4A26',fg:'#FFFFFF',label:'딥그린·흰색'},
+  black:{bg:'#111111',fg:'#FFD400',label:'블랙·노랑'}
+};
+var TARGET_LABEL={all:'🌐 전체 공통',ansan:'🏛️ 향우회',parkgolf:'⛳ 파크골프'};
+var SPEED_LABEL={32:'느림 32초',20:'보통 20초',12:'빠름 12초'};
+
+var data={version:'1.0',updatedAt:'',speed:20,ads:[]};
+var ui={view:'dashboard',pvTarget:'ansan',editingId:null};
+
+/* ============================================================
+   1. 유틸
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function stamp(){ var d=new Date(); return ''+d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate()); }
+function genId(){ return 'ad_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7); }
+function todayLong(){ var d=new Date(); var w=['일','월','화','수','목','금','토'][d.getDay()]; return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+w+')'; }
+
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast'); if(!t) return;
+  t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove('on'); }, 2600);
+}
+
+/* ---------- SHA-256 (순수 JS — file://·오프라인·비보안 컨텍스트에서도 동작) ---------- */
+function sha256Hex(str){
+  function rr(x,n){ return (x>>>n)|(x<<(32-n)); }
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var bytes=[];
+  var utf8=unescape(encodeURIComponent(String(str)));
+  for(var i=0;i<utf8.length;i++) bytes.push(utf8.charCodeAt(i));
+  var bitLen=utf8.length*8;
+  bytes.push(0x80);
+  while(bytes.length%64!==56) bytes.push(0);
+  var hi=Math.floor(bitLen/0x100000000), lo=bitLen>>>0;
+  bytes.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255);
+  bytes.push((lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+  for(var off=0; off<bytes.length; off+=64){
+    var w=new Array(64);
+    for(i=0;i<16;i++) w[i]=(bytes[off+i*4]<<24)|(bytes[off+i*4+1]<<16)|(bytes[off+i*4+2]<<8)|bytes[off+i*4+3];
+    for(i=16;i<64;i++){
+      var s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3);
+      var s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(i=0;i<64;i++){
+      var S1=rr(e,6)^rr(e,11)^rr(e,25);
+      var ch=(e&f)^((~e)&g);
+      var t1=(h+S1+ch+K[i]+w[i])|0;
+      var S0=rr(a,2)^rr(a,13)^rr(a,22);
+      var maj=(a&b)^(a&c)^(b&c);
+      var t2=(S0+maj)|0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+  }
+  return H.map(function(x){ return ('00000000'+(x>>>0).toString(16)).slice(-8); }).join('');
+}
+
+/* ---------- URL 정리: https:// 자동 보정 · javascript:/data: 차단 ---------- */
+function sanitizeUrl(u){
+  u=String(u==null?'':u).trim();
+  if(!u) return '';
+  u=u.replace(/[\s\u0000-\u001f\u007f]+/g,'');
+  var low=u.toLowerCase();
+  if(/^(javascript|data|vbscript|file|blob):/i.test(low)) return '';
+  if(/^http:\/\//i.test(u)) u='https://'+u.slice(7);
+  if(!/^https:\/\//i.test(u)){
+    if(/^[a-z][a-z0-9+.\-]*:/i.test(u)) return '';
+    u='https://'+u;
+  }
+  try{
+    var x=new URL(u);
+    if(x.protocol!=='https:') return '';
+    if(!x.hostname || x.hostname.indexOf('.')<0) return '';
+    return x.href;
+  }catch(e){ return ''; }
+}
+function safeColor(c,d){
+  c=String(c||'').trim();
+  if(/^#[0-9a-fA-F]{6}$/.test(c)) return c.toUpperCase();
+  if(/^#[0-9a-fA-F]{3}$/.test(c)) return ('#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]).toUpperCase();
+  return d;
+}
+function validDateStr(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s||'')); }
+
+/* ============================================================
+   2. 데이터 (ads.json 구조)
+   ============================================================ */
+function normalizeAd(a){
+  if(!a || typeof a.text!=='string' || !a.text.trim()) return null;
+  var tgt=(a.target==='ansan'||a.target==='parkgolf')?a.target:'all';
+  var sp=Number(a.speed); if([32,20,12].indexOf(sp)<0) sp=20;
+  return {
+    id: String(a.id||genId()),
+    text: String(a.text).trim().slice(0,200),
+    target: tgt,
+    url: sanitizeUrl(a.url),
+    bg: safeColor(a.bg,'#0B3C5D'),
+    fg: safeColor(a.fg,'#F5E7CB'),
+    speed: sp,
+    enabled: a.enabled===true,
+    startDate: validDateStr(a.startDate)?String(a.startDate).slice(0,10):'',
+    endDate: validDateStr(a.endDate)?String(a.endDate).slice(0,10):'',
+    createdAt: String(a.createdAt||''),
+    updatedAt: String(a.updatedAt||'')
+  };
+}
+function normalizeData(j){
+  var out={version:'1.0',updatedAt:String((j&&j.updatedAt)||''),speed:Number(j&&j.speed)||20,ads:[]};
+  var list=(j&&Array.isArray(j.ads))?j.ads:[];
+  list.forEach(function(a){ var n=a?normalizeAd(a):null; if(n) out.ads.push(n); });
+  return out;
+}
+function loadData(){
+  try{
+    var j=JSON.parse(localStorage.getItem(LS_ADS)||'null');
+    if(j && Array.isArray(j.ads)) return normalizeData(j);
+  }catch(e){}
+  return {version:'1.0',updatedAt:'',speed:20,ads:[]};
+}
+function snapshot(){
+  return {version:'1.0', updatedAt:todayISO(), speed:20, ads:data.ads.map(function(a){
+    return {id:a.id,text:a.text,target:a.target,url:a.url,bg:a.bg,fg:a.fg,speed:a.speed,enabled:a.enabled,startDate:a.startDate,endDate:a.endDate,createdAt:a.createdAt,updatedAt:a.updatedAt};
+  })};
+}
+function saveData(){
+  data.updatedAt=todayISO();
+  var s=JSON.stringify(snapshot());
+  try{ localStorage.setItem(LS_ADS, s); }catch(e){}
+  /* 같은 출처의 앱 폴백 캐시에도 같이 저장 */
+  try{ localStorage.setItem(LS_CACHE_APP, s); }catch(e){}
+  try{ localStorage.setItem(LS_CACHE_PG, s); }catch(e){}
+}
+function adsJsonString(){ return JSON.stringify(snapshot(), null, 2); }
+
+function inWindow(a, today){
+  if(a.startDate && today < a.startDate) return false;
+  if(a.endDate && today > a.endDate) return false;
+  return true;
+}
+function targetMatch(a, app){
+  var t=a.target||'all';
+  return t==='all' || t===app;
+}
+function activeAdsFor(app){
+  var today=todayISO();
+  return data.ads.filter(function(a){ return a.enabled===true && targetMatch(a,app) && inWindow(a,today); });
+}
+function activeAll(){
+  var today=todayISO();
+  return data.ads.filter(function(a){ return a.enabled===true && inWindow(a,today); });
+}
+
+/* ============================================================
+   3. 다운로드 · 복사 · 파일 읽기
+   ============================================================ */
+function downloadText(name, text, mime){
+  var blob=new Blob([text], {type:(mime||'application/json')+';charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download=name; a.style.display='none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} try{ a.remove(); }catch(e){} }, 800);
+}
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+  try{ ta.remove(); }catch(e){}
+  return ok;
+}
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function readFileText(file){
+  return new Promise(function(resolve, reject){
+    try{
+      var fr=new FileReader();
+      fr.onload=function(){ resolve(String(fr.result||'')); };
+      fr.onerror=function(){ reject(new Error('read error')); };
+      fr.readAsText(file, 'utf-8');
+    }catch(e){ reject(e); }
+  });
+}
+
+/* ============================================================
+   4. 잠금 게이트 (최초 비밀번호 설정 · 잠금 · 재로그인)
+   ============================================================ */
+function getAuth(){
+  try{
+    var a=JSON.parse(localStorage.getItem(LS_AUTH)||'null');
+    return (a && typeof a.hash==='string' && a.hash.length===64) ? a : null;
+  }catch(e){ return null; }
+}
+function saveAuth(pw){
+  var a={hash:sha256Hex(pw), alg:'SHA-256', setAt:new Date().toISOString()};
+  try{ localStorage.setItem(LS_AUTH, JSON.stringify(a)); }catch(e){}
+  return a;
+}
+function isUnlocked(){ try{ return sessionStorage.getItem(SS_UNLOCK)==='1'; }catch(e){ return false; } }
+function markUnlocked(){ try{ sessionStorage.setItem(SS_UNLOCK,'1'); }catch(e){} }
+
+function showGate(mode){
+  var g=$('gate'), app=$('app');
+  app.hidden=true; app.classList.remove('on');
+  g.hidden=false;
+  var h='';
+  if(mode==='setup'){
+    h='<div class="gate-emoji" aria-hidden="true">🔐</div>'
+     + '<div class="gate-t">관리자 비밀번호 설정</div>'
+     + '<div class="gate-s">처음 방문하셨습니다. 이 관리자 페이지 전용 비밀번호를 <b>4~12자리</b>로 정해 주세요.<br>기본 비밀번호는 없으며, 정한 비밀번호는 <b>SHA-256 해시</b>로 이 브라우저에만 저장됩니다.</div>'
+     + '<label class="fld" for="gatePw1"><span class="fl">새 비밀번호 (4~12자리)</span><input class="inp" id="gatePw1" type="password" maxlength="12" autocomplete="new-password" placeholder="4~12자리"></label>'
+     + '<label class="fld" for="gatePw2"><span class="fl">비밀번호 확인</span><input class="inp" id="gatePw2" type="password" maxlength="12" autocomplete="new-password" placeholder="한 번 더 입력"></label>'
+     + '<div class="err" id="gateErr" hidden></div>'
+     + '<button type="button" class="btn primary big" data-act="gate-setup" id="gateBtn">설정하고 시작하기</button>';
+  }else{
+    h='<div class="gate-emoji" aria-hidden="true">🔒</div>'
+     + '<div class="gate-t">관리자 잠금</div>'
+     + '<div class="gate-s">관리자 비밀번호를 입력하시면 통합 관리자 화면이 열립니다.</div>'
+     + '<label class="fld" for="gatePw"><span class="fl">비밀번호</span><input class="inp" id="gatePw" type="password" maxlength="12" autocomplete="current-password" placeholder="관리자 비밀번호"></label>'
+     + '<div class="err" id="gateErr" hidden></div>'
+     + '<button type="button" class="btn primary big" data-act="gate-login" id="gateBtn">🔓 잠금 풀기</button>';
+  }
+  $('gateCard').innerHTML=h;
+  $('gateCard').setAttribute('data-mode', mode);
+  var first=$('gatePw1')||$('gatePw');
+  if(first){ try{ first.focus(); }catch(e){} }
+  ['gatePw','gatePw1','gatePw2'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('keydown', function(e){
+      if(e.key==='Enter'){
+        e.preventDefault();
+        var b=$('gateBtn'); if(b) b.click();
+      }
+    });
+  });
+}
+function gateErr(msg){
+  var e=$('gateErr'); if(!e){ toast(msg); return; }
+  e.textContent=msg; e.hidden=false;
+}
+function doSetup(){
+  var p1=($('gatePw1')||{}).value||'', p2=($('gatePw2')||{}).value||'';
+  p1=p1.trim(); p2=p2.trim();
+  if(p1.length<4 || p1.length>12){ gateErr('비밀번호는 4~12자리로 정해 주세요.'); return; }
+  if(p1!==p2){ gateErr('두 비밀번호가 같지 않습니다. 다시 확인해 주세요.'); return; }
+  saveAuth(p1);
+  markUnlocked();
+  showApp();
+  toast('관리자 비밀번호를 설정했습니다');
+}
+function doLogin(){
+  var pw=(($('gatePw')||{}).value||'').trim();
+  var a=getAuth();
+  if(!a){ showGate('setup'); return; }
+  if(!pw){ gateErr('비밀번호를 입력해 주세요.'); return; }
+  if(sha256Hex(pw)!==a.hash){ gateErr('비밀번호가 맞지 않습니다. 다시 입력해 주세요.'); return; }
+  markUnlocked();
+  showApp();
+  toast('잠금을 풀었습니다');
+}
+function lockNow(){
+  try{ sessionStorage.removeItem(SS_UNLOCK); }catch(e){}
+  showGate(getAuth()?'login':'setup');
+}
+function changePassword(){
+  var a=getAuth(); if(!a) return;
+  var cur=(($('curPw')||{}).value||'').trim();
+  var n1=(($('newPw1')||{}).value||'').trim();
+  var n2=(($('newPw2')||{}).value||'').trim();
+  var e=$('pwErr');
+  function fail(m){ if(e){ e.textContent=m; e.hidden=false; } toast(m); }
+  if(sha256Hex(cur)!==a.hash){ fail('현재 비밀번호가 맞지 않습니다.'); return; }
+  if(n1.length<4 || n1.length>12){ fail('새 비밀번호는 4~12자리로 정해 주세요.'); return; }
+  if(n1!==n2){ fail('새 비밀번호 두 개가 같지 않습니다.'); return; }
+  saveAuth(n1);
+  if(e) e.hidden=true;
+  toast('비밀번호를 변경했습니다');
+  render();
+}
+
+/* ============================================================
+   5. 마퀴(흐르는 광고) — 미리보기 · 실제 앱과 같은 방식
+   ============================================================ */
+var pvKfEl=null;
+function buildBlock(list, cls){
+  var block=document.createElement('span');
+  block.className=cls+'-block';
+  list.forEach(function(a,i){
+    if(i>0){ var sep=document.createElement('span'); sep.className=cls+'-sep'; sep.textContent='✦'; block.appendChild(sep); }
+    var u=sanitizeUrl(a.url);
+    var el;
+    if(u){ el=document.createElement('a'); el.href=u; el.target='_blank'; el.rel='noopener noreferrer'; }
+    else { el=document.createElement('span'); }
+    el.className=cls+'-chip';
+    el.textContent=a.text;
+    el.style.background=a.bg||'#0B3C5D';
+    el.style.color=a.fg||'#F5E7CB';
+    block.appendChild(el);
+  });
+  return block;
+}
+function paintPreview(){
+  var box=$('pvTicker'), track=$('pvTrack');
+  if(!box || !track) return;
+  var list=activeAdsFor(ui.pvTarget);
+  var tabs=document.querySelectorAll('.pv-tab');
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].classList.toggle('on', tabs[i].getAttribute('data-target')===ui.pvTarget);
+  }
+  var appName=ui.pvTarget==='ansan'?'향우회':'파크골프';
+  var nav=$('pvNav');
+  if(nav) nav.innerHTML = ui.pvTarget==='ansan'
+    ? '<span>🏠 홈</span><span>👥 회원</span><span>📅 행사</span><span>📰 소식</span><span>⚙️ 관리</span>'
+    : '<span>👥 회원</span><span>📅 일정</span><span>📋 게시판</span><span>🖼️ 사진</span><span>⚙️ 관리</span>';
+  track.innerHTML='';
+  if(!list.length){
+    box.classList.add('empty');
+    box.style.background='#E7EDF3';
+    track.style.animationName='none';
+    var e=$('pvEmpty');
+    if(e) e.textContent=appName+'에 표시할 광고가 없습니다 — 광고가 0건이면 앱에서는 이 바가 완전히 숨겨집니다';
+    return;
+  }
+  box.classList.remove('empty');
+  box.style.background=list[0].bg||'#0B3C5D';
+  var block=buildBlock(list,'pv');
+  track.appendChild(block);
+  var w=block.offsetWidth || 1;
+  var vw=box.clientWidth || 360;
+  var copies=Math.max(2, Math.ceil(vw/w)+1);
+  for(var k=1;k<copies;k++) track.appendChild(block.cloneNode(true));
+  var dur=Math.max.apply(null, list.map(function(a){ return Number(a.speed)||20; }));
+  if(!pvKfEl){ pvKfEl=document.createElement('style'); pvKfEl.id='pvKfStyle'; document.head.appendChild(pvKfEl); }
+  pvKfEl.textContent='@keyframes pvMarqA{from{transform:translateX(0)}to{transform:translateX(-'+w+'px)}}';
+  track.style.setProperty('--pv-dur', dur+'s');
+  track.style.animationName='pvMarqA';
+  track.style.animationPlayState='';
+  /* 애니메이션 재시작 */
+  track.style.animation='none';
+  void track.offsetWidth;
+  track.style.animation='';
+  track.style.animationName='pvMarqA';
+  try{ track.getAnimations().forEach(function(a){ a.currentTime=0; }); }catch(e){}
+}
+function previewCardHTML(){
+  return '<div class="card pv-card" id="pvCard">'
+    + '<div class="pv-head"><div class="pv-title">🎬 실시간 하단 흐르는 광고 미리보기</div>'
+    + '<div class="pv-tabs" role="tablist">'
+    + '<button type="button" class="pv-tab" data-act="pv-tab" data-target="ansan">향우회 미리보기</button>'
+    + '<button type="button" class="pv-tab" data-act="pv-tab" data-target="parkgolf">파크골프 미리보기</button>'
+    + '</div></div>'
+    + '<div class="pv-phone"><div class="pv-screen">'
+    + '<div class="pv-body" aria-hidden="true"><div class="pv-fake big"></div><div class="pv-fake w60"></div><div class="pv-fake w45"></div><div class="pv-fake w70"></div><div class="pv-fake w60"></div></div>'
+    + '<div class="pv-ticker" id="pvTicker"><div class="pv-track" id="pvTrack"></div><div class="pv-empty" id="pvEmpty"></div></div>'
+    + '<div class="pv-nav" id="pvNav"></div>'
+    + '</div></div>'
+    + '<div class="pv-hint">↑ 실제 폰 화면 하단 탭바 바로 위에 이렇게 흐릅니다 · 마우스를 올리면 일시정지 · 게시 ON · 오늘 노출 기간 안의 광고만 표시</div>'
+    + '</div>';
+}
+
+/* ============================================================
+   6. 뷰 — 대시보드
+   ============================================================ */
+function dashboardHTML(){
+  var act=activeAll();
+  var nAns=activeAdsFor('ansan').length;
+  var nPg=activeAdsFor('parkgolf').length;
+  var offCount=data.ads.length-act.length;
+  var h='';
+  h+='<div class="view-head"><h1>📊 통합 대시보드</h1><p class="sub">'+todayLong()+' · (재)안산시부산향우회 · ASC파크골프 지도자4기 — 하단 흐르는 광고를 PC·폰 어디서나 한 곳에서 관리합니다.</p></div>';
+  h+='<div class="kpi-row">'
+    + '<div class="kpi"><div class="kpi-n" id="kpiActive">'+act.length+'</div><div class="kpi-l">오늘 게시 중인 광고</div></div>'
+    + '<div class="kpi"><div class="kpi-n" id="kpiTotal">'+data.ads.length+'</div><div class="kpi-l">전체 등록 광고</div></div>'
+    + '<div class="kpi"><div class="kpi-n" id="kpiAns">'+nAns+'</div><div class="kpi-l">🏛️ 향우회 노출</div></div>'
+    + '<div class="kpi"><div class="kpi-n" id="kpiPg">'+nPg+'</div><div class="kpi-l">⛳ 파크골프 노출</div></div>'
+    + '</div>';
+  h+='<div class="org-grid">'
+    + '<div class="org-card navy" id="orgAnsan">'
+    +   '<div class="oc-top"><span class="oc-emoji">🏛️</span><span class="oc-name">(재)안산시부산향우회</span><span class="oc-ver">회원관리 앱 v2.0.4</span></div>'
+    +   '<div class="oc-desc">회원관리 앱 하단 5탭(홈·회원·행사·소식·관리) 바로 위에 광고 바가 흐릅니다. ads.json을 온라인으로 받아 항상 최신 광고를 보여 주고, 오프라인이면 이 기기에 저장된 광고를 씁니다.</div>'
+    +   '<div class="oc-stat"><span>향우회 앱에 노출되는 광고</span><span>'+nAns+'건</span></div>'
+    +   '<a class="btn white" href="'+APP_URL+'" target="_blank" rel="noopener noreferrer" id="linkLiveApp">🏛️ 향우회 라이브 앱 열기 ↗</a>'
+    + '</div>'
+    + '<div class="org-card green" id="orgParkgolf">'
+    +   '<div class="oc-top"><span class="oc-emoji">⛳</span><span class="oc-name">ASC파크골프 지도자4기</span><span class="oc-ver">회원관리 앱</span></div>'
+    +   '<div class="oc-desc">단일 HTML 회원관리 앱 하단 5탭(회원·일정·게시판·사진·관리) 바로 위에 같은 광고 바가 흐릅니다. 광고가 0건이면 바가 완전히 숨겨져 기존 화면과 똑같습니다.</div>'
+    +   '<div class="oc-stat"><span>파크골프 앱에 노출되는 광고</span><span>'+nPg+'건</span></div>'
+    +   '<button type="button" class="btn white" data-act="pg-guide" id="btnPgGuide">⛳ 파크골프 회원관리 안내</button>'
+    + '</div>'
+    + '</div>';
+  h+='<div class="card"><h2>🚀 빠른 이동</h2><div class="quick-row">'
+    + '<button type="button" class="btn primary" data-nav="ads">📢 광고 등록 · 관리하러 가기</button>'
+    + '<button type="button" class="btn gold" data-nav="deploy">📦 전체 회원 배포 (ads.json)</button>'
+    + '</div>'
+    + (data.ads.length? '' : '<div class="tiny">아직 등록된 광고가 없습니다. [📢 광고]에서 첫 광고를 등록하면 아래 미리보기와 앱 하단에 바로 흐릅니다.</div>')
+    + (offCount>0? '<div class="tiny">게시 중지 또는 오늘 노출 기간 밖인 광고가 '+offCount+'건 있습니다 — 앱에는 표시되지 않습니다.</div>' : '')
+    + '</div>';
+  h+=previewCardHTML();
+  return h;
+}
+
+/* ============================================================
+   7. 뷰 — 광고 관리
+   ============================================================ */
+function adRowHTML(a, idx){
+  var today=todayISO();
+  var win=inWindow(a, today);
+  var isOn=a.enabled===true;
+  var badges='';
+  badges+='<span class="badge">'+TARGET_LABEL[a.target||'all']+'</span>';
+  badges+='<span class="badge">⏱ '+SPEED_LABEL[a.speed||20]+'</span>';
+  badges+='<span class="badge '+(isOn?'on':'off')+'">'+(isOn?'게시 중':'게시 중지')+'</span>';
+  if(!win) badges+='<span class="badge warn">오늘 기간 밖</span>';
+  if(a.startDate||a.endDate) badges+='<span class="badge warn">📅 '+(a.startDate||'~')+' ~ '+(a.endDate||'~')+'</span>';
+  if(a.url) badges+='<span class="badge url">🔗 링크 연결</span>';
+  return '<div class="ad-item'+(isOn?'':' off')+((ui.editingId===a.id)?' editing':'')+'" data-id="'+esc(a.id)+'">'
+    + '<div class="ad-top">'
+    +   '<div class="ad-order">'+(idx+1)+'</div>'
+    +   '<div class="ad-swatch" style="background:'+a.bg+';color:'+a.fg+'">'+esc(a.text)+'</div>'
+    + '</div>'
+    + '<div class="ad-meta">'+badges+'</div>'
+    + '<div class="ad-actions">'
+    +   '<label class="switch" title="게시 ON/OFF"><input type="checkbox" data-change="ad-toggle" data-id="'+esc(a.id)+'"'+(isOn?' checked':'')+' aria-label="게시 ON/OFF"><span class="slider"></span></label>'
+    +   '<button type="button" class="btn sm" data-act="ad-up" data-id="'+esc(a.id)+'"'+(idx===0?' disabled':'')+'>▲ 위로</button>'
+    +   '<button type="button" class="btn sm" data-act="ad-down" data-id="'+esc(a.id)+'"'+(idx===data.ads.length-1?' disabled':'')+'>▼ 아래로</button>'
+    +   '<button type="button" class="btn sm" data-act="ad-edit" data-id="'+esc(a.id)+'">✏️ 수정</button>'
+    +   '<button type="button" class="btn sm" data-act="ad-dup" data-id="'+esc(a.id)+'">📋 복제</button>'
+    +   '<button type="button" class="btn sm danger" data-act="ad-del" data-id="'+esc(a.id)+'">🗑️ 삭제</button>'
+    + '</div>'
+    + '</div>';
+}
+function formValuesHTML(){
+  /* 수정 중이면 그 광고 값으로 폼을 채운다 */
+  var a=null;
+  if(ui.editingId){ for(var i=0;i<data.ads.length;i++){ if(data.ads[i].id===ui.editingId){ a=data.ads[i]; break; } } }
+  var preset='navy';
+  if(a){
+    preset='custom';
+    Object.keys(PRESETS).forEach(function(k){ if(PRESETS[k].bg===a.bg && PRESETS[k].fg===a.fg) preset=k; });
+  }
+  var bg=a?a.bg:'#0B3C5D', fg=a?a.fg:'#F5E7CB';
+  function sw(k){
+    var p=PRESETS[k];
+    return '<label class="sw"><input type="radio" name="adPreset" value="'+k+'"'+(preset===k?' checked':'')+'><span style="background:'+p.bg+';color:'+p.fg+'">'+p.label+'</span></label>';
+  }
+  return sw('navy')+sw('red')+sw('green')+sw('black')
+    + '<label class="sw"><input type="radio" name="adPreset" value="custom"'+(preset==='custom'?' checked':'')+'><span class="sw-custom">직접 선택</span></label>'
+    + '<div class="custom-colors" id="customColors"'+(preset==='custom'?'':' hidden')+'>'
+    +   '<label>배경색 <input type="color" id="fBg" value="'+bg+'"></label>'
+    +   '<label>글자색 <input type="color" id="fFg" value="'+fg+'"></label>'
+    + '</div>';
+}
+function adsHTML(){
+  var editing=null;
+  if(ui.editingId){ for(var i=0;i<data.ads.length;i++){ if(data.ads[i].id===ui.editingId){ editing=data.ads[i]; break; } } }
+  var h='';
+  h+='<div class="view-head"><h1>📢 하단 흐르는 광고 관리</h1><p class="sub">앱 하단 탭바 바로 위를 흐르는 티커 배너를 등록·수정합니다. 수정 즉시 이 브라우저에 저장됩니다.</p></div>';
+  h+='<div class="ads-layout">';
+  /* ---- 등록/수정 폼 ---- */
+  h+='<section class="card" id="adFormCard">'
+    + '<h2 id="adFormTitle">'+(editing?'✏️ 광고 수정':'➕ 광고 등록')+'</h2>'
+    + '<label class="fld" for="fText"><span class="fl">광고 문구 <em>*필수</em></span>'
+    +   '<textarea class="inp" id="fText" rows="2" maxlength="200" placeholder="[공지] 오리온시스템 진공포장기 특가 문의 031-...">'+(editing?esc(editing.text):'')+'</textarea></label>'
+    + '<label class="fld" for="fTarget"><span class="fl">대상 앱</span>'
+    +   '<select class="inp" id="fTarget">'
+    +     '<option value="all"'+(editing&&editing.target==='all'?' selected':'')+'>🌐 전체 공통 (향우회 + 파크골프)</option>'
+    +     '<option value="ansan"'+(editing&&editing.target==='ansan'?' selected':'')+'>🏛️ 향우회</option>'
+    +     '<option value="parkgolf"'+(editing&&editing.target==='parkgolf'?' selected':'')+'>⛳ 파크골프</option>'
+    +   '</select></label>'
+    + '<label class="fld" for="fUrl"><span class="fl">연결 URL (선택)</span>'
+    +   '<input class="inp" id="fUrl" type="text" inputmode="url" value="'+(editing?esc(editing.url):'')+'" placeholder="https://... · 주소만 쓰면 https:// 자동 보정">'
+    +   '<span class="hint">javascript: · data: 주소는 차단됩니다. 비워 두면 글자만 흐릅니다.</span></label>'
+    + '<div class="fld"><span class="fl">배경색 · 글자색</span><div class="swatches">'+formValuesHTML()+'</div></div>'
+    + '<label class="fld" for="fSpeed"><span class="fl">흐르는 속도</span>'
+    +   '<select class="inp" id="fSpeed">'
+    +     '<option value="32"'+((editing?editing.speed:20)===32?' selected':'')+'>느림 (32초)</option>'
+    +     '<option value="20"'+((editing?editing.speed:20)===20?' selected':'')+'>보통 (20초)</option>'
+    +     '<option value="12"'+((editing?editing.speed:20)===12?' selected':'')+'>빠름 (12초)</option>'
+    +   '</select></label>'
+    + '<div class="fld-row">'
+    +   '<label class="fld" for="fStart"><span class="fl">노출 시작일 (선택)</span><input class="inp" id="fStart" type="date" value="'+(editing?esc(editing.startDate):'')+'"></label>'
+    +   '<label class="fld" for="fEnd"><span class="fl">노출 종료일 (선택)</span><input class="inp" id="fEnd" type="date" value="'+(editing?esc(editing.endDate):'')+'"></label>'
+    + '</div>'
+    + '<div class="fld switch-row"><div><span class="fl">게시 상태</span><span class="hint">OFF면 앱에 표시되지 않습니다.</span></div>'
+    +   '<label class="switch"><input type="checkbox" id="fEnabled"'+((editing?editing.enabled:true)?' checked':'')+' aria-label="게시 상태"><span class="slider"></span></label></div>'
+    + '<div class="err" id="adErr" hidden></div>'
+    + '<button type="button" class="btn primary big" data-act="ad-save" id="adSaveBtn">'+(editing?'✅ 수정 저장':'➕ 광고 등록')+'</button>'
+    + (editing?'<button type="button" class="btn big" data-act="ad-cancel" id="adCancelBtn" style="margin-top:8px">취소</button>':'')
+    + '</section>';
+  h+='<div class="ads-side">';
+  /* ---- 목록 ---- */
+  h+='<section id="adListCard">'
+    + '<div class="list-head"><h2>📋 등록된 광고 <span id="adCount">('+data.ads.length+'건)</span></h2>'
+    +   '<span class="tiny" style="margin:0">▲▼ 로 순서를 바꿉니다</span></div>';
+  if(!data.ads.length){
+    h+='<div class="empty" id="adEmpty"><div class="em">📢</div><div><b>아직 등록된 광고가 없습니다</b></div><div>왼쪽(폰에서는 위) [광고 등록]에서 첫 광고를 추가하시면<br>아래 미리보기와 앱 하단에 바로 흐릅니다.</div></div>';
+  }else{
+    for(var j=0;j<data.ads.length;j++) h+=adRowHTML(data.ads[j], j);
+  }
+  h+='</section>';
+  h+=previewCardHTML();
+  h+='<div class="card"><h2>📈 클릭 통계 안내</h2>'
+    + '<div class="sub">이 관리자 페이지는 서버 없는 정적(파일) 환경입니다. 광고 클릭 수는 어디에도 저장하지 않으며, <b>가짜 클릭 수를 보여 주지 않습니다</b>. 클릭 집계가 필요해지면 별도 서버·분석 도구 연결이 필요합니다.</div>'
+    + '<div class="tiny">광고를 누르면 연결된 https 주소가 새 창에서 열리고, 앱의 광고 바 × 버튼을 누르면 그 세션 동안만 숨겨집니다.</div>'
+    + '</div>';
+  h+='</div>'; /* ads-side */
+  h+='</div>'; /* ads-layout */
+  return h;
+}
+
+/* ============================================================
+   8. 뷰 — 전체 회원 배포
+   ============================================================ */
+function deployHTML(){
+  var h='';
+  h+='<div class="view-head"><h1>🚀 전체 회원 배포 (ads.json 내보내기)</h1><p class="sub">광고 목록을 ads.json으로 내보내 GitHub ansan-busan 저장소에 올리면 모든 회원 폰에 반영됩니다.</p></div>';
+  h+='<div class="notice"><span>ℹ️</span><div>이 PC에서 수정한 광고는 이 브라우저에 즉시 저장됩니다. 모든 회원 폰에 한꺼번에 띄우려면 내보낸 ads.json 파일을 GitHub ansan-busan 저장소에 업로드하시면 자동 반영됩니다.</div></div>';
+  h+='<div class="card"><h2>1️⃣ ads.json 내보내기 · 불러오기</h2>'
+    + '<div class="btn-grid">'
+    +   '<button type="button" class="btn primary big" data-act="dl-ads" id="btnDlAds">⬇️ ads.json 다운로드</button>'
+    +   '<button type="button" class="btn big" data-act="copy-ads" id="btnCopyAds">📋 ads.json 내용 복사</button>'
+    + '</div>'
+    + '<label class="btn big filebtn" id="btnImportAds">📥 ads.json 불러오기<input type="file" id="adsFileInput" data-change="import-ads" accept=".json,application/json"></label>'
+    + '<pre class="code" id="adsPreview">'+esc(adsJsonString())+'</pre>'
+    + '<div class="tiny">현재 광고 '+data.ads.length+'건 · 마지막 수정 '+(data.updatedAt||'—')+'</div>'
+    + '</div>';
+  h+='<div class="card"><h2>2️⃣ GitHub에 올려 모든 회원 폰에 반영</h2>'
+    + '<ol class="steps">'
+    +   '<li>위에서 <b>[⬇️ ads.json 다운로드]</b>를 누릅니다.</li>'
+    +   '<li>아래 <b>[📤 GitHub 업로드 바로가기]</b>를 누르고, 받은 <b>ads.json</b> 파일을 페이지에 끌어다 놓습니다. (같은 이름의 파일은 덮어씁니다)</li>'
+    +   '<li><b>Commit changes</b>를 누르면 1~2분 뒤 모든 회원 폰의 앱에 자동 반영됩니다. (앱은 ads.json을 항상 최신으로 받아옵니다)</li>'
+    + '</ol>'
+    + '<a class="btn gold big" id="btnGithubUpload" href="'+GITHUB_UPLOAD+'" target="_blank" rel="noopener noreferrer">📤 GitHub 업로드 바로가기 (ansan-busan) ↗</a>'
+    + '<div class="tiny">실제 회원 화면('+esc(APP_URL)+')은 저장소 <b>gh-pages</b> 브랜치에서 제공되므로 업로드 링크도 gh-pages 브랜치로 연결됩니다. (main·gh-pages 두 브랜치에 같은 파일이 있습니다)</div>'
+    + '</div>';
+  h+='<div class="card"><h2>3️⃣ 백업 · 복원</h2>'
+    + '<div class="btn-grid">'
+    +   '<button type="button" class="btn big" data-act="dl-backup" id="btnDlBackup">💾 백업 JSON 내보내기</button>'
+    +   '<label class="btn big filebtn" id="btnRestoreBackup">♻️ 백업 JSON 복원<input type="file" id="backupFileInput" data-change="restore-backup" accept=".json,application/json"></label>'
+    + '</div>'
+    + '<div class="tiny">백업 파일에는 광고 목록·설정만 담깁니다(비밀번호 해시는 포함하지 않습니다). ads.json 파일을 그대로 복원해도 됩니다.</div>'
+    + '</div>';
+  h+='<div class="card"><h2>📡 라이브 주소</h2>'
+    + '<div class="tiny" style="margin-top:0;line-height:1.8">'
+    + '· 향우회 앱: <a href="'+APP_URL+'" target="_blank" rel="noopener noreferrer">'+esc(APP_URL)+'</a><br>'
+    + '· PC·폰 통합 관리자: <a href="'+ADMIN_URL+'" target="_blank" rel="noopener noreferrer">'+esc(ADMIN_URL)+'</a><br>'
+    + '· 광고 데이터 JSON: <a href="'+esc(LIVE_ADS_URL)+'" target="_blank" rel="noopener noreferrer">'+esc(LIVE_ADS_URL)+'</a>'
+    + '</div></div>';
+  return h;
+}
+
+/* ============================================================
+   9. 뷰 — 잠금 · 비밀번호
+   ============================================================ */
+function lockHTML(){
+  var h='';
+  h+='<div class="view-head"><h1>🔒 잠금 · 비밀번호</h1><p class="sub">이 관리자 페이지는 비밀번호로 잠겨 있습니다. 잠금을 풀면 같은 브라우저 탭에서만 유지됩니다.</p></div>';
+  h+='<div class="card"><h2>지금 잠금</h2>'
+    + '<div class="sub">화면을 바로 잠그고 비밀번호 입력을 다시 요구합니다.</div>'
+    + '<button type="button" class="btn primary big" data-act="lock-now" id="btnLockNow" style="margin-top:10px">🔒 지금 잠금하기</button></div>';
+  h+='<div class="card"><h2>비밀번호 변경</h2>'
+    + '<label class="fld" for="curPw"><span class="fl">현재 비밀번호</span><input class="inp" id="curPw" type="password" maxlength="12" autocomplete="current-password"></label>'
+    + '<label class="fld" for="newPw1"><span class="fl">새 비밀번호 (4~12자리)</span><input class="inp" id="newPw1" type="password" maxlength="12" autocomplete="new-password"></label>'
+    + '<label class="fld" for="newPw2"><span class="fl">새 비밀번호 확인</span><input class="inp" id="newPw2" type="password" maxlength="12" autocomplete="new-password"></label>'
+    + '<div class="err" id="pwErr" hidden></div>'
+    + '<button type="button" class="btn big" data-act="pw-change" id="btnPwChange">🔐 비밀번호 변경</button></div>';
+  h+='<div class="card"><h2>보안 안내</h2><div class="sub" style="line-height:1.75">'
+    + '• 기본 비밀번호는 없습니다 — 첫 방문자가 직접 4~12자리로 설정하며, <b>SHA-256 해시</b>로 이 브라우저에만 저장됩니다.<br>'
+    + '• 정한 비밀번호를 잊어버리면 브라우저 저장 데이터를 지우고 다시 설정해야 합니다.<br>'
+    + '• 광고 목록은 이 브라우저의 localStorage에 즉시 저장됩니다.<br>'
+    + '• 이 페이지는 외부 CDN 없이 오프라인에서도 열리는 단일 HTML 파일입니다.'
+    + '</div></div>';
+  return h;
+}
+
+/* ============================================================
+   10. 렌더 · 내비게이션
+   ============================================================ */
+function render(){
+  var main=$('main'); if(!main) return;
+  if(ui.view==='dashboard') main.innerHTML=dashboardHTML();
+  else if(ui.view==='ads') main.innerHTML=adsHTML();
+  else if(ui.view==='deploy') main.innerHTML=deployHTML();
+  else main.innerHTML=lockHTML();
+  var navs=document.querySelectorAll('[data-nav]');
+  for(var i=0;i<navs.length;i++){
+    navs[i].classList.toggle('on', navs[i].getAttribute('data-nav')===ui.view);
+  }
+  if(ui.view==='dashboard' || ui.view==='ads') paintPreview();
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+function setView(v){
+  if(['dashboard','ads','deploy','lock'].indexOf(v)<0) return;
+  ui.view=v;
+  render();
+}
+
+/* ============================================================
+   11. 광고 폼 동작
+   ============================================================ */
+function toggleCustomColors(on){
+  var box=$('customColors'); if(box) box.hidden=!on;
+}
+function readForm(){
+  var presetEl=document.querySelector('input[name="adPreset"]:checked');
+  var pv=presetEl?presetEl.value:'navy';
+  var bg,fg;
+  if(pv==='custom'){
+    bg=safeColor(($('fBg')||{}).value,'#0B3C5D');
+    fg=safeColor(($('fFg')||{}).value,'#F5E7CB');
+  }else{
+    var p=PRESETS[pv]||PRESETS.navy; bg=p.bg; fg=p.fg;
+  }
+  return {
+    text: String(($('fText')||{}).value||'').trim(),
+    target: ($('fTarget')||{}).value||'all',
+    urlRaw: String(($('fUrl')||{}).value||'').trim(),
+    bg: bg, fg: fg,
+    speed: Number(($('fSpeed')||{}).value)||20,
+    startDate: ($('fStart')||{}).value||'',
+    endDate: ($('fEnd')||{}).value||'',
+    enabled: !!($('fEnabled')||{}).checked
+  };
+}
+function formError(msg){
+  var e=$('adErr'); if(e){ e.textContent=msg; e.hidden=false; }
+  toast(msg);
+}
+function saveAd(){
+  var f=readForm();
+  if(!f.text){ formError('광고 문구를 입력해 주세요.'); return; }
+  if(f.text.length>200){ formError('광고 문구는 200자까지 입력할 수 있습니다.'); return; }
+  var url='';
+  if(f.urlRaw){
+    url=sanitizeUrl(f.urlRaw);
+    if(!url){ formError('연결 URL은 https:// 주소만 사용할 수 있습니다. (javascript:·data: 차단)'); return; }
+  }
+  if(f.startDate && !validDateStr(f.startDate)){ formError('시작일 형식을 확인해 주세요.'); return; }
+  if(f.endDate && !validDateStr(f.endDate)){ formError('종료일 형식을 확인해 주세요.'); return; }
+  if(f.startDate && f.endDate && f.endDate < f.startDate){ formError('종료일은 시작일보다 빠를 수 없습니다.'); return; }
+  var e=$('adErr'); if(e) e.hidden=true;
+  var now=new Date().toISOString();
+  if(ui.editingId){
+    var found=false;
+    for(var i=0;i<data.ads.length;i++){
+      if(data.ads[i].id===ui.editingId){
+        var a=data.ads[i];
+        a.text=f.text; a.target=f.target; a.url=url; a.bg=f.bg; a.fg=f.fg; a.speed=f.speed;
+        a.enabled=f.enabled; a.startDate=f.startDate; a.endDate=f.endDate; a.updatedAt=now;
+        found=true; break;
+      }
+    }
+    ui.editingId=null;
+    if(found){ saveData(); render(); toast('광고를 수정했습니다'); }
+    else { render(); }
+  }else{
+    data.ads.push({id:genId(), text:f.text, target:f.target, url:url, bg:f.bg, fg:f.fg, speed:f.speed, enabled:f.enabled, startDate:f.startDate, endDate:f.endDate, createdAt:now, updatedAt:now});
+    saveData();
+    render();
+    toast('광고를 등록했습니다');
+  }
+}
+function findAd(id){
+  for(var i=0;i<data.ads.length;i++){ if(data.ads[i].id===id) return i; }
+  return -1;
+}
+function toggleAd(id, on){
+  var i=findAd(id); if(i<0) return;
+  data.ads[i].enabled=!!on;
+  data.ads[i].updatedAt=new Date().toISOString();
+  saveData();
+  render();
+  toast(on?'광고를 게시합니다':'광고 게시를 중지했습니다');
+}
+function moveAd(id, dir){
+  var i=findAd(id); if(i<0) return;
+  var j=i+dir;
+  if(j<0 || j>=data.ads.length) return;
+  var tmp=data.ads[i]; data.ads[i]=data.ads[j]; data.ads[j]=tmp;
+  saveData(); render();
+}
+function dupAd(id){
+  var i=findAd(id); if(i<0) return;
+  var src=data.ads[i], now=new Date().toISOString();
+  var copy={id:genId(), text:(src.text+' (복제)').slice(0,200), target:src.target, url:src.url, bg:src.bg, fg:src.fg, speed:src.speed, enabled:src.enabled, startDate:src.startDate, endDate:src.endDate, createdAt:now, updatedAt:now};
+  data.ads.splice(i+1,0,copy);
+  saveData(); render();
+  toast('광고를 복제했습니다');
+}
+function delAd(id){
+  var i=findAd(id); if(i<0) return;
+  var t=data.ads[i].text;
+  if(!window.confirm('이 광고를 삭제할까요?\n\n«'+t+'»')) return;
+  data.ads.splice(i,1);
+  if(ui.editingId===id) ui.editingId=null;
+  saveData(); render();
+  toast('광고를 삭제했습니다');
+}
+
+/* ============================================================
+   12. 배포 파일 동작
+   ============================================================ */
+function dlAds(){
+  downloadText('ads.json', adsJsonString(), 'application/json');
+  toast('ads.json 파일을 내려받았습니다');
+}
+function copyAds(){
+  copyText(adsJsonString()).then(function(ok){
+    toast(ok?'ads.json 내용을 복사했습니다':'복사가 막혔습니다 — [ads.json 다운로드]를 이용해 주세요');
+  });
+}
+function dlBackup(){
+  var pack={app:'ansan-busan-admin', kind:'backup', exportedAt:new Date().toISOString(), data:snapshot()};
+  downloadText('향우회_파크골프_광고백업_'+stamp()+'.json', JSON.stringify(pack, null, 2), 'application/json');
+  toast('백업 JSON 파일을 내려받았습니다');
+}
+function applyImported(json, label){
+  var src=null;
+  if(json && json.kind==='backup' && json.data) src=json.data;
+  else if(json && Array.isArray(json.ads)) src=json;
+  if(!src){ toast('ads.json 형식이 아닙니다 (ads 배열이 없습니다)'); return false; }
+  if(data.ads.length){
+    if(!window.confirm('현재 광고 '+data.ads.length+'건을 불러온 파일의 광고 '+((src.ads||[]).length)+'건으로 바꿉니다. 계속할까요?')) return false;
+  }
+  data=normalizeData(src);
+  ui.editingId=null;
+  saveData();
+  render();
+  toast((label||'ads.json')+'을 불러왔습니다 · 광고 '+data.ads.length+'건');
+  return true;
+}
+function handleImportFile(file, inputEl){
+  if(!file) return;
+  readFileText(file).then(function(txt){
+    var json=null;
+    try{ json=JSON.parse(txt); }catch(e){ toast('JSON 파일을 읽지 못했습니다'); return; }
+    applyImported(json, 'ads.json');
+  }).catch(function(){ toast('파일을 읽지 못했습니다'); });
+  try{ inputEl.value=''; }catch(e){}
+}
+function handleBackupFile(file, inputEl){
+  if(!file) return;
+  readFileText(file).then(function(txt){
+    var json=null;
+    try{ json=JSON.parse(txt); }catch(e){ toast('JSON 파일을 읽지 못했습니다'); return; }
+    applyImported(json, '백업 파일');
+  }).catch(function(){ toast('파일을 읽지 못했습니다'); });
+  try{ inputEl.value=''; }catch(e){}
+}
+
+/* ============================================================
+   13. 모달
+   ============================================================ */
+function openModal(title, bodyHtml){
+  $('modalTitle').textContent=title;
+  $('modalBody').innerHTML=bodyHtml;
+  $('modal').hidden=false;
+}
+function closeModal(){ $('modal').hidden=true; }
+function pgGuide(){
+  openModal('⛳ ASC파크골프 지도자4기 회원관리 안내',
+    '<p><b>파크골프 회원관리 앱</b>은 <b>downloads/파크골프_회원관리.html</b> 단일 HTML 파일 앱입니다(설치 없이 열림).</p>'
+   +'<ul>'
+   +'<li>하단 5탭(<b>회원 · 일정 · 게시판 · 사진 · 관리</b>) <b>바로 위</b>에 흐르는 광고 바가 추가되어 있습니다.</li>'
+   +'<li>[🚀 전체 회원 배포]에서 내보낸 <b>ads.json</b>을 파크골프 앱이 온라인일 때 읽어 반영합니다. 대상은 <b>🌐 전체 공통</b> · <b>⛳ 파크골프</b> 광고입니다.</li>'
+   +'<li>오프라인일 때는 브라우저 localStorage의 <b>club_ads_shared_v1</b> 값을 읽습니다.</li>'
+   +'<li>게시 중지 · 노출 기간 밖 · 대상이 아닌 광고뿐이면 <b>광고 바가 완전히 숨겨져</b> 기존 화면과 똑같습니다.</li>'
+   +'<li>광고를 누르면 연결된 <b>https 주소</b>가 새 창에서 열리고, <b>×</b>를 누르면 그 세션 동안만 숨겨집니다.</li>'
+   +'</ul>'
+   +'<p style="margin-top:10px">광고를 넣거나 바꾸려면 [📢 하단 흐르는 광고 관리]에서 등록한 뒤 [🚀 전체 회원 배포]로 ads.json을 내려받아 GitHub에 올려 주세요.</p>');
+}
+
+/* ============================================================
+   14. 이벤트 위임
+   ============================================================ */
+document.addEventListener('click', function(e){
+  var t=e.target && e.target.closest ? e.target.closest('[data-act],[data-nav]') : null;
+  if(!t) return;
+  if(t.hasAttribute('data-nav')){ setView(t.getAttribute('data-nav')); return; }
+  var act=t.getAttribute('data-act');
+  var id=t.getAttribute('data-id');
+  switch(act){
+    case 'gate-setup': doSetup(); break;
+    case 'gate-login': doLogin(); break;
+    case 'lock-now': lockNow(); break;
+    case 'pw-change': changePassword(); break;
+    case 'pv-tab': ui.pvTarget=t.getAttribute('data-target')||'ansan'; paintPreview(); break;
+    case 'ad-save': saveAd(); break;
+    case 'ad-cancel': ui.editingId=null; render(); break;
+    case 'ad-edit': ui.editingId=id; render(); break;
+    case 'ad-dup': dupAd(id); break;
+    case 'ad-del': delAd(id); break;
+    case 'ad-up': moveAd(id,-1); break;
+    case 'ad-down': moveAd(id,1); break;
+    case 'dl-ads': dlAds(); break;
+    case 'copy-ads': copyAds(); break;
+    case 'dl-backup': dlBackup(); break;
+    case 'pg-guide': pgGuide(); break;
+    case 'modal-close': closeModal(); break;
+    default: break;
+  }
+});
+document.addEventListener('change', function(e){
+  var t=e.target; if(!t || !t.getAttribute) return;
+  if(t.name==='adPreset'){ toggleCustomColors(t.value==='custom'); return; }
+  var ch=t.getAttribute('data-change');
+  if(ch==='ad-toggle'){ toggleAd(t.getAttribute('data-id'), t.checked); return; }
+  if(ch==='import-ads'){ handleImportFile(t.files && t.files[0], t); return; }
+  if(ch==='restore-backup'){ handleBackupFile(t.files && t.files[0], t); return; }
+});
+var adFormInput=function(e){
+  var t=e.target; if(!t || !t.id) return;
+  if(t.id==='fText'||t.id==='fUrl'||t.id==='fTarget'||t.id==='fSpeed'||t.id==='fStart'||t.id==='fEnd'||t.id==='fEnabled'||t.id==='fBg'||t.id==='fFg'){
+    var err=$('adErr'); if(err && !err.hidden && (t.id==='fText'||t.id==='fUrl')) err.hidden=true;
+    /* 폼을 고치는 중 미리보기는 그대로 두고, 저장 전에도 입력값이 궁금하면 도움말만 유지 */
+  }
+};
+document.addEventListener('input', adFormInput);
+document.addEventListener('change', adFormInput);
+if($('modal')){
+  $('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && $('modal') && !$('modal').hidden) closeModal(); });
+
+/* ============================================================
+   15. 레이아웃 (PC≥900px 사이드바 / 폰<900px 상단 헤더 + 하단 4탭)
+       inapp-zoom(980px 축소 보정)일 때는 실제 폭 = innerWidth ÷ zoom
+   ============================================================ */
+function applyLayout(){
+  var de=document.documentElement;
+  var z=parseFloat(de.style.getPropertyValue('--vp-zoom'))||1;
+  var iw=window.innerWidth||de.clientWidth||390;
+  var eff=iw/(z>0?z:1);
+  var mobile=eff<900;
+  de.classList.toggle('is-mobile', mobile);
+  de.classList.toggle('is-desktop', !mobile);
+  if(ui.view==='dashboard'||ui.view==='ads') paintPreview();
+}
+window.addEventListener('resize', function(){ applyLayout(); });
+window.addEventListener('orientationchange', function(){ setTimeout(applyLayout,150); });
+
+/* ============================================================
+   16. 부팅
+   ============================================================ */
+function showApp(){
+  var g=$('gate'), app=$('app');
+  g.hidden=true;
+  app.hidden=false; app.classList.add('on');
+  applyLayout();
+  render();
+}
+function boot(){
+  data=loadData();
+  applyLayout();
+  var auth=getAuth();
+  if(!auth){ showGate('setup'); return; }
+  if(isUnlocked()){ showApp(); }
+  else showGate('login');
+}
+
+/* 테스트·디버그용 */
+window.__admin={
+  version:'1.0',
+  get data(){ return snapshot(); },
+  ui:ui,
+  sha256Hex:sha256Hex,
+  sanitizeUrl:sanitizeUrl,
+  setView:setView,
+  isMobile:function(){ return document.documentElement.classList.contains('is-mobile'); },
+  storageKeys:{auth:LS_AUTH,ads:LS_ADS,cacheApp:LS_CACHE_APP,cachePg:LS_CACHE_PG}
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+})();
+</script>
+</body>
+</html>

@@ -762,6 +762,18 @@ html.inapp-zoom.vp-narrow .rcg{gap:7px}
 .install-inapp-step b{color:#FCE9BE}
 .sheet .btn.block.install-big{min-height:60px;font-size:1.02rem;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.24);white-space:normal;line-height:1.3;margin-top:10px;font-weight:900}
 .sheet .btn.block.install-copy{margin-top:8px;min-height:48px;background:#EAF2F8;color:#0B3C5D;font-weight:800}
+
+/* ===== v2.0.4 하단 흐르는 광고 바 (티커) — 하단 5탭 바로 위에 고정 · 광고 0건이면 완전히 숨김 ===== */
+.ad-ticker{position:fixed;left:0;right:0;bottom:61px;z-index:65;height:32px;display:flex;align-items:center;overflow:hidden;background:#0B3C5D;color:#F5E7CB;box-shadow:0 -1px 8px rgba(6,39,63,.2);font-size:.8rem;font-weight:800;letter-spacing:-.2px}
+.ad-ticker[hidden]{display:none!important}
+.ad-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:adMarqT var(--ad-dur,20s) linear infinite}
+.ad-ticker:hover .ad-track,.ad-ticker.paused .ad-track{animation-play-state:paused}
+.ad-block{display:inline-flex;align-items:center;height:32px}
+.ad-chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}
+span.ad-chip{cursor:default}
+.ad-sep{display:inline-flex;align-items:center;padding:0 4px;opacity:.75}
+.ad-close{position:absolute;right:0;top:0;bottom:0;width:32px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.32);color:#fff;font-size:1.05rem;font-weight:900;line-height:1;border-left:1px solid rgba(255,255,255,.2);cursor:pointer;flex:0 0 32px}
+body.has-ad-ticker{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -811,6 +823,12 @@ html.inapp-zoom.vp-narrow .rcg{gap:7px}
 <main class="main" id="main">
   <div id="view" class="view"></div>
 </main>
+
+<!-- v2.0.4 하단 흐르는 광고 바 (ads.json 연동 · 광고 0건이면 숨김) -->
+<div class="ad-ticker" id="adTicker" hidden role="complementary" aria-label="광고">
+  <div class="ad-track" id="adTrack"></div>
+  <button type="button" class="ad-close" id="adClose" aria-label="광고 닫기">×</button>
+</div>
 
 <nav class="bottomnav" id="nav" aria-label="주요 메뉴">
   <div class="bn-inner" id="bnInner"></div>
@@ -1049,7 +1067,7 @@ var KEY='ansan_busan.v1';
 var SESSION_KEY='ansan_busan.session';
 var FONT_KEY='ansan_busan.font';
 var GEMINI_KEY='ansan_busan.gemini';
-var VERSION='2.0.3';
+var VERSION='2.0.4';
 var CLEAN_SEED_VERSION='2.0.1';   /* v2.0.1: 예전 샘플 시드(localStorage) 자동 정리 1회성 플래그 값 */
 var ORG_NAME='(재)안산시부산향우회';
 var ORIGIN_TYPES=['출신','거주'];   /* 부산 연고 구분: 부산 출신 | 부산 거주 경력자 */
@@ -4925,6 +4943,16 @@ function settingsTabHTML(){
     + (mgr?'<div class="tiny" style="margin-top:6px">복원은 관리자·회장·총무만 할 수 있으며, 현재 데이터가 백업 파일 내용으로 바뀝니다.</div>':'<div class="tiny" style="margin-top:6px">JSON 복원은 관리자·회장·총무만 할 수 있습니다.</div>')
     + '</div>';
 
+  /* v2.0.4 관리자 전용 — 통합 광고·관리자 페이지(/admin/) 바로가기 (관리자 설정 안쪽에만 표시) */
+  if(mgr){
+    h+='<div class="card" id="adminPageCard">'
+      + '<div class="fee-name" style="font-size:.92rem">🖥️ 통합 광고·관리자 페이지 <span class="badge b-cat">관리자 전용</span></div>'
+      + '<div class="sub" style="margin-top:2px">향우회·파크골프 앱 하단의 <b>흐르는 광고(티커 배너)</b>를 PC·폰에서 등록·수정하고 ads.json으로 내보내는 별도 관리자 페이지입니다. 관리자 권한(관리자·회장·총무)이 있는 회원에게만 이 안내가 보입니다.</div>'
+      + '<div class="btn-row" style="margin-top:8px"><a class="btn gold sm" id="openAdminPage" href="https://chanho0223-cmyk.github.io/ansan-busan/admin/" target="_blank" rel="noopener noreferrer">🖥️ 통합 광고·관리자 페이지 열기 ↗</a></div>'
+      + '<div class="tiny" style="margin-top:6px">관리자 페이지는 별도 비밀번호(4~12자리 · SHA-256 해시)로 잠겨 있습니다.</div>'
+      + '</div>';
+  }
+
   /* 폰 홈 화면 설치 */
   h+='<div class="card">'
     + '<div class="fee-name" style="font-size:.92rem">📱 폰 홈 화면에 앱으로 설치</div>'
@@ -6454,6 +6482,180 @@ function init(){
 }
 init();
 
+})();
+
+/* ============================================================
+   v2.0.4 하단 흐르는 광고 바 (티커) — ads.json 연동
+   - 로드 시 ./ads.json?t=timestamp 를 fetch (network)
+     · 실패/오프라인이면 localStorage('moa_club_ads_v1') 폴백
+     · 둘 다 비어 있으면 아예 숨김 (높이 0px, body 패딩 변화 없음, UI 방해 0)
+   - 대상이 all|ansan · enabled===true · 오늘 날짜가 startDate~endDate 안 → 배열 순서대로 흐름
+   - 하단 5탭 바로 위에 고정(높이 32px) — 탭 높이를 측정해 bottom 자동 정렬(인앱 980px zoom 포함)
+   - URL 있는 광고는 새 창(target=_blank rel=noopener noreferrer) 이동
+   - × 닫기 → 이번 세션(sessionStorage) 동안 숨김, 새 세션에 다시 표시
+   ============================================================ */
+(function(){
+  var ADS_URL='./ads.json';
+  var LS_KEY='moa_club_ads_v1';
+  var CLOSED_KEY='moa_club_ads_closed_v1';
+  var APP='ansan';
+  var ticker=document.getElementById('adTicker');
+  var track=document.getElementById('adTrack');
+  var closeBtn=document.getElementById('adClose');
+  if(!ticker || !track) return;
+  var currentAds=[];
+
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+  function closed(){ try{ return sessionStorage.getItem(CLOSED_KEY)==='1'; }catch(e){ return false; } }
+  function safeUrl(u){
+    u=String(u==null?'':u).trim();
+    if(!u) return '';
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol==='https:' || x.protocol==='http:') return x.href;
+    }catch(e){}
+    return '';
+  }
+  function textSafe(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim(); }
+
+  function pick(data){
+    if(!data || !Array.isArray(data.ads)) return [];
+    var today=todayISO();
+    var out=[];
+    data.ads.forEach(function(a){
+      if(!a || typeof a.text!=='string' || !a.text.trim()) return;
+      if(a.enabled!==true) return;
+      var tg=a.target||'all';
+      if(!(tg==='all' || tg===APP)) return;
+      var st=a.startDate?String(a.startDate).slice(0,10):'';
+      var en=a.endDate?String(a.endDate).slice(0,10):'';
+      if(st && today < st) return;
+      if(en && today > en) return;
+      out.push({
+        text:textSafe(a.text),
+        url:safeUrl(a.url),
+        bg:/^#[0-9a-fA-F]{3,8}$/.test(String(a.bg||''))?a.bg:'#0B3C5D',
+        fg:/^#[0-9a-fA-F]{3,8}$/.test(String(a.fg||''))?a.fg:'#F5E7CB',
+        speed:(Number(a.speed)===32||Number(a.speed)===12)?Number(a.speed):20
+      });
+    });
+    return out;
+  }
+
+  function hide(){
+    ticker.hidden=true;
+    document.body.classList.remove('has-ad-ticker');
+  }
+  function position(){
+    if(ticker.hidden) return;
+    var nav=document.getElementById('nav');
+    if(nav && nav.offsetHeight>0) ticker.style.bottom=nav.offsetHeight+'px';
+  }
+  function render(ads){
+    currentAds=ads||[];
+    if(closed() || !currentAds.length){ hide(); return; }
+    ticker.hidden=false;
+    document.body.classList.add('has-ad-ticker');
+    ticker.style.background=currentAds[0].bg;
+    ticker.style.color=currentAds[0].fg;
+    track.innerHTML='';
+    /* 한 바퀴 분량(블록) 만들기 */
+    var block=document.createElement('span');
+    block.className='ad-block';
+    currentAds.forEach(function(a,i){
+      if(i>0){ var sep=document.createElement('span'); sep.className='ad-sep'; sep.textContent='✦'; block.appendChild(sep); }
+      var el;
+      if(a.url){
+        el=document.createElement('a');
+        el.href=a.url;
+        el.target='_blank';
+        el.rel='noopener noreferrer';
+      }else{
+        el=document.createElement('span');
+      }
+      el.className='ad-chip';
+      el.textContent=a.text;
+      el.style.background=a.bg;
+      el.style.color=a.fg;
+      block.appendChild(el);
+    });
+    track.appendChild(block);
+    var w=block.offsetWidth||1;
+    var vw=ticker.clientWidth||window.innerWidth||360;
+    var copies=Math.max(2, Math.ceil(vw/w)+1);
+    for(var c=1;c<copies;c++) track.appendChild(block.cloneNode(true));
+    var dur=20;
+    currentAds.forEach(function(a){ if(a.speed>dur) dur=a.speed; });
+    var kf=document.getElementById('adKfStyle');
+    if(!kf){ kf=document.createElement('style'); kf.id='adKfStyle'; document.head.appendChild(kf); }
+    kf.textContent='@keyframes adMarqT{from{transform:translateX(0)}to{transform:translateX(-'+w+'px)}}';
+    track.style.setProperty('--ad-dur', dur+'s');
+    /* 애니메이션 재시작 */
+    track.style.animationName='none';
+    void track.offsetWidth;
+    track.style.animationName='';
+    try{ if(track.getAnimations) track.getAnimations().forEach(function(an){ an.currentTime=0; }); }catch(e){}
+    position();
+  }
+
+  function load(){
+    var ts=Date.now();
+    var usedFallback=false;
+    function fallback(){
+      if(usedFallback || firstDone) return; usedFallback=true;
+      var cached=null;
+      try{ cached=JSON.parse(localStorage.getItem(LS_KEY)||'null'); }catch(e){ cached=null; }
+      render(pick(cached));
+    }
+    try{
+      if(window.fetch){
+        fetch(ADS_URL+'?t='+ts, {cache:'no-store'}).then(function(r){
+          if(!r.ok) throw new Error('http '+r.status);
+          return r.json();
+        }).then(function(j){
+          try{ localStorage.setItem(LS_KEY, JSON.stringify(j)); }catch(e){}
+          render(pick(j));
+        }).catch(fallback);
+      }else fallback();
+    }catch(e){ fallback(); }
+  }
+
+  if(closeBtn){
+    closeBtn.addEventListener('click', function(){
+      try{ sessionStorage.setItem(CLOSED_KEY,'1'); }catch(e){}
+      hide();
+    });
+  }
+  window.addEventListener('resize', function(){ position(); });
+  window.addEventListener('orientationchange', function(){ setTimeout(position,150); });
+  window.addEventListener('pageshow', function(){ position(); });
+  if(window.ResizeObserver){
+    try{ var navEl=document.getElementById('nav'); if(navEl) new ResizeObserver(function(){ position(); }).observe(navEl); }catch(e){}
+  }
+  /* 안전: 네트워크가 아주 느릴 때를 대비해 캐시로 먼저 그리지 않고(요구: fetch 우선 → 실패 시 폴백),
+     단 3.5초 안에 fetch가 끝나지 않으면 캐시로 먼저 표시한다(있을 때만). */
+  var firstDone=false;
+  var origRender=render;
+  render=function(ads){ firstDone=true; origRender(ads); };
+  load();
+  setTimeout(function(){ if(!firstDone) fallbackOnce(); }, 3500);
+  function fallbackOnce(){
+    if(firstDone) return;
+    try{
+      var cached=JSON.parse(localStorage.getItem(LS_KEY)||'null');
+      if(cached){ firstDone=true; origRender(pick(cached)); }
+    }catch(e){}
+  }
+
+  window.__adsTicker={
+    app:APP,
+    refresh:load,
+    apply:function(j){ render(pick(j)); },
+    getAds:function(){ return currentAds.slice(); },
+    isVisible:function(){ return !ticker.hidden; },
+    hide:hide
+  };
 })();
 
 

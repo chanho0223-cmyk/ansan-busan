@@ -1,11 +1,13 @@
-/* (재)안산시부산향우회 회원관리 앱 v2.0.3 — 오프라인 서비스 워커 (외부 네트워크 요청 없음)
+/* (재)안산시부산향우회 회원관리 앱 v2.0.4 — 오프라인 서비스 워커 (외부 네트워크 요청 없음)
    - index.html·네비게이션 요청: network-first (항상 최신 화면 시도 → 오프라인일 때만 캐시 폴백)
+   - ads.json(하단 흐르는 광고 데이터): network-first (항상 최신 광고 시도 → 오프라인일 때만 캐시 폴백)
    - 그 밖의 같은 출처 자산(아이콘·향우회기 등): cache-first (백그라운드 갱신) */
-var CACHE = 'ansan-busan-v2.0.3';
+var CACHE = 'ansan-busan-v2.0.4';
 var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './ads.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
@@ -41,6 +43,11 @@ function isIndexRequest(request, url) {
   var scopePath = new URL('./', self.location.href).pathname;
   if (url.pathname === scopePath || url.pathname === scopePath + 'index.html') return true;
   return /\/index\.html$/.test(url.pathname);
+}
+
+function isAdsRequest(url) {
+  var scopePath = new URL('./', self.location.href).pathname;
+  return url.pathname === scopePath + 'ads.json';
 }
 
 function putInCache(request, res) {
@@ -80,7 +87,30 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  /* 2) 그 밖의 같은 출처 자산 → cache-first (없으면 네트워크 후 캐시) */
+  /* 2) ads.json (하단 흐르는 광고 데이터) → network-first (항상 최신 광고, 오프라인일 때만 캐시 폴백)
+        앱은 ads.json?t=timestamp 로 요청하므로 ignoreSearch로 캐시를 찾는다 */
+  if (isAdsRequest(url)) {
+    event.respondWith(
+      fetch(url.href, { cache: 'no-store', credentials: 'same-origin' }).then(function (res) {
+        if (res && res.ok) {
+          try {
+            var copy = res.clone();
+            caches.open(CACHE).then(function (cache) {
+              cache.put(url.pathname, copy);
+            });
+          } catch (e) {}
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(url.pathname, { ignoreSearch: true }).then(function (c) {
+          return c || caches.match('./ads.json', { ignoreSearch: true }) || Response.error();
+        });
+      })
+    );
+    return;
+  }
+
+  /* 3) 그 밖의 같은 출처 자산 → cache-first (없으면 네트워크 후 캐시) */
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
       if (cached) return cached;
