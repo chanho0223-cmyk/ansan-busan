@@ -1,5 +1,5 @@
 /* (재)안산시부산향우회 회원관리 앱 — 오프라인 서비스 워커 (외부 네트워크 요청 없음) */
-var CACHE = 'ansan-busan-v1.1.0';
+var CACHE = 'ansan-busan-v1.1.1';
 var ASSETS = [
   './',
   './index.html',

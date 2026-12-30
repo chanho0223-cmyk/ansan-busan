@@ -3,6 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- v1.1.1 인앱 WebView(viewport 메타 무시 → 980px PC 폭으로 열림) 자동 보정. 첫 렌더링 전에 실행 -->
+<script>
+(function(){
+  var de=document.documentElement;
+  function isMobileDevice(){
+    try{
+      var ua=navigator.userAgent||'';
+      var uaMobile=/Android|iPhone|iPad|iPod|KAKAOTALK|NAVER/i.test(ua);
+      var touch=(navigator.maxTouchPoints||0)>0;
+      var sw=(window.screen&&screen.width)||0, sh=(window.screen&&screen.height)||0;
+      var sMin=Math.min(sw||9999, sh||9999);
+      return (uaMobile||touch) && sMin>0 && sMin<=600;
+    }catch(e){ return false; }
+  }
+  function vpGuard(){
+    try{
+      var iw=window.innerWidth||de.clientWidth||0;
+      var ih=window.innerHeight||de.clientHeight||0;
+      var sw=(window.screen&&screen.width)||0, sh=(window.screen&&screen.height)||0;
+      var sMin=Math.min(sw||9999, sh||9999), sMax=Math.max(sw||0, sh||0);
+      var ua=''; try{ ua=navigator.userAgent||''; }catch(e){}
+      var uaPhone=/iPhone|iPod|Android.*Mobile|KAKAOTALK|NAVER/i.test(ua);
+      var standalone=false;
+      try{ standalone=!!(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true; }catch(e){}
+      var mobile=isMobileDevice();
+      var targetW=0;
+      if(!standalone && mobile && iw>0){
+        /* 회전(가로) 시에는 긴 변이 현재 화면 폭 */
+        var portrait=(ih>=iw);
+        targetW=portrait?sMin:sMax;
+      }else if(!standalone && uaPhone && iw>=700 && (sw===0 || sMin>600)){
+        /* screen 정보까지 깨진 인앱 WebView(휴대폰 UA + 700px 이상 레이아웃) → 기준 폭 390px */
+        targetW=390;
+      }
+      var z=0;
+      if(targetW>0 && iw>0 && iw>targetW*1.35){
+        z=iw/targetW;
+        if(z>3.2) z=3.2;
+      }
+      var on=z>0;
+      de.classList.toggle('inapp-zoom', on);
+      if(on){
+        var zr=Math.round(z*1000)/1000;
+        var vw=iw/z, vh=ih/z;
+        de.style.setProperty('--vp-zoom', String(zr));
+        de.style.setProperty('--vp-w', vw.toFixed(1)+'px');
+        de.style.setProperty('--vp-h', vh.toFixed(1)+'px');
+        de.classList.toggle('vp-narrow', vw<=380.5);
+        de.setAttribute('data-vp-z', String(zr));
+      }else{
+        de.style.removeProperty('--vp-zoom');
+        de.style.removeProperty('--vp-w');
+        de.style.removeProperty('--vp-h');
+        de.classList.remove('vp-narrow');
+        de.setAttribute('data-vp-z', '1');
+      }
+      de.setAttribute('data-vp-iw', String(iw));
+      de.setAttribute('data-vp-sw', String(sw));
+    }catch(e){}
+  }
+  vpGuard();
+  window.addEventListener('resize', vpGuard);
+  window.addEventListener('orientationchange', function(){ setTimeout(vpGuard, 120); });
+  window.addEventListener('pageshow', function(){ vpGuard(); setTimeout(vpGuard, 150); });
+  window.addEventListener('load', vpGuard);
+  document.addEventListener('DOMContentLoaded', vpGuard);
+  window.__vpGuard=vpGuard;
+})();
+</script>
 <title>(재)안산시부산향우회 · 회원관리</title>
 <meta name="description" content="(재)안산시부산향우회 회원관리 앱 — 회원명부 · 임원·역대 회장단 · 일정·행사 · 공지 · 자유게시판 · 경조사·화환 · 회비관리 · 영수증 보관함">
 <meta name="theme-color" content="#0B3C5D">
@@ -624,6 +693,42 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:28px;
   .album-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mcard{padding:13px 15px}
 }
+
+/* ===== v1.1.1 인앱 WebView 980px 축소 자동 보정 (html.inapp-zoom) =====
+   zoom 으로 390px 안팎 모바일 폭을 복원할 때
+   - @media(min-width:700px)는 zoom 무관하게 980px 로 판정되므로 모바일 배치를 되돌리고
+   - vh/vw 는 zoom 이 곱해져 2.5배 커지므로 zoom 기준 값(--vp-w, --vp-h, %)으로 교체한다 */
+html.inapp-zoom{
+  zoom:var(--vp-zoom,2.5);
+  width:var(--vp-w,390px);
+  min-width:0;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+html.inapp-zoom body{width:100%;max-width:none}
+html.inapp-zoom .main{padding:12px 14px 8px}
+html.inapp-zoom .quickgrid{grid-template-columns:repeat(3,1fr)}
+html.inapp-zoom .org-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.inapp-zoom .org-grid.single{grid-template-columns:1fr}
+html.inapp-zoom .rcg{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.inapp-zoom .album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.inapp-zoom .mcard{padding:11px 12px}
+html.inapp-zoom .splash-flagwrap{max-width:860px}
+html.inapp-zoom .sheet-panel{max-height:93%;min-height:46%}
+html.inapp-zoom .lb-info{max-height:46%}
+html.inapp-zoom .gate-panel{margin-top:calc(var(--vp-h,844px) * .04)}
+html.inapp-zoom #toast{max-width:calc(var(--vp-w,390px) - 32px)}
+html.inapp-zoom.vp-narrow .main{padding:10px 11px 8px}
+html.inapp-zoom.vp-narrow .quickgrid{gap:7px}
+html.inapp-zoom.vp-narrow .kpi4{gap:5px}
+html.inapp-zoom.vp-narrow .kpi .kv2{font-size:.9rem}
+html.inapp-zoom.vp-narrow .statgrid{gap:5px}
+html.inapp-zoom.vp-narrow .stat .sv{font-size:.94rem}
+html.inapp-zoom.vp-narrow .fee-quick{gap:3px}
+html.inapp-zoom.vp-narrow .fee-qbtn{font-size:.7rem}
+html.inapp-zoom.vp-narrow .org-grid{gap:7px}
+html.inapp-zoom.vp-narrow .cal-cell{min-height:46px;font-size:.78rem}
+html.inapp-zoom.vp-narrow .rcg{gap:7px}
 </style>
 </head>
 <body>
@@ -908,7 +1013,7 @@ var KEY='ansan_busan.v1';
 var SESSION_KEY='ansan_busan.session';
 var FONT_KEY='ansan_busan.font';
 var GEMINI_KEY='ansan_busan.gemini';
-var VERSION='1.1.0';
+var VERSION='1.1.1';
 var ORG_NAME='(재)안산시부산향우회';
 
 var ROLES=['회장','부회장','총무','이사','감사','일반회원'];
