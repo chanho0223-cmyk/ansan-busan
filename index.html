@@ -750,6 +750,15 @@ html.inapp-zoom.vp-narrow .fee-qbtn{font-size:.7rem}
 html.inapp-zoom.vp-narrow .org-grid{gap:7px}
 html.inapp-zoom.vp-narrow .cal-cell{min-height:46px;font-size:.78rem}
 html.inapp-zoom.vp-narrow .rcg{gap:7px}
+
+/* ===== v2.0.2 인앱 브라우저 설치 안내 시트 ===== */
+.install-inapp-hero{background:linear-gradient(150deg,#0B3C5D,#15567E);color:#fff;border-color:var(--navy)}
+.install-inapp-t{font-size:1.02rem;font-weight:900;letter-spacing:-.3px}
+.install-inapp-s{font-size:.84rem;color:#DCEBF6;line-height:1.55;margin-top:8px}
+.install-inapp-step{font-size:.78rem;color:#CFE3F0;line-height:1.5;margin-top:8px;background:rgba(255,255,255,.1);border-radius:11px;padding:8px 10px}
+.install-inapp-step b{color:#FCE9BE}
+.sheet .btn.block.install-big{min-height:60px;font-size:1.02rem;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.24);white-space:normal;line-height:1.3;margin-top:10px;font-weight:900}
+.sheet .btn.block.install-copy{margin-top:8px;min-height:48px;background:#EAF2F8;color:#0B3C5D;font-weight:800}
 </style>
 </head>
 <body>
@@ -1037,7 +1046,7 @@ var KEY='ansan_busan.v1';
 var SESSION_KEY='ansan_busan.session';
 var FONT_KEY='ansan_busan.font';
 var GEMINI_KEY='ansan_busan.gemini';
-var VERSION='2.0.1';
+var VERSION='2.0.2';
 var CLEAN_SEED_VERSION='2.0.1';   /* v2.0.1: 예전 샘플 시드(localStorage) 자동 정리 1회성 플래그 값 */
 var ORG_NAME='(재)안산시부산향우회';
 var ORIGIN_TYPES=['출신','거주'];   /* 부산 연고 구분: 부산 출신 | 부산 거주 경력자 */
@@ -1970,6 +1979,51 @@ function isStandaloneMode(){
 function markInstalled(){
   try{ localStorage.setItem(INSTALL_KEY,'1'); }catch(e){}
 }
+/* v2.0.2 인앱 브라우저(카톡·피클·네이버·인스타 등) 감지 — 인앱에서는 beforeinstallprompt(PWA 설치)가 막혀 있음 */
+function isAndroidDevice(){
+  try{ return /Android/i.test(navigator.userAgent||''); }catch(e){ return false; }
+}
+function isIOSDevice(){
+  try{
+    var ua=navigator.userAgent||'';
+    if(/iPhone|iPad|iPod/i.test(ua)) return true;
+    if(navigator.platform==='MacIntel' && (navigator.maxTouchPoints||0)>1) return true;
+  }catch(e){}
+  return false;
+}
+function isInAppBrowser(){
+  if(isStandaloneMode()) return false;
+  var ua=''; try{ ua=navigator.userAgent||''; }catch(e){}
+  /* 삼성 인터넷은 정상 PWA 설치가 되므로 인앱으로 보지 않는다 */
+  if(/SamsungBrowser/i.test(ua)) return false;
+  /* 알려진 인앱 브라우저 토큰 (대소문자 무시) */
+  if(/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|DaumApps|band|Snapchat|MicroMessenger|WebView|;\s*wv\)|Pickle/i.test(ua)) return true;
+  if(/Android/i.test(ua)){
+    /* 안드로이드 WebView: display-mode 가 browser 이면서 ; wv 토큰 또는 Chrome 토큰이 없으면 인앱 */
+    var browserMode=true;
+    try{ browserMode=!!(window.matchMedia && window.matchMedia('(display-mode: browser)').matches); }catch(e){}
+    if(browserMode && (/;\s*wv\b/i.test(ua) || !/Chrome\//i.test(ua))) return true;
+  }
+  return false;
+}
+/* 인앱 시트에서 쓰는 https 주소 · 크롬 앱으로 여는 intent 주소 */
+function installHttpsUrl(){
+  try{
+    if(location.protocol==='http:' || location.protocol==='https:') return location.origin + location.pathname;
+  }catch(e){}
+  return 'https://chanho0223-cmyk.github.io/ansan-busan/';
+}
+function installChromeIntentHref(){
+  var hostPath='';
+  try{
+    if(location.protocol==='http:' || location.protocol==='https:') hostPath = location.host + location.pathname;
+  }catch(e){}
+  if(!hostPath) hostPath = 'chanho0223-cmyk.github.io/ansan-busan/';
+  return 'intent://' + hostPath + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(installHttpsUrl()) + ';end';
+}
+function copyInstallUrl(){
+  copyText(installHttpsUrl(), '📋 주소를 복사했습니다 · 크롬 주소창에 붙여넣어 여세요');
+}
 /* 설치가 끝났거나 이미 앱으로 실행 중이면 설치 버튼을 완전히 숨긴다 */
 function updateInstallUI(){
   if(isStandaloneMode()){
@@ -1981,14 +2035,17 @@ function updateInstallUI(){
 }
 function installBannerHTML(){
   if(isStandaloneMode()) return '';
+  var sub = (isInAppBrowser() && isAndroidDevice()) ? '크롬에서 열어 앱으로 바로 설치' : '홈 화면에 앱처럼 바로 추가';
   return '<button type="button" class="install-banner" id="installBtn" data-act="install-app" aria-label="앱 설치">'
     + '<span class="ib-ic"><img src="'+EMBLEM_DATA+'" alt=""></span>'
-    + '<span class="ib-main"><span class="ib-t">📲 앱 설치</span><span class="ib-s">홈 화면에 앱처럼 바로 추가</span></span>'
+    + '<span class="ib-main"><span class="ib-t">📲 앱 설치</span><span class="ib-s">'+sub+'</span></span>'
     + '<span class="ib-go">설치 ›</span>'
     + '</button>';
 }
 function installAppFlow(){
   if(isStandaloneMode()){ updateInstallUI(); return; }
+  /* v2.0.2 인앱 브라우저에서는 PWA 설치가 막혀 있어 크롬(사파리)으로 여는 안내 시트를 먼저 띄운다 */
+  if(isInAppBrowser()){ openInstallGuide(); return; }
   if(deferredPrompt){
     var dp=deferredPrompt;
     try{
@@ -4890,7 +4947,29 @@ function settingsTabHTML(){
   return h;
 }
 function openInstallGuide(){
-  var h='<div class="card" style="background:linear-gradient(150deg,#0B3C5D,#15567E);color:#fff;border-color:var(--navy)">'
+  var inapp=isInAppBrowser();
+  var ios=isIOSDevice();
+  var h='';
+  /* v2.0.2 인앱 브라우저(카톡·피클·네이버 등) — 시트 최상단에 크롬(사파리)으로 여는 원클릭 안내 */
+  if(inapp){
+    if(ios){
+      h+='<div class="card install-inapp-hero">'
+        + '<div class="install-inapp-t">🍎 Safari로 열어서 설치하기</div>'
+        + '<div class="install-inapp-s">카톡·피클 같은 앱 안 화면에서는 설치가 막혀 있어요. 오른쪽 위 <b>···</b> 메뉴 → <b>Safari로 열기</b>를 누르거나, 아래 버튼으로 주소를 복사해 Safari 주소창에 붙여넣으세요.</div>'
+        + '<button type="button" class="btn gold block install-big" id="installCopyBtn" data-act="install-copy-url">📋 주소 복사하기</button>'
+        + '<div class="install-inapp-step">Safari로 열기 → <b>공유(□↑)</b> → <b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b></div>'
+        + '</div>';
+    }else{
+      h+='<div class="card install-inapp-hero">'
+        + '<div class="install-inapp-t">🚀 크롬으로 열면 한 번에 설치됩니다</div>'
+        + '<a class="btn gold block install-big" id="installChromeBtn" href="'+esc(installChromeIntentHref())+'" rel="noopener">🚀 크롬으로 열어서 설치하기</a>'
+        + '<button type="button" class="btn soft block install-copy" id="installCopyBtn" data-act="install-copy-url">📋 주소 복사하기</button>'
+        + '<div class="install-inapp-s">카톡·피클 같은 앱 안 화면에서는 설치가 막혀 있어요. 위 버튼을 눌러 크롬으로 연 뒤 [앱 설치]를 누르시면 됩니다.</div>'
+        + '<div class="install-inapp-step">또는 오른쪽 위 <b>⋮</b>(···) 메뉴 → <b>다른 브라우저로 열기</b> 로도 크롬에서 열 수 있어요.</div>'
+        + '</div>';
+    }
+  }
+  h+='<div class="card" style="background:linear-gradient(150deg,#0B3C5D,#15567E);color:#fff;border-color:var(--navy)">'
     + '<div style="font-size:1rem;font-weight:900">📲 폰 홈 화면에 바로 설치</div>'
     + '<div style="font-size:.82rem;color:#CFE3F0;line-height:1.5;margin-top:4px">한 번 설치하면 홈 화면의 <b style="color:#FCE9BE">공식 아이콘</b>을 눌러 앱처럼 열립니다. 설치가 끝나면 앱 안의 [앱 설치] 버튼은 자동으로 사라집니다.</div>'
     + '</div>'
@@ -6165,6 +6244,7 @@ document.addEventListener('click', function(e){
     case 'backup-json': backupJSON(); break;
     case 'install-guide': openInstallGuide(); break;
     case 'install-app': installAppFlow(); break;
+    case 'install-copy-url': copyInstallUrl(); break;
     case 'intro-copy': copyText(introMessage(), '📋 앱 소개 카톡 문구를 복사했습니다'); break;
     case 'gemini-save': {
       var ki=$('#geminiKeyInput');
@@ -6358,7 +6438,7 @@ function init(){
   initSplash();
   bindInstallEvents();
   updateInstallUI();
-  window.__app={ state: function(){ return state; }, ui:ui, version:VERSION, isStandaloneMode:isStandaloneMode };
+  window.__app={ state: function(){ return state; }, ui:ui, version:VERSION, isStandaloneMode:isStandaloneMode, isInAppBrowser:isInAppBrowser, installChromeIntentHref:installChromeIntentHref, installHttpsUrl:installHttpsUrl };
   /*PWA-START*/
   try{
     if((location.protocol==='https:' || location.protocol==='http:') && 'serviceWorker' in navigator){
