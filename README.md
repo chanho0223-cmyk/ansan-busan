@@ -1,8 +1,13 @@
-# (재)안산시부산향우회 회원관리 앱 — 정식 배포(PWA) 준비 폴더 · **v2.0.2**
+# (재)안산시부산향우회 회원관리 앱 — 정식 배포(PWA) 준비 폴더 · **v2.0.3**
 
-이 폴더는 `(재)안산시부산향우회` 회원관리 앱 **정식 버전 v2.0.2**을 **GitHub Pages 같은 `https://` 주소에 올려
+이 폴더는 `(재)안산시부산향우회` 회원관리 앱 **정식 버전 v2.0.3**을 **GitHub Pages 같은 `https://` 주소에 올려
 폰 홈 화면에 앱처럼 설치(PWA)** 할 수 있도록 준비한 배포 세트입니다.
 
+> **v2.0.3 변경 사항 — 설치 앱(standalone) 980px 축소 버그 수정**
+> - **`vpGuard()`의 `display-mode: standalone` 제외 조건 제거**: 홈 화면 설치 앱(standalone)으로 실행해도 Chrome의 `데스크톱 사이트` 설정이 켜져 있으면 `innerWidth ≈ 980px` PC 폭으로 열려 화면이 작게 축소되던 문제를 보정합니다. 이제 standalone이어도 모바일 기기이고 `innerWidth > 기준폭 × 1.35`이면 `html.inapp-zoom`(zoom = innerWidth ÷ 기준폭, 예: 980/390 ≈ 2.513)이 정상적으로 발동합니다.
+> - 정상 standalone 모바일(360~412px, `innerWidth ≤ 기준폭 × 1.35`)과 실제 PC 데스크톱(1280px+, 모바일 기기 아님)에서는 발동하지 않아 기존 화면과 100% 동일합니다.
+> - **서비스 워커 v2.0.3**: 캐시 `ansan-busan-v2.0.3`, **index.html·페이지 이동은 network-first** 유지.
+>
 > **v2.0.2 변경 사항 — 인앱 브라우저 설치 안내**
 > - **`isInAppBrowser()` 인앱 브라우저 감지 추가**: UA 토큰(`KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|DaumApps|band|Snapchat|MicroMessenger|WebView|; wv)|Pickle`, 대소문자 무시) + 안드로이드 WebView(`; wv` 또는 Chrome 토큰 없음) 패턴. 단, 일반 Chrome · Samsung Internet · `standalone` 모드에서는 `false`.
 > - **인앱에서 `📲 앱 설치` 클릭 시 크롬 열기 시트**: 시트 최상단에 큰 금색 버튼 **🚀 크롬으로 열어서 설치하기** (`intent://<host><path>#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=<인코딩된 https 주소>;end`) + **📋 주소 복사하기** 버튼 + 설명 `"카톡·피클 같은 앱 안 화면에서는 설치가 막혀 있어요. 위 버튼을 눌러 크롬으로 연 뒤 [앱 설치]를 누르시면 됩니다."` + `⋮ / ··· 메뉴 → 다른 브라우저로 열기` 안내.
@@ -27,8 +32,8 @@
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 앱 본체 (단일 HTML · 외부 CDN/네트워크 의존 0건 · 오프라인 동작 · 아이콘·향우회기 인라인 포함) |
-| `manifest.webmanifest` | 앱 이름·아이콘·테마 색·설치 설정 (version `2.0.2`) |
-| `sw.js` | 오프라인 캐시 서비스 워커 (캐시 `ansan-busan-v2.0.2`, index.html·네비게이션 network-first, 같은 출처 파일만 캐시) |
+| `manifest.webmanifest` | 앱 이름·아이콘·테마 색·설치 설정 (version `2.0.3`) |
+| `sw.js` | 오프라인 캐시 서비스 워커 (캐시 `ansan-busan-v2.0.3`, index.html·네비게이션 network-first, 같은 출처 파일만 캐시) |
 | `icons/icon-512.png` | 공식 앱 아이콘 (512×512) |
 | `icons/icon-192.png` | 공식 앱 아이콘 (192×192) |
 | `icons/apple-touch-icon.png` | 아이폰 홈 화면 아이콘 (180×180) |
@@ -38,7 +43,7 @@
 | `assets/emblem-round.jpg` | 앱 내부 원형 엠블럼 (160×160 · index.html에 인라인 포함) |
 | `README.md` | 이 안내 문서 |
 
-> 참고: `downloads/안산시부산향우회_회원관리.html` 은 같은 앱의 **단일 파일 오프라인 버전 v2.0.2**입니다.
+> 참고: `downloads/안산시부산향우회_회원관리.html` 은 같은 앱의 **단일 파일 오프라인 버전 v2.0.3**입니다.
 > 파일을 더블클릭해 PC·폰에서 바로 열어도 100% 동작합니다. (manifest·sw 등록 코드만 제외)
 
 ## 배포 방법 (GitHub Pages)
@@ -94,6 +99,6 @@
 
 ## 문의·수정
 
-- 원본 앱 파일: `downloads/안산시부산향우회_회원관리.html` (단일 HTML v2.0.2)
+- 원본 앱 파일: `downloads/안산시부산향우회_회원관리.html` (단일 HTML v2.0.3)
 - 회칙: `downloads/안산시부산향우회_회칙초안.md` (내용은 정식 회칙 — 파일명은 기존 경로 유지)
 - 앱 안 [회칙 보기]의 내용과 회칙 `.md` 파일은 완전히 동일합니다(빌드 시 그대로 삽입).
