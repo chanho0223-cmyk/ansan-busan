@@ -180,6 +180,7 @@ a{color:var(--navy-600)}
 .badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:.70rem;font-weight:800;line-height:1.5;white-space:nowrap;letter-spacing:0}
 .b-sample{background:var(--gold-50);color:var(--gold-600);border:1px dashed var(--gold);font-weight:800}
 .b-role-adm{background:#2B2F77;color:#fff}
+.b-role-super{background:linear-gradient(135deg,#D9A84E 0%,#96681B 100%);color:#FFF8E6;border:1px solid rgba(255,255,255,.45);box-shadow:0 1px 4px rgba(122,85,20,.28)}
 .b-role-exec{background:var(--navy);color:#fff}
 .b-role-normal{background:var(--navy-50);color:var(--navy-600);border:1px solid var(--line)}
 .b-pin{background:var(--gold-100);color:#6A4A14}
@@ -231,6 +232,25 @@ a{color:var(--navy-600)}
 
 .samplebar{display:flex;gap:8px;align-items:flex-start;background:var(--gold-50);border:1px solid var(--gold-100);border-radius:14px;padding:10px 12px;font-size:.78rem;color:#5B4114;line-height:1.45}
 .samplebar .sb-ic{flex:0 0 auto;font-size:.95rem}
+.samplebar.slim{align-items:center;padding:6px 10px;font-size:.71rem;border-radius:11px;line-height:1.4;color:#6A4E1A;background:var(--gold-50);border-color:var(--gold-100)}
+.samplebar.slim .sb-ic{font-size:.82rem}
+
+/* ===== v2.0.0 👑 대표 관리자 카드 ===== */
+.super-card{background:linear-gradient(150deg,#FCF7EC 0%,#F6E9CD 100%);border:1.5px solid var(--gold);border-radius:18px;padding:13px 13px 12px;box-shadow:var(--shadow-sm)}
+.super-card .sc-title{font-size:.92rem;font-weight:900;color:#5E4210;display:flex;align-items:center;gap:6px;line-height:1.35}
+.super-card .sc-sub{font-size:.78rem;color:#6A5324;line-height:1.5;margin-top:4px}
+.super-card .sc-sub b{color:#4E3608}
+
+/* ===== v2.0.0 회원 인물사진 크게보기 ===== */
+.avatar-zoom{position:relative;display:inline-flex;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;flex:0 0 auto}
+.avatar-zoom:active{transform:scale(.97)}
+.avatar-zoom .zoom-badge{position:absolute;right:-3px;bottom:-3px;width:27px;height:27px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.76rem;box-shadow:0 2px 6px rgba(9,38,60,.22);line-height:1}
+.avatar-zoom .zoom-badge.no{background:var(--navy-50);color:var(--navy);border-color:#C9D9E6}
+.photo-hint{font-size:.74rem;color:var(--navy-600);font-weight:700;background:var(--navy-50);border-radius:999px;padding:3px 10px;display:inline-flex;align-items:center;gap:4px}
+.photo-hint.no{color:var(--muted);background:var(--gray-soft)}
+.field-attn{outline:2.5px solid var(--red);outline-offset:3px;border-radius:14px;animation:fieldPulse .7s ease 2}
+@keyframes fieldPulse{0%{box-shadow:0 0 0 0 rgba(191,58,43,.45)}100%{box-shadow:0 0 0 12px rgba(191,58,43,0)}}
+.lb-close-btn{width:auto!important;padding:0 12px!important;gap:4px;font-size:.8rem!important;font-weight:800;white-space:nowrap}
 
 .quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .quick{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 6px 9px;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:84px;box-shadow:var(--shadow-sm);text-decoration:none;color:var(--ink);font-weight:800;font-size:.82rem;position:relative}
@@ -588,6 +608,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:28px;
 
 /* ===== 라이트박스 ===== */
 .lightbox{position:fixed;inset:0;z-index:120;background:#06131F;display:flex;flex-direction:column;color:#fff}
+.lightbox[hidden]{display:none!important}
 .lb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;flex:0 0 auto}
 .lb-title{font-size:.86rem;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb-top .iconbtn{background:rgba(255,255,255,.16);color:#fff}
@@ -819,9 +840,9 @@ html.inapp-zoom.vp-narrow .rcg{gap:7px}
 <div id="printDoc" class="print-doc"></div>
 
 <script type="text/plain" id="bylawSource">
-# (재)안산시부산향우회 회칙(안)
+# (재)안산시부산향우회 회칙
 
-제정 2026년 12월 30일 · 시행 2027년 1월 1일
+제정 2026년 12월 30일 · 시행 2026년 12월 30일
 
 ## 제1장 총칙
 
@@ -829,7 +850,7 @@ html.inapp-zoom.vp-narrow .rcg{gap:7px}
 이 회는 **(재)안산시부산향우회**(이하 "본회"라 한다)라 한다.
 
 ### 제2조 (목적)
-본회는 부산광역시 출신으로 경기도 안산시에 거주하거나 활동하는 사람들의 친목과 상부상조를 도모하고, 향토 문화의 계승·발전과 지역 사회 발전에 기여함을 목적으로 한다.
+본회는 부산광역시 출신이거나 부산광역시에 거주했던 사실이 있는 사람으로서 경기도 안산시에 거주하거나 활동하는 사람들의 친목과 상부상조를 도모하고, 향토 문화의 계승·발전과 지역 사회 발전에 기여함을 목적으로 한다.
 
 ### 제3조 (사무소)
 본회의 사무소는 경기도 안산시에 둔다. 다만 운영상 필요한 경우 이사회의 의결로 임시 사무소를 둘 수 있다.
@@ -843,15 +864,17 @@ html.inapp-zoom.vp-narrow .rcg{gap:7px}
 5. 향토 문화 계승 및 부산 향우의 위상 제고에 관한 사업
 6. 그 밖에 본회의 목적 달성에 필요한 사업
 
-## 제2장 회원
+## 제2장 회원 (회원 자격 및 가입 승인)
 
 ### 제5조 (회원의 자격)
-부산광역시(16개 구·군) 출신이거나 부산에 연고가 있는 사람으로서 본회의 목적에 찬동하고 이 회칙을 준수하며 가입 신청한 자는 회원이 될 수 있다.
+1. **부산광역시(16개 구·군) 출신자뿐만 아니라 부산광역시에 거주했던 사실이 있는 사람**도 본회의 정신(목적)에 동의하고 이 회칙을 준수하는 사람은 본회의 회원 자격을 갖는다.
+2. 회원이 되려는 사람은 제6조에 따라 가입을 신청하고 **임원진의 심의·승인**을 거쳐야 한다.
 
-### 제6조 (가입)
-1. 회원이 되려는 사람은 이름, 전화번호, 4자리 비밀번호(PIN), 출신 구·군, 출신 학교·기수, 안산 거주지(동·지회), 직업·상호 등 소정의 가입 정보를 제출하고 개인정보 수집·이용에 동의하여야 한다.
-2. 가입 신청은 관리자·회장·총무의 승인으로 확정되며, 승인 전에는 가입 승인 대기 상태로 둔다.
-3. 승인된 회원에게는 회원 번호와 앱의 회원 명부 등록이 부여된다.
+### 제6조 (가입 및 승인)
+1. 회원이 되려는 사람은 이름, 전화번호, 4자리 비밀번호(PIN), 출신 구·군(부산 출신 또는 부산 거주 경력), 출신 학교·기수, 안산 거주지(동·지회), 직업·상호 등 소정의 가입 정보를 제출하고 개인정보 수집·이용에 동의하여야 한다.
+2. 가입 신청자는 **반드시 임원진(회장단·이사회 또는 임원회의)의 심의·승인**을 거쳐야 정회원으로 확정된다.
+3. 임원진의 승인 전까지 가입 신청자는 **준회원(가입 승인 대기)** 상태로 두며, 정회원으로 확정되기 전에는 회원 명부 등재·의결권 등 정회원의 권리를 행사할 수 없다.
+4. 승인된 정회원에게는 회원 번호와 앱의 회원 명부 등록이 부여된다.
 
 ### 제7조 (회원의 권리와 의무)
 1. 회원은 총회에서의 의결권, 임원의 선거권 및 피선거권을 가지며 본회의 각종 행사·사업에 참여할 수 있다.
@@ -913,7 +936,8 @@ html.inapp-zoom.vp-narrow .rcg{gap:7px}
 지회장은 안산시 권역별 지회를 대표하여 지회 회원의 소통과 참여를 이끌고, 지회 행사를 주관한다.
 
 ### 제19조 (관리자)
-관리자는 본회 전자 회원관리 시스템(앱)의 운영과 회원 승인·권한을 관리하며, 회장·총무와 협의하여 운영한다.
+1. 관리자는 본회 전자 회원관리 시스템(앱)의 운영과 회원 승인·권한을 관리하며, 회장·총무와 협의하여 운영한다.
+2. 앱에는 **대표 관리자(최고 관리자)** 를 두어 관리자 권한 부여·회수, 임원진·직책 변경, 앱 전체 설정 등 전산 운영 전반을 총괄한다. 대표 관리자는 항상 1명 이상을 유지하며, 다른 회원에게 위임(이양)할 때에는 활동 기록에 남긴다.
 
 ## 제4장 총회 및 이사회
 
@@ -994,7 +1018,7 @@ html.inapp-zoom.vp-narrow .rcg{gap:7px}
 ## 부칙
 
 ### 제1조 (시행일)
-이 회칙은 2027년 1월 1일부터 시행한다.
+이 회칙은 2026년 12월 30일부터 시행한다.
 
 ### 제2조 (초대 임원)
 이 회칙 시행 당시 구성된 임원(회장 서영호, 수석부회장·부회장·총무·이사·감사·지회장)은 이 회칙에 따른 임원으로 본다.
@@ -1013,8 +1037,9 @@ var KEY='ansan_busan.v1';
 var SESSION_KEY='ansan_busan.session';
 var FONT_KEY='ansan_busan.font';
 var GEMINI_KEY='ansan_busan.gemini';
-var VERSION='1.1.1';
+var VERSION='2.0.0';
 var ORG_NAME='(재)안산시부산향우회';
+var ORIGIN_TYPES=['출신','거주'];   /* 부산 연고 구분: 부산 출신 | 부산 거주 경력자 */
 
 var ROLES=['회장','부회장','총무','이사','감사','일반회원'];
 var ROLE_ORDER={'회장':0,'부회장':1,'총무':2,'이사':3,'감사':4,'일반회원':5};
@@ -1055,7 +1080,7 @@ var ui={
   settingsOpen:{}
 };
 
-var draft={memberPhoto:'', postPhotos:[], albumPhotos:[], receiptImage:'', presidentPhoto:''};
+var draft={memberPhoto:'', postPhotos:[], albumPhotos:[], receiptImage:'', presidentPhoto:'', signupPhoto:'', realStartPhoto:''};
 var toastTimer=null;
 var sheetIsOpen=false, curSheet=null;
 
@@ -1169,6 +1194,14 @@ function roleBadge(role){
   return '<span class="badge '+cls+'">'+esc(role)+'</span>';
 }
 function adminBadge(){ return '<span class="badge b-role-adm">🛡️ 관리자</span>'; }
+function superAdminBadge(){ return '<span class="badge b-role-super">👑 대표 관리자</span>'; }
+function adminBadges(m){
+  if(!m) return '';
+  if(m.isSuperAdmin) return superAdminBadge();
+  if(m.isAdmin) return adminBadge();
+  return '';
+}
+function originLabel(m){ return (m && m.origin==='거주') ? '부산 거주 경력' : '부산 출신'; }
 function sampleBadge(obj){
   if(obj && obj.sample===false) return '';
   return '<span class="badge b-sample">샘플</span>';
@@ -1185,13 +1218,16 @@ function normMember(m){
   var name=normStr(m.name).trim();
   if(!name) return null;
   var role=ROLES.indexOf(m.role)>=0 ? m.role : '일반회원';
-  var isAdmin = !!m.isAdmin || m.role==='관리자';
+  var isSuperAdmin = !!m.isSuperAdmin;            /* 👑 대표 관리자(최고 관리자) */
+  var isAdmin = !!m.isAdmin || m.role==='관리자' || isSuperAdmin;  /* 대표 관리자는 항상 관리자 권한 포함 */
   var status = (m.status==='pending') ? 'pending' : ((m.status==='inactive') ? 'inactive' : 'approved');
   return {
     id: normStr(m.id) || uid('m'),
     name: name,
     role: role,
     isAdmin: isAdmin,
+    isSuperAdmin: isSuperAdmin,
+    origin: (m.origin==='거주') ? '거주' : '출신',
     phone: normStr(m.phone),
     pin: validPin(m.pin) ? String(m.pin) : '0000',
     gu: normStr(m.gu),
@@ -1496,6 +1532,12 @@ function normalize(s){
     settings: { maskOn: (s.settings && s.settings.maskOn===false) ? false : true },
     updatedAt: normStr(s.updatedAt)
   };
+  /* 👑 대표 관리자 마이그레이션(v1.1.x → v2.0.0): 대표 관리자가 없으면 승인된 기존 관리자 중 1명을 대표 관리자로 승격 */
+  if(!out.members.some(function(m){ return m.isSuperAdmin; })){
+    var cands=out.members.filter(function(m){ return m.isAdmin && m.status==='approved'; });
+    if(!cands.length) cands=out.members.filter(function(m){ return m.isAdmin; });
+    if(cands.length){ cands[0].isSuperAdmin=true; cands[0].isAdmin=true; }
+  }
   return out;
 }
 function loadState(){
@@ -1750,7 +1792,7 @@ function buildDemo(){
   var now=nowISO();
   var members=[
     {id:'m1', name:'서영호', role:'회장', phone:'', pin:'0000', gu:'해운대구', school:'', dong:'', job:'', birth:'', photo:'', memo:'실제 화환 기록 기준 확인 · 연락처 미입력', senior:false, joined:'2026-11-01', status:'approved', sample:false, consent:true},
-    {id:'m2', name:'김해운', role:'일반회원', isAdmin:true, phone:'010-0000-0001', pin:'0000', gu:'해운대구', school:'부산상고 35회', dong:'단원구 원곡동', job:'해운인쇄', birth:'1962-05-12', photo:'', memo:'관리자 권한 · 향우회 전산·앱 관리 담당', senior:false, joined:'2026-11-01', sample:true, consent:true},
+    {id:'m2', name:'김해운', role:'일반회원', isAdmin:true, isSuperAdmin:true, phone:'010-0000-0001', pin:'0000', gu:'해운대구', school:'부산상고 35회', dong:'단원구 원곡동', job:'해운인쇄', birth:'1962-05-12', photo:'', memo:'👑 대표 관리자 · 향우회 전산·앱 관리 담당', senior:false, joined:'2026-11-01', sample:true, consent:true},
     {id:'m3', name:'박낙동', role:'총무', phone:'010-0000-0002', pin:'0000', gu:'사하구', school:'부산동고 39회', dong:'상록구 본오동', job:'낙동정밀', birth:'1965-09-03', photo:'', memo:'회비·경조사·공지 담당', senior:false, joined:'2026-11-01', sample:true, consent:true},
     {id:'m4', name:'이광안', role:'부회장', phone:'010-0000-0003', pin:'0000', gu:'수영구', school:'부경고 38회', dong:'단원구 고잔동', job:'광안설비', birth:'1964-03-21', photo:'', memo:'고잔지회장 겸임', senior:false, joined:'2026-11-01', sample:true, consent:true},
     {id:'m5', name:'최오륙', role:'부회장', phone:'010-0000-0004', pin:'0000', gu:'사하구', school:'부산상고 36회', dong:'상록구 본오동', job:'오륙도수산', birth:'1963-11-08', photo:'', memo:'본오지회장 겸임', senior:false, joined:'2026-11-01', sample:true, consent:true},
@@ -1789,7 +1831,7 @@ function buildDemo(){
     {id:'n1', pinned:true, title:'[공지] 2027년 연회비 납부 안내', author:'총무 박낙동', authorId:'m3', content:'회원 여러분, 안녕하세요. (재)안산시부산향우회 총무 박낙동입니다.\n\n2027년 연회비를 아래와 같이 안내드립니다.\n\n· 일반회원: 연 100,000원\n· 임원(회장·부회장·총무·이사·관리자): 연 150,000원\n· 고문·원로: 면제\n· 납부 기간: 2027년 1월 1일 ~ 2월 28일\n· 납부 계좌: 샘플은행 000-0000-0000 (예금주: (재)안산시부산향우회) ※ 샘플 계좌이며 실제 계좌는 [관리 > 회비관리]에서 수정합니다.\n\n정기총회(2027년 1월 10일) 전까지 납부해 주시면 감사하겠습니다.\n문의: 총무 박낙동 010-0000-0002 (샘플)', comments:[{id:'c1', author:'윤자갈', authorId:'m9', text:'안내 감사합니다. 총회 전에 납부하겠습니다.', createdAt:'2026-12-27T09:12:00.000Z'},{id:'c2', author:'한송도', authorId:'m7', text:'부분납 잔액도 함께 납부하겠습니다.', createdAt:'2026-12-28T13:40:00.000Z'}], createdAt:'2026-12-26T01:00:00.000Z', sample:true},
     {id:'n2', pinned:true, title:'[공지] 2027년 정기총회 개최 안내 (1월 10일)', author:'총무 박낙동', authorId:'m3', content:'2027년 정기총회를 아래와 같이 개최합니다.\n\n· 일시: 2027년 1월 10일 (일) 오전 11시\n· 장소: 안산 그랜드컨벤션 3층 그랜드홀\n· 안건: 2026년 결산 승인, 2027년 사업계획·예산 승인, 회칙 개정(안) 심의, 임원 보고\n· 회비: 30,000원 (식사 포함)\n\n참석 여부는 [일정·행사]의 정기총회 상세에서 참석/불참/미정 투표로 알려주세요.', comments:[{id:'c3', author:'이광안', authorId:'m4', text:'고잔지회 회원들에게도 안내하겠습니다.', createdAt:'2026-12-28T05:20:00.000Z'}], createdAt:'2026-12-28T00:30:00.000Z', sample:true},
     {id:'n3', pinned:false, title:'향우 업체 등록 및 수정 안내', author:'관리자 김해운', authorId:'m2', content:'향우가 운영하는 사업장을 [회원 > 향우 업체]에 등록해 주세요.\n상호, 대표, 업종, 지역, 향우 혜택, 전화번호를 입력하면 회원들이 한눈에 보고 이용할 수 있습니다.\n등록·수정은 로그인 후 가능하며, 지도 검색 링크로 위치도 바로 확인할 수 있습니다.', comments:[], createdAt:'2026-12-24T02:00:00.000Z', sample:true},
-    {id:'n4', pinned:false, title:'신입 회원 가입 안내 — 가입 후 승인까지', author:'관리자 김해운', authorId:'m2', content:'오른쪽 위 [로그인] → [회원가입 신청]에서 이름, 전화번호, 4자리 PIN, 출신 구·군, 학교·기수, 안산 거주 동·지회, 직업·상호를 입력하고 개인정보 수집·이용에 동의해 주세요.\n가입 신청 후 관리자·회장·총무가 [관리 > 승인함]에서 승인하면 로그인할 수 있습니다.\n\n※ 이 앱은 지금 샘플 데이터로 둘러보는 중입니다. [관리 > 백업·설정]에서 샘플 데이터를 지우거나 JSON 백업·복원으로 실제 명부로 바로 전환할 수 있습니다.', comments:[], createdAt:'2026-12-20T03:00:00.000Z', sample:true}
+    {id:'n4', pinned:false, title:'신입 회원 가입 안내 — 가입 후 임원진 승인까지', author:'👑 대표 관리자 김해운', authorId:'m2', content:'오른쪽 위 [로그인] → [회원가입 신청]에서 이름, 전화번호, 4자리 PIN, 인물사진, 부산 연고(부산 출신 또는 부산 거주 경력)·구·군, 학교·기수, 안산 거주 동·지회, 직업·상호를 입력하고 개인정보 수집·이용에 동의해 주세요.\n회칙 제6조에 따라 가입 신청자는 반드시 임원진(회장단·이사회 또는 임원회의)의 심의·승인([관리 > 승인·권한]에서 처리)을 거쳐야 정회원으로 확정됩니다. 승인 전까지는 준회원(가입 승인 대기) 상태입니다.\n\n※ 이 앱은 지금 샘플 데이터로 둘러보는 중입니다. [관리 > 백업·설정 > 실제 명부 시작]에서 샘플 데이터를 지우고 본인을 👑 대표 관리자로 등록해 실제 명부로 바로 전환할 수 있습니다.', comments:[], createdAt:'2026-12-20T03:00:00.000Z', sample:true}
   ];
   var posts=[
     {id:'p1', category:'안부/소식', title:'새해 복 많이 받으세요! 안산에서 부산 바람 한 점 보내드립니다', author:'윤자갈', authorId:'m9', content:'회원 여러분, 한 해 동안 정말 수고 많으셨습니다.\n2027년 새해에는 온 가족 건강하시고 하시는 일 모두 번창하시길 바랍니다.\n정기총회 때 뵙겠습니다!', photos:[demoPhoto('bridge',0)], comments:[{id:'c11', author:'김해운', authorId:'m2', text:'윤자갈 회원님도 새해 복 많이 받으세요!', createdAt:'2026-12-29T02:10:00.000Z'},{id:'c12', author:'박낙동', authorId:'m3', text:'정기총회에서 뵙겠습니다. 감사합니다.', createdAt:'2026-12-29T03:25:00.000Z'}], likes:['m2','m3','m4','m6'], createdAt:'2026-12-29T00:40:00.000Z', sample:true},
@@ -1892,10 +1934,22 @@ function memberCanManage(m){ return !!m && (!!m.isAdmin || m.role==='회장' || 
 function managerCount(){ return approvedList().filter(memberCanManage).length; }
 function isLastManager(m){ return memberCanManage(m) && managerCount()<=1; }
 function adminCount(){ return approvedList().filter(function(m){ return !!m.isAdmin; }).length; }
+function generalAdminCount(){ return approvedList().filter(function(m){ return !!m.isAdmin && !m.isSuperAdmin; }).length; }
+function superAdminCount(){ return approvedList().filter(function(m){ return !!m.isSuperAdmin; }).length; }
+function isSuperMember(m){ return !!m && !!m.isSuperAdmin; }
 function isLastAdmin(m){ return !!m && !!m.isAdmin && adminCount()<=1; }
-function canGrantAdmin(){ var m=currentUser(); return !!m && !!m.isAdmin; }
+/* 👑 대표 관리자 전용: 관리자(isAdmin) 권한 부여·회수. 🛡️ 일반 관리자는 부여·회수 불가 */
+function canGrantAdmin(){ var m=currentUser(); return !!m && !!m.isSuperAdmin; }
+function isSuper(){ var m=currentUser(); return !!(m && m.isSuperAdmin); }
+function requireSuper(msg){
+  if(isSuper()) return true;
+  if(!currentUser()){ openGate('login', msg||'👑 대표 관리자 로그인 후 이용할 수 있습니다.'); return false; }
+  toast(msg||'👑 대표 관리자만 할 수 있습니다');
+  return false;
+}
 function actorLabel(m){
   if(!m) return '시스템';
+  if(m.isSuperAdmin) return '👑 대표 관리자 ' + m.name + ((m.role && m.role!=='일반회원') ? ' ('+m.role+')' : '');
   if(m.isAdmin) return (m.role==='일반회원' ? '관리자 ' : (m.role+' ')) + m.name + (m.role==='일반회원' ? '' : ' (관리자)');
   return m.role==='일반회원' ? m.name : (m.role+' '+m.name);
 }
@@ -2291,6 +2345,8 @@ function renderSheet(sh, keepScroll){
   else if(k==='ledger-form') openLedgerForm(sh.id||null);
   else if(k==='receipt-form') openReceiptForm(sh.id||null);
   else if(k==='install') openInstallGuide();
+  else if(k==='super-transfer') openSuperTransferSheet();
+  else if(k==='real-start') openRealStartSheet();
   else { hideSheetNow(); curSheet=null; }
 }
 
@@ -2310,12 +2366,12 @@ function renderTopbar(){
   var sub=$('#tbSub'); if(sub) sub.textContent=viewTitle();
   var subline=$('#tbSubline');
   if(subline){
-    subline.textContent = state.sample ? '샘플 데이터 둘러보기 · 관리>백업·설정에서 실제 명부로 전환' : '부산의 정을 안산에서 잇습니다';
+    subline.textContent = state.sample ? '샘플 데이터 체험 중 · 정식 전환은 [관리 › 백업·설정]' : ('부산의 정을 안산에서 잇습니다 · v'+VERSION);
   }
   var tb=$('#tbLogo'); if(tb && !tb.innerHTML) tb.innerHTML=emblemHTML();
   var auth=$('#authBtn');
   if(auth){
-    if(me){ auth.textContent='👤 '+me.name+'님'; auth.classList.add('on'); auth.setAttribute('data-act','open-me'); }
+    if(me){ auth.textContent=(me.isSuperAdmin?'👑 ':me.isAdmin?'🛡️ ':'👤 ')+me.name+'님'; auth.classList.add('on'); auth.setAttribute('data-act','open-me'); }
     else{ auth.textContent='로그인'; auth.classList.remove('on'); auth.setAttribute('data-act','open-login'); }
   }
   var fBig=$('#fontBig'), fNorm=$('#fontNormal');
@@ -2427,14 +2483,15 @@ function renderHome(){
   /* v1.1.0 폰 바로 설치 버튼 — 설치 완료·앱(standalone) 실행 중에는 렌더하지 않음 */
   h+=installBannerHTML();
   if(state.sample){
-    h+='<div class="samplebar"><span class="sb-ic">ℹ️</span><div>샘플 데이터로 먼저 둘러보실 수 있으며, JSON 백업/복원 및 회원 직접 등록으로 실제 명부로 바로 전환됩니다. <b>실제 회원 정보를 지어낸 샘플은 모두 [샘플] 배지로 표시</b>됩니다.</div></div>';
+    /* v2.0.0: 정식 운영용으로 슬림화한 한 줄 안내 (샘플 [샘플] 배지는 실제 명부 전환 전까지 유지) */
+    h+='<div class="samplebar slim"><span class="sb-ic">ℹ️</span><div>지금은 <b>[샘플]</b> 데이터로 둘러보는 중입니다 · 실제 명부 전환은 <b>관리 › 백업·설정</b></div></div>';
   }
   h+='<section class="hero">'
     + '<div class="hero-top">'
       + '<span class="hero-emblem">'+emblemHTML()+'</span>'
       + '<div><div class="hero-kicker">(재)안산시부산향우회</div><div class="hero-title">안산에 모인 부산 향우</div></div>'
     + '</div>'
-    + '<div class="hero-greet">'+(me ? '<b>'+esc(me.name)+'</b> '+(me.isAdmin?'🛡️ ':'')+esc((me.isAdmin && me.role==='일반회원') ? '관리자' : me.role)+'님, 반갑습니다. 오늘도 향우들과 따뜻한 소식을 나누어 보세요.' : '방문자님, 환영합니다. 로그인하시면 회원 연락처·회비관리·글쓰기를 이용할 수 있습니다.')+'</div>'
+    + '<div class="hero-greet">'+(me ? '<b>'+esc(me.name)+'</b> '+(me.isSuperAdmin?'👑 ':me.isAdmin?'🛡️ ':'')+esc(me.isSuperAdmin ? '대표 관리자' : ((me.isAdmin && me.role==='일반회원') ? '관리자' : me.role))+'님, 반갑습니다. 오늘도 향우들과 따뜻한 소식을 나누어 보세요.' : '방문자님, 환영합니다. 로그인하시면 회원 연락처·회비관리·글쓰기를 이용할 수 있습니다.')+'</div>'
     + '<span class="hero-date">📅 '+fmtFull(today)+'</span>'
     + '<svg class="hero-waves" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q95 10 190 34 T380 36 T570 30 T760 38 V70 H0Z" fill="rgba(255,255,255,.10)"/><path d="M0 52 Q95 26 190 46 T380 48 T570 44 T760 50 V70 H0Z" fill="rgba(255,255,255,.13)"/></svg>'
     + '</section>';
@@ -2453,7 +2510,7 @@ function renderHome(){
     var hmPend=pendingList().length, hmWd=withdrawReqList().length;
     h+='<button type="button" class="quick" data-act="quick-approve" style="flex-direction:row;justify-content:flex-start;gap:10px;padding:11px 13px;min-height:64px;width:100%;text-align:left">'
       + '<span class="qi" style="background:var(--amber-soft)">✅</span>'
-      + '<span style="flex:1;min-width:0;text-align:left"><span style="display:block;font-weight:900;font-size:.9rem">승인·권한 관리</span><span class="tiny">가입 승인 대기 '+hmPend+'명 · 탈퇴 신청 '+hmWd+'명 · 관리자 권한 '+adminCount()+'명</span></span>'
+      + '<span style="flex:1;min-width:0;text-align:left"><span style="display:block;font-weight:900;font-size:.9rem">승인·권한 관리</span><span class="tiny">승인 대기 '+hmPend+'명 · 탈퇴 신청 '+hmWd+'명 · 👑 대표 '+superAdminCount()+'명 · 🛡️ 관리자 '+generalAdminCount()+'명</span></span>'
       + (hmPend>0?'<span class="badge b-pending" style="font-size:.76rem">승인 대기 '+hmPend+'</span>':'<span class="badge b-ok">대기 없음</span>')
       + '<span style="color:var(--muted);font-weight:800">›</span></button>';
   }
@@ -2580,7 +2637,7 @@ function memberListInner(){
     else if(ui.roleFilter && m.role!==ui.roleFilter) return false;
     if(ui.feeFilter && ui.feeFilter!=='all'){ if(feeOf(m, yr).status!==ui.feeFilter) return false; }
     if(q){
-      var hay=[m.name, m.gu, m.dong, m.role, m.job, m.school, m.memo].concat(m.isAdmin?['관리자']:[]).join(' ').toLowerCase();
+      var hay=[m.name, m.gu, m.dong, m.role, m.job, m.school, m.memo, originLabel(m)].concat(m.isSuperAdmin?['대표 관리자']:(m.isAdmin?['관리자']:[])).join(' ').toLowerCase();
       if(hay.indexOf(q)<0) return false;
     }
     return true;
@@ -2594,12 +2651,12 @@ function memberListInner(){
   h+='<div class="mlist" style="margin-top:8px">';
   list.forEach(function(m){
     var f=feeOf(m, yr);
-    var sub=[m.gu?('출신 '+m.gu):'', m.dong, m.job, m.school].filter(Boolean).join(' · ');
+    var sub=[m.gu?((m.origin==='거주'?'부산 거주 경력 ':'출신 ')+m.gu):(m.origin==='거주'?'부산 거주 경력':''), m.dong, m.job, m.school].filter(Boolean).join(' · ');
     var ph=showPhone(m);
     h+='<button type="button" class="mcard" data-act="member-open" data-id="'+m.id+'">'
       + avatarHTML(m)
       + '<span class="mcard-main">'
-        + '<span class="mcard-name">'+esc(m.name)+' '+sampleBadge(m)+(m.isAdmin?' '+adminBadge():'')+' '+roleBadge(m.role)+(m.senior?' <span class="badge b-ok">고문·원로</span>':'')+(m.withdrawRequested?' <span class="badge b-req">탈퇴 신청</span>':'')+(m.sample?'':(m.phone?'':' <span class="badge b-cat">연락처 미입력</span>'))+'</span>'
+        + '<span class="mcard-name">'+esc(m.name)+' '+sampleBadge(m)+(adminBadges(m)?' '+adminBadges(m):'')+' '+roleBadge(m.role)+(m.senior?' <span class="badge b-ok">고문·원로</span>':'')+(m.withdrawRequested?' <span class="badge b-req">탈퇴 신청</span>':'')+(m.sample?'':(m.phone?'':' <span class="badge b-cat">연락처 미입력</span>'))+'</span>'
         + '<span class="mcard-sub" style="display:block">'+esc(sub||'정보 미입력')+'</span>'
         + '<span class="mcard-sub" style="display:block">📞 '+esc(ph||'연락처 미입력')+'</span>'
       + '</span>'
@@ -2632,11 +2689,17 @@ function openMember(id){
   var pend=isPending(m);
   var inact=isInactive(m);
   var h='';
+  /* v2.0.0: 프로필 사진(인물사진) 확대 보기 — 사진이 있으면 🔍 배지, 없으면 📷 배지 */
   h+='<div class="det-head">'
-    + avatarHTML(m,'xl')
+    + '<button type="button" class="avatar-zoom" id="memberPhotoZoom" data-act="member-photo" data-id="'+m.id+'" aria-label="'+(m.photo?'회원 인물사진 크게 보기':'등록된 인물사진이 없습니다')+'">'
+      + avatarHTML(m,'xl')
+      + (m.photo?'<span class="zoom-badge" aria-hidden="true">🔍</span>':'<span class="zoom-badge no" aria-hidden="true">📷</span>')
+    + '</button>'
+    + (m.photo?'<div class="photo-hint">🔍 사진을 누르면 크게 보입니다</div>'
+      : '<div class="photo-hint no">📷 등록된 인물사진 없음'+((mgr||self)?' · [정보 수정]에서 등록':'')+'</div>')
     + '<div class="det-name">'+esc(m.name)+'</div>'
-    + '<div class="pill-row">'+sampleBadge(m)+(m.isAdmin?adminBadge():'')+roleBadge(m.role)+(m.senior?'<span class="badge b-ok">고문·원로</span>':'')+(pend?'<span class="badge b-pending">⏳ 가입 승인 대기</span>':'')+(inact?'<span class="badge b-req">🚪 탈퇴(비활성)</span>':'')+(m.withdrawRequested?'<span class="badge b-req">🗑️ 탈퇴 신청 · 승인 대기</span>':'')+(!m.phone?'<span class="badge b-cat">연락처 미입력</span>':'')+'</div>'
-    + '<div class="det-sub">'+esc([m.job, m.gu?('출신 '+m.gu):'', m.dong].filter(Boolean).join(' · ')||'프로필 정보 미입력')+'</div>'
+    + '<div class="pill-row">'+sampleBadge(m)+(adminBadges(m)?adminBadges(m):'')+roleBadge(m.role)+(m.senior?'<span class="badge b-ok">고문·원로</span>':'')+(pend?'<span class="badge b-pending">⏳ 가입 승인 대기(준회원)</span>':'')+(inact?'<span class="badge b-req">🚪 탈퇴(비활성)</span>':'')+(m.withdrawRequested?'<span class="badge b-req">🗑️ 탈퇴 신청 · 승인 대기</span>':'')+(!m.phone?'<span class="badge b-cat">연락처 미입력</span>':'')+'</div>'
+    + '<div class="det-sub">'+esc([m.job, m.gu?((m.origin==='거주'?'부산 거주 경력 ':'출신 ')+m.gu):'', m.dong].filter(Boolean).join(' · ')||'프로필 정보 미입력')+'</div>'
     + '</div>';
 
   /* 연락처 버튼 */
@@ -2656,8 +2719,9 @@ function openMember(id){
   /* 기본 정보 */
   var info='';
   info+=kvRow('직책', roleBadge(m.role));
-  info+=kvRow('관리자 권한', m.isAdmin? '<span class="badge b-role-adm">🛡️ 관리자 권한 보유</span>' : '<span class="sub">없음</span>');
-  info+=kvRow('출신 구·군', esc(m.gu||'-'));
+  info+=kvRow('관리자 권한', m.isSuperAdmin? '<span class="badge b-role-super">👑 대표 관리자 (모든 관리 권한)</span>' : (m.isAdmin? '<span class="badge b-role-adm">🛡️ 일반 관리자 권한 보유</span>' : '<span class="sub">없음</span>'));
+  info+=kvRow('부산 연고', esc(originLabel(m)));
+  info+=kvRow(m.origin==='거주'?'거주 구·군':'출신 구·군', esc(m.gu||'-'));
   info+=kvRow('안산 거주지', esc(m.dong||'-'));
   info+=kvRow('출신 학교·기수', esc(m.school||'-'));
   info+=kvRow('직업·상호', esc(m.job||'-'));
@@ -2692,10 +2756,16 @@ function openMember(id){
     }
     if(mgr){
       acts+='<button type="button" class="btn soft" data-act="member-role" data-id="'+m.id+'">🎖️ 직책 변경</button>';
-      acts+='<button type="button" class="btn ghost" data-act="member-pin" data-id="'+m.id+'">🔑 PIN 초기화</button>';
+      if(!m.isSuperAdmin || isSuper()) acts+='<button type="button" class="btn ghost" data-act="member-pin" data-id="'+m.id+'">🔑 PIN 초기화</button>';
     }
-    if(canGrantAdmin()){
-      acts+='<button type="button" class="btn '+(m.isAdmin?'warn':'gold')+'" data-act="member-admin-toggle" data-id="'+m.id+'">'+(m.isAdmin?'🛡️ 관리자 권한 해제':'🛡️ 관리자 권한 부여')+'</button>';
+    if(canGrantAdmin() && !m.isSuperAdmin){
+      acts+='<button type="button" class="btn '+(m.isAdmin?'warn':'gold')+'" data-act="member-admin-toggle" data-id="'+m.id+'">'+(m.isAdmin?'🛡️ 일반 관리자 권한 회수':'🛡️ 일반 관리자 권한 부여')+'</button>';
+    }
+    if(m.isSuperAdmin){
+      if(canGrantAdmin() && self && approvedList().length>1){
+        acts+='<button type="button" class="btn gold" data-act="super-transfer" data-id="'+m.id+'">👑 대표 관리자 위임(이양)</button>';
+      }
+      warnNote='👑 대표 관리자는 스스로 권한 해제·탈퇴할 수 없습니다. 다른 회원에게 [대표 관리자 위임(이양)]해야만 바뀝니다.';
     }
     if(m.withdrawRequested){
       if(mgr){
@@ -2706,11 +2776,11 @@ function openMember(id){
         acts+='<button type="button" class="btn ghost" data-act="member-withdraw-cancel" data-id="'+m.id+'">탈퇴 신청 철회</button>';
       }
     } else {
-      if(self){
+      if(self && !m.isSuperAdmin){
         if(isLastAdmin(m)) warnNote='⚠️ 관리자 권한을 가진 회원이 1명뿐이라 탈퇴 신청을 할 수 없습니다. 다른 회원에게 먼저 관리자 권한을 부여해 주세요.';
         else acts+='<button type="button" class="btn ghost" data-act="member-withdraw-req" data-id="'+m.id+'">탈퇴 신청</button>';
       }
-      if(mgr && !self){
+      if(mgr && !self && !m.isSuperAdmin){
         acts+='<button type="button" class="btn warn" data-act="member-deactivate" data-id="'+m.id+'">탈퇴(비활성) 처리</button>';
       }
     }
@@ -2721,6 +2791,19 @@ function openMember(id){
   if(warnNote) h+='<div class="form-note" style="background:var(--amber-soft);color:var(--amber);font-weight:700">'+esc(warnNote)+'</div>';
   if(acts) h+='<div class="block-title">🛠️ 관리</div><div class="btn-row">'+acts+'</div>';
   showSheet((pend?'가입 승인 대기 회원':(inact?'탈퇴(비활성) 회원':(self?'내 정보':m.name+' 회원'))), h, {kind:'member', id:id}, true);
+}
+/* v2.0.0: 회원 상세 인물사진 크게보기(라이트박스) */
+function openMemberPhoto(id){
+  var m=findMember(id); if(!m) return;
+  var me=currentUser();
+  var canEditPhoto=canManage() || isSelf(id);
+  if(!m.photo){
+    toast('등록된 인물사진이 없습니다.'+(canEditPhoto?' [정보 수정]에서 인물사진을 등록해 주세요.':''));
+    return;
+  }
+  var roleTxt = m.isSuperAdmin ? '👑 대표 관리자' : (m.isAdmin ? '🛡️ 일반 관리자' : m.role);
+  var cap=[m.name+' · '+roleTxt, originLabel(m)+(m.gu?' '+m.gu:''), m.dong, m.job].filter(Boolean).join(' · ');
+  openLightbox({ photos:[m.photo], idx:0, title:'👤 '+m.name+' 인물사진', caption:cap });
 }
 function kvRow(k, v, cls){
   return '<div class="kv"><div class="k">'+esc(k)+'</div><div class="v '+(cls||'')+'">'+v+'</div></div>';
@@ -2736,6 +2819,7 @@ function openMemberForm(id, isNew){
     if(!requireManager('회원 추가는 관리자·회장·총무만 할 수 있습니다')) return;
   } else {
     if(!mgr && !isSelf(id)){ toast('본인 또는 관리자·회장·총무만 수정할 수 있습니다'); return; }
+    if(m && m.isSuperAdmin && !isSelf(id) && !isSuper()){ toast('👑 대표 관리자 정보는 본인 또는 👑 대표 관리자만 수정할 수 있습니다'); return; }
   }
   var dkey='member:'+(id||'new');
   if(draft.memberPhotoFor !== dkey){ draft.memberPhoto = m ? (m.photo||'') : ''; draft.memberPhotoFor = dkey; }
@@ -2744,32 +2828,40 @@ function openMemberForm(id, isNew){
   var roleSel = (mgr && id && m) ? ROLES : null;
   var h='<form class="form" data-form="member" autocomplete="off">'
     + '<input type="hidden" name="id" value="'+(id?esc(id):'')+'">'
-    + '<div class="field"><span class="flabel">프로필 사진 <em>자동으로 240px로 줄여 저장</em></span>'
+    + '<div class="field" id="memberPhotoField"><span class="flabel">인물사진 '+(id?'<em>자동으로 240px로 줄여 저장</em>':'<b>*</b> <em>필수 · 자동으로 240px로 줄여 저장</em>')+'</span>'
       + '<div class="photo-pick"><span id="memberPhotoPrev">'+(draft.memberPhoto?'<img src="'+draft.memberPhoto+'" alt="">':'<span class="ph">👤</span>')+'</span>'
-        + '<label class="btn soft sm filebtn">📷 사진 선택<input type="file" accept="image/*" data-change="member-photo"></label>'
-        + '<button type="button" class="btn ghost sm" id="memberPhotoRemoveBtn" data-act="member-photo-clear" style="'+(draft.memberPhoto?'':'display:none')+'">사진 제거</button></div></div>'
+        + '<div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:140px">'
+          + '<label class="btn soft sm filebtn">📷 카메라로 촬영<input type="file" accept="image/*" capture="user" data-change="member-photo"></label>'
+          + '<label class="btn soft sm filebtn">🖼️ 앨범에서 선택·변경<input type="file" accept="image/*" data-change="member-photo"></label>'
+          + '<button type="button" class="btn ghost sm" id="memberPhotoRemoveBtn" data-act="member-photo-clear" style="'+(draft.memberPhoto?'':'display:none')+'">사진 제거</button>'
+        + '</div></div>'
+      + ((id && m && !m.photo && !draft.memberPhoto)?'<div class="form-note" style="background:var(--amber-soft);color:var(--amber);font-weight:700;margin-top:6px">📷 이 회원은 등록된 인물사진이 없습니다. [카메라로 촬영] 또는 [앨범에서 선택]으로 인물사진을 등록해 주세요.</div>':'')
+      + '</div>'
     + '<label class="field"><span class="flabel">이름 <b>*</b></span><input class="inp" name="name" maxlength="20" value="'+esc(v('name'))+'" required></label>'
     + '<label class="field"><span class="flabel">전화번호 <em>로그인 아이디</em></span><input class="inp" name="phone" type="tel" inputmode="tel" maxlength="20" value="'+esc(v('phone'))+'" placeholder="010-0000-0000"></label>'
     + '<div class="frow">'
-      + '<label class="field"><span class="flabel">출신 구·군</span><select class="inp" name="gu"><option value="">선택</option>'+BUSAN_GU.map(function(g){ return '<option value="'+esc(g)+'"'+(v('gu')===g?' selected':'')+'>'+esc(g)+'</option>'; }).join('')+'</select></label>'
-      + '<label class="field"><span class="flabel">출신 학교·기수</span><input class="inp" name="school" maxlength="30" value="'+esc(v('school'))+'" placeholder="예) 부산상고 35회"></label>'
+      + '<label class="field"><span class="flabel">부산 연고</span><select class="inp" name="origin"><option value="출신"'+(v('origin','출신')==='출신'?' selected':'')+'>부산 출신</option><option value="거주"'+(v('origin','출신')==='거주'?' selected':'')+'>부산 거주 경력자</option></select></label>'
+      + '<label class="field"><span class="flabel">출신·거주 구·군</span><select class="inp" name="gu"><option value="">선택</option>'+BUSAN_GU.map(function(g){ return '<option value="'+esc(g)+'"'+(v('gu')===g?' selected':'')+'>'+esc(g)+'</option>'; }).join('')+'</select></label>'
     + '</div>'
     + '<div class="frow">'
-      + '<label class="field"><span class="flabel">안산 거주 동·지회</span><input class="inp" name="dong" maxlength="30" value="'+esc(v('dong'))+'" placeholder="예) 단원구 원곡동"></label>'
+      + '<label class="field"><span class="flabel">출신 학교·기수</span><input class="inp" name="school" maxlength="30" value="'+esc(v('school'))+'" placeholder="예) 부산상고 35회"></label>'
       + '<label class="field"><span class="flabel">직업·상호</span><input class="inp" name="job" maxlength="30" value="'+esc(v('job'))+'" placeholder="예) 해운인쇄"></label>'
     + '</div>'
     + '<div class="frow">'
+      + '<label class="field"><span class="flabel">안산 거주 동·지회</span><input class="inp" name="dong" maxlength="30" value="'+esc(v('dong'))+'" placeholder="예) 단원구 원곡동"></label>'
       + '<label class="field"><span class="flabel">생년월일</span><input class="inp" name="birth" maxlength="10" value="'+esc(v('birth'))+'" placeholder="YYYY-MM-DD"></label>'
-      + '<label class="field"><span class="flabel">양력/음력</span><select class="inp" name="birthLunar"><option value="양"'+(v('birthLunar','양')==='양'?' selected':'')+'>양력</option><option value="음"'+(v('birthLunar','양')==='음'?' selected':'')+'>음력</option></select></label>'
-    + '</div>';
+    + '</div>'
+    + '<label class="field"><span class="flabel">양력/음력</span><select class="inp" name="birthLunar"><option value="양"'+(v('birthLunar','양')==='양'?' selected':'')+'>양력</option><option value="음"'+(v('birthLunar','양')==='음'?' selected':'')+'>음력</option></select></label>';
   if(mgr && id && m){
     h+='<label class="field"><span class="flabel">직책</span><select class="inp" name="role">'+ROLES.map(function(r){ return '<option value="'+esc(r)+'"'+(m.role===r?' selected':'')+'>'+esc(r)+'</option>'; }).join('')+'</select></label>';
   }
   if(mgr){
     h+='<label class="checkline"><input type="checkbox" name="senior"'+(v('senior')?' checked':'')+'><span>고문·원로 (회비 면제 대상)<div class="consent-text">체크하면 회비 기준에서 면제로 처리됩니다.</div></span></label>';
   }
-  if(canGrantAdmin()){
-    h+='<label class="checkline"><input type="checkbox" name="isAdmin"'+(m&&m.isAdmin?' checked':'')+'><span>🛡️ 관리자 권한 부여<div class="consent-text">직책과 별개로 관리자 권한을 줍니다. 승인·공지·일정·회비·경조사 관리와 다른 회원의 관리자 권한 부여·해제가 가능합니다. (마지막 관리자는 해제할 수 없습니다)</div></span></label>';
+  if(canGrantAdmin() && !(m && m.isSuperAdmin)){
+    h+='<label class="checkline"><input type="checkbox" name="isAdmin"'+(m&&m.isAdmin?' checked':'')+'><span>🛡️ 일반 관리자 권한 부여<div class="consent-text">직책과 별개로 운영 업무(승인·공지·일정·회비·경조사·영수증) 권한을 줍니다. 👑 대표 관리자만 부여·회수할 수 있습니다.</div></span></label>';
+  } else if(m && m.isSuperAdmin){
+    h+='<div class="form-note" style="background:var(--gold-50);color:#5E4210;font-weight:700">👑 이 회원은 <b>대표 관리자(최고 관리자)</b>입니다. 관리자 권한·대표 관리자 지위는 보호되며, [관리 > 승인·권한]의 <b>대표 관리자 위임(이양)</b>으로만 바꿀 수 있습니다.</div>';
   }
   h+='<label class="field"><span class="flabel">가입일</span><input class="inp" name="joined" type="date" value="'+esc(v('joined', todayISO()))+'"></label>'
     + '<label class="field"><span class="flabel">메모</span><textarea class="inp" name="memo" maxlength="200" placeholder="역할·담당·비고">'+esc(v('memo'))+'</textarea></label>';
@@ -2786,6 +2878,7 @@ function openMemberForm(id, isNew){
 function openRoleSheet(id){
   if(!requireManager('직책 변경은 관리자·회장·총무만 할 수 있습니다')) return;
   var m=findMember(id); if(!m) return;
+  if(m.isSuperAdmin && !isSuper()){ toast('👑 대표 관리자의 직책 변경은 👑 대표 관리자만 할 수 있습니다'); return; }
   var h='<form class="form" data-form="role">'
     + '<input type="hidden" name="id" value="'+esc(id)+'">'
     + '<div class="form-note"><b>'+esc(m.name)+'</b> 회원의 직책을 바꿉니다. 관리자·회장·총무는 승인·공지·일정·회비·경조사 관리 권한을 가집니다.</div>'
@@ -2796,6 +2889,7 @@ function openRoleSheet(id){
 function openPinSheet(id){
   if(!requireManager('PIN 초기화는 관리자·회장·총무만 할 수 있습니다')) return;
   var m=findMember(id); if(!m) return;
+  if(m.isSuperAdmin && !isSuper()){ toast('👑 대표 관리자의 PIN 초기화는 👑 대표 관리자만 할 수 있습니다'); return; }
   var h='<form class="form" data-form="pin">'
     + '<input type="hidden" name="id" value="'+esc(id)+'">'
     + '<div class="form-note"><b>'+esc(m.name)+'</b> 회원의 4자리 PIN을 새로 정합니다. 회원에게 새 PIN을 따로 알려 주세요.</div>'
@@ -2820,7 +2914,7 @@ function orgMemberCardHTML(m, opts){
   c+='<button type="button" class="ocard'+(opts.lead?' lead':'')+'" data-act="member-open" data-id="'+m.id+'">'
     + avatarHTML(m)
     + '<div class="o-title">'+esc(opts.title||m.role)+'</div>'
-    + '<div class="o-name">'+esc(m.name)+' '+sampleBadge(m)+(m.isAdmin?' '+adminBadge():'')+'</div>'
+    + '<div class="o-name">'+esc(m.name)+' '+sampleBadge(m)+(adminBadges(m)?' '+adminBadges(m):'')+'</div>'
     + '<div class="o-phone">📞 '+esc(ph)+'</div>'
     + (m.note||m.memo ? '<div class="o-note">'+esc(m.memo&&m.memo.length>26?m.memo.slice(0,26)+'…':m.memo)+'</div>' : '')
     + '</button>';
@@ -2856,7 +2950,7 @@ function orgNowHTML(){
   var mgr=canManage();
   var h='';
   h+='<div class="org-hero"><span class="emblem-wrap">'+emblemHTML()+'</span>'
-    + '<div style="min-width:0"><div class="oh-t">현직 임원진</div><div class="oh-s">제4기 임원진 (2026~2027) · 회장 '+orgMembersByRole('회장').length+' · 부회장 '+orgMembersByRole('부회장').length+' · 이사 '+orgMembersByRole('이사').length+' · 감사 '+(orgMembersByRole('감사').length+orgExtrasOf('감사').length)+' · 지회장 '+orgExtrasOf('지회장').length+' · 🛡️ 관리자 권한 '+adminCount()+'</div></div></div>';
+    + '<div style="min-width:0"><div class="oh-t">현직 임원진</div><div class="oh-s">제4기 임원진 (2026~2027) · 회장 '+orgMembersByRole('회장').length+' · 부회장 '+orgMembersByRole('부회장').length+' · 이사 '+orgMembersByRole('이사').length+' · 감사 '+(orgMembersByRole('감사').length+orgExtrasOf('감사').length)+' · 지회장 '+orgExtrasOf('지회장').length+' · 👑 대표 '+superAdminCount()+' · 🛡️ 일반 관리자 '+generalAdminCount()+'</div></div></div>';
   h+='<div class="btn-row">'
     + '<button type="button" class="btn soft sm" data-act="org-print">🖨️ 조직도 인쇄</button>'
     + '<button type="button" class="btn soft sm" data-act="org-share">📋 조직도 공유문 복사</button>'
@@ -2881,7 +2975,7 @@ function orgNowHTML(){
   var staff=orgMembersByRole('총무').concat(orgAdminsForStaff());
   h+='<div class="org-sec-title">🗂️ 사무국 · 관리자</div><div class="org-grid">';
   if(staff.length){
-    staff.forEach(function(m){ h+=orgMemberCardHTML(m,{title:(m.role==='총무'?'총무 (사무국장)':'관리자 (전산 · 🛡️)'), mgr:mgr}); });
+    staff.forEach(function(m){ h+=orgMemberCardHTML(m,{title:(m.isSuperAdmin?'👑 대표 관리자 (전산 총괄)':(m.role==='총무'?'총무 (사무국장)':'관리자 (전산 · 🛡️)')), mgr:mgr}); });
   } else {
     h+='<div class="card" style="grid-column:1/-1"><div class="sub">등록된 총무·관리자가 없습니다.</div></div>';
   }
@@ -3203,7 +3297,7 @@ function orgShareText(){
   orgMembersByRole('총무').forEach(function(m){ t+='· 총무 '+m.name+'\n'; });
   orgAdminsForStaff().forEach(function(m){ t+='· 관리자(전산) '+m.name+'\n'; });
   var admins=approvedList().filter(function(m){ return !!m.isAdmin; }).sort(function(a,b){ return (ROLE_ORDER[a.role]||9)-(ROLE_ORDER[b.role]||9); });
-  if(admins.length){ t+='\n■ 관리자 권한 보유자 ('+admins.length+'명)\n'; admins.forEach(function(m){ t+='· '+m.role+' '+m.name+'\n'; }); }
+  if(admins.length){ t+='\n■ 관리자 권한 보유자 ('+admins.length+'명)\n'; admins.forEach(function(m){ t+='· '+(m.isSuperAdmin?'👑 대표 관리자 ':'🛡️ 관리자 ')+m.role+' '+m.name+'\n'; }); }
   var a=orgMembersByRole('감사').map(function(m){ return {title:'감사', name:m.name}; }).concat(orgExtrasOf('감사').map(function(o){ return {title:o.title, name:o.name}; }));
   if(a.length){ t+='\n■ 감사\n'; a.forEach(function(o){ t+='· '+o.title+' '+o.name+'\n'; }); }
   var d=orgMembersByRole('이사');
@@ -3221,13 +3315,14 @@ function orgShareText(){
 function printOrg(){
   var h='<div class="pr-head"><div><div class="pr-org">'+ORG_NAME+'</div><div>임원 · 역대 회장단 조직도</div></div><div class="pr-meta">출력일 '+fmtFull(todayISO())+'</div></div>';
   h+='<h2>현직 임원진</h2><table><thead><tr><th>구분</th><th>직책</th><th>성함</th><th>연락처</th><th>비고</th></tr></thead><tbody>';
-  function row(grp, title, name, phone, note, adm){ return '<tr><td>'+esc(grp)+'</td><td>'+esc(title)+'</td><td>'+esc(name)+'</td><td>'+esc(phone||'미입력')+'</td><td>'+(adm?'관리자':'')+'</td><td>'+esc(note||'')+'</td></tr>'; }
+  function row(grp, title, name, phone, note, adm){ return '<tr><td>'+esc(grp)+'</td><td>'+esc(title)+'</td><td>'+esc(name)+'</td><td>'+esc(phone||'미입력')+'</td><td>'+esc(adm||'')+'</td><td>'+esc(note||'')+'</td></tr>'; }
   h=h.replace('<th>연락처</th><th>비고</th>', '<th>연락처</th><th>관리자 권한</th><th>비고</th>');
-  orgMembersByRole('회장').forEach(function(m){ h+=row('회장단','회장',m.name,m.phone,m.memo,m.isAdmin); });
-  orgMembersByRole('부회장').forEach(function(m,i){ h+=row('회장단',(i===0?'수석부회장':'부회장'),m.name,m.phone,m.memo,m.isAdmin); });
-  orgMembersByRole('총무').forEach(function(m){ h+=row('사무국','총무(사무국장)',m.name,m.phone,m.memo,m.isAdmin); });
-  orgAdminsForStaff().forEach(function(m){ h+=row('사무국','관리자(전산)',m.name,m.phone,m.memo,m.isAdmin); });
-  orgMembersByRole('감사').forEach(function(m){ h+=row('감사','감사',m.name,m.phone,m.memo,m.isAdmin); });
+  function admTxt(m){ return m.isSuperAdmin?'👑 대표 관리자':(m.isAdmin?'🛡️ 관리자':''); }
+  orgMembersByRole('회장').forEach(function(m){ h+=row('회장단','회장',m.name,m.phone,m.memo,admTxt(m)); });
+  orgMembersByRole('부회장').forEach(function(m,i){ h+=row('회장단',(i===0?'수석부회장':'부회장'),m.name,m.phone,m.memo,admTxt(m)); });
+  orgMembersByRole('총무').forEach(function(m){ h+=row('사무국','총무(사무국장)',m.name,m.phone,m.memo,admTxt(m)); });
+  orgAdminsForStaff().forEach(function(m){ h+=row('사무국','관리자(전산)',m.name,m.phone,m.memo,admTxt(m)); });
+  orgMembersByRole('감사').forEach(function(m){ h+=row('감사','감사',m.name,m.phone,m.memo,admTxt(m)); });
   orgExtrasOf('감사').forEach(function(o){ h+=row('감사',o.title,o.name,o.phone||(o.memberId&&findMember(o.memberId)?findMember(o.memberId).phone:''),o.note,false); });
   orgMembersByRole('이사').forEach(function(m){ h+=row('이사','이사',m.name,m.phone,m.memo,m.isAdmin); });
   orgExtrasOf('지회장').forEach(function(o){ h+=row('지회장',o.title,o.name,o.phone||(o.memberId&&findMember(o.memberId)?findMember(o.memberId).phone:''),o.note); });
@@ -3876,10 +3971,10 @@ function renderLightbox(){
   if(!el) return;
   var s=lb;
   var img=s.photos[s.idx]||'';
-  var h='<div class="lb-top"><div class="lb-title">'+esc(s.title)+(s.photos.length>1?' · '+(s.idx+1)+' / '+s.photos.length:'')+'</div><button type="button" class="iconbtn sm" data-act="lb-close" aria-label="닫기">✕</button></div>'
-    + '<div class="lb-stage">'
+  var h='<div class="lb-top"><div class="lb-title">'+esc(s.title)+(s.photos.length>1?' · '+(s.idx+1)+' / '+s.photos.length:'')+'</div><button type="button" class="iconbtn sm lb-close-btn" data-act="lb-close" aria-label="닫기">✕ 닫기</button></div>'
+    + '<div class="lb-stage" data-act="lb-backdrop">'
       + (s.photos.length>1?'<button type="button" class="lb-arrow prev" data-act="lb-prev" aria-label="이전 사진">‹</button>':'')
-      + (img?'<img src="'+img+'" alt="'+esc(s.title)+'">':'<div class="empty" style="color:#9CB6C9">이미지가 없습니다</div>')
+      + (img?'<img src="'+img+'" alt="'+esc(s.title)+'" data-act="lb-img">':'<div class="empty" style="color:#9CB6C9">이미지가 없습니다</div>')
       + (s.photos.length>1?'<button type="button" class="lb-arrow next" data-act="lb-next" aria-label="다음 사진">›</button>':'')
     + '</div>'
     + '<div class="lb-info">'+(s.caption?'<div class="lb-caption">'+esc(s.caption)+'</div>':'')+(s.infoHTML||'')+'</div>';
@@ -3952,7 +4047,7 @@ function duesTabHTML(){
     + '<button type="button" class="'+(ui.duesTab==='receipts'?'on':'')+'" data-act="dues-sub" data-sub="receipts">영수증 보관함 <span class="cnt" style="background:var(--navy-600)">'+state.receipts.length+'</span></button>'
     + '</div>';
   if(!currentUser()){
-    return h+'<div class="card"><div class="empty"><div class="ei">🔐</div><div class="et">회비관리는 로그인 후 이용할 수 있습니다</div><div class="es">회원·임원 계정으로 로그인하면 연회비 납부 현황, 입출금 장부, 영수증 보관함을 볼 수 있습니다.<br>체험용 관리자: <b>010-0000-0001</b> / PIN <b>0000</b> (샘플)</div></div>'
+    return h+'<div class="card"><div class="empty"><div class="ei">🔐</div><div class="et">회비관리는 로그인 후 이용할 수 있습니다</div><div class="es">회원·임원 계정으로 로그인하면 연회비 납부 현황, 입출금 장부, 영수증 보관함을 볼 수 있습니다.<br>👑 체험용 대표 관리자: <b>010-0000-0001</b> / PIN <b>0000</b> (샘플)</div></div>'
       + '<button type="button" class="btn primary block" data-act="open-login">🔐 로그인</button></div>';
   }
   h+=duesYearBarHTML();
@@ -4583,7 +4678,29 @@ function approveTabHTML(){
   var approved=sortMembers(approvedList());
   var grant=canGrantAdmin();
   var h='';
-  h+='<div class="sub" style="margin:0 2px">가입 승인·반려, 탈퇴 신청 승인·복구, 관리자 권한 부여·해제를 한곳에서 처리합니다.</div>';
+  var me=currentUser();
+  var superMe=!!(me && me.isSuperAdmin);
+  var supers=approvedList().filter(function(m){ return !!m.isSuperAdmin; });
+  h+='<div class="sub" style="margin:0 2px">가입 승인·반려, 탈퇴 신청 승인·복구, 👑 대표 관리자 위임(이양), 🛡️ 관리자 권한 부여·회수를 한곳에서 처리합니다.</div>';
+
+  /* 0) v2.0.0 👑 대표 관리자(최고 관리자) 전용 카드 */
+  h+='<div class="section-head"><h2>👑 대표 관리자 (최고 관리자)</h2><span class="sh-r">'+supers.length+'명 · 항상 1명 이상</span></div>';
+  h+='<div class="super-card" id="superAdminCard">';
+  if(supers.length){
+    supers.forEach(function(m){
+      h+='<div style="display:flex;gap:10px;align-items:center">'+avatarHTML(m)
+        + '<div style="flex:1;min-width:0"><div class="fee-name">'+esc(m.name)+' '+superAdminBadge()+' '+roleBadge(m.role)+(m.sample?' '+sampleBadge(m):'')+'</div>'
+        + '<div class="fee-detail">📞 '+esc(showPhone(m)||'연락처 없음')+' · 앱 전체 설정 · 관리자(isAdmin) 권한 부여·회수 · 임원진·직책 변경 · 회원 승인·반려 · 탈퇴·복구 · 샘플 초기화 등 모든 관리 권한</div></div></div>';
+      if(superMe && m.id===me.id && approvedList().length>1){
+        h+='<div class="btn-row" style="margin-top:9px"><button type="button" class="btn gold sm" data-act="super-transfer" data-id="'+m.id+'">👑 대표 관리자 위임(이양)</button></div>';
+      }
+    });
+  } else {
+    h+='<div class="sc-sub">대표 관리자가 없습니다. 승인된 관리자 회원 중 1명이 👑 대표 관리자로 지정되어야 합니다.</div>';
+  }
+  h+='<div class="sc-sub">👑 대표 관리자는 <b>항상 최소 1명 이상</b> 유지되며 스스로 권한 해제·탈퇴할 수 없습니다. 다른 회원에게 바꾸려면 <b>[대표 관리자 위임(이양)]</b>을 사용합니다(이중 확인 · 활동 기록 자동 저장).<br>🛡️ 일반 관리자는 운영 업무만 하며 <b>대표 관리자의 권한 해제·탈퇴·강등 및 다른 관리자 권한 회수는 할 수 없습니다.</b></div>';
+  if(!superMe) h+='<div class="form-note" style="margin-top:8px;background:#fff;border-color:var(--gold-100);color:#6A5324">👑 대표 관리자 위임(이양)·관리자 권한 부여·회수는 <b>👑 대표 관리자</b>만 할 수 있습니다. 현재 로그인: '+esc(actorLabel(me))+'</div>';
+  h+='</div>';
 
   /* 1) 가입 승인 대기 */
   h+='<div class="section-head"><h2>⏳ 가입 승인 대기</h2><span class="sh-r">'+pend.length+'명</span></div>';
@@ -4607,22 +4724,23 @@ function approveTabHTML(){
     h+='<div style="display:flex;flex-direction:column;gap:9px">';
     wds.forEach(function(m){
       h+='<div class="card">'
-        + '<div class="fee-top">'+avatarHTML(m)+'<div class="fee-info"><div class="fee-name">'+esc(m.name)+' '+sampleBadge(m)+(m.isAdmin?' '+adminBadge():'')+' '+roleBadge(m.role)+'</div><div class="fee-detail">신청 시각 '+stampShort(m.withdrawAt||m.createdAt)+' · 📞 '+esc(m.phone||'연락처 없음')+'</div></div></div>'
+        + '<div class="fee-top">'+avatarHTML(m)+'<div class="fee-info"><div class="fee-name">'+esc(m.name)+' '+sampleBadge(m)+(adminBadges(m)?' '+adminBadges(m):'')+' '+roleBadge(m.role)+'</div><div class="fee-detail">신청 시각 '+stampShort(m.withdrawAt||m.createdAt)+' · 📞 '+esc(m.phone||'연락처 없음')+'</div></div></div>'
         + '<div class="btn-row" style="margin-top:8px"><button type="button" class="btn warn sm" data-act="member-del-approve" data-id="'+m.id+'">탈퇴 승인(비활성)</button><button type="button" class="btn ghost sm" data-act="member-del-reject" data-id="'+m.id+'">반려(복구)</button><button type="button" class="btn soft sm" data-act="member-open" data-id="'+m.id+'">상세</button></div>'
         + '</div>';
     });
     h+='</div>';
   }
 
-  /* 3) 관리자 권한 (관리자 승인) */
-  h+='<div class="section-head"><h2>🛡️ 관리자 권한 (관리자 승인)</h2><span class="sh-r">'+adminCount()+'명 보유</span></div>';
-  h+='<div class="sub" style="margin:-4px 2px 0">관리자 권한을 가진 회원이 다른 승인 회원에게 <b>관리자 권한</b>을 부여하거나 해제합니다. 직책(회장·부회장·총무·이사·감사·일반회원)과 별개이며, <b>마지막 1명의 관리자는 해제할 수 없습니다.</b></div>';
-  if(!grant) h+='<div class="form-note">🛡️ 관리자 권한 부여·해제는 <b>관리자 권한 보유자</b>만 할 수 있습니다. 현재 로그인: '+esc(actorLabel(currentUser()))+'</div>';
+  /* 3) 관리자 권한 (🛡️ 일반 관리자 — 👑 대표 관리자 전용 부여·회수) */
+  h+='<div class="section-head"><h2>🛡️ 일반 관리자 권한</h2><span class="sh-r">👑 대표 '+superAdminCount()+'명 · 🛡️ 일반 관리자 '+generalAdminCount()+'명</span></div>';
+  h+='<div class="sub" style="margin:-4px 2px 0">👑 대표 관리자가 승인 회원에게 <b>🛡️ 일반 관리자 권한(isAdmin)</b>을 부여하거나 회수합니다. 직책(회장·부회장·총무·이사·감사·일반회원)과 별개이며, <b>대표 관리자·마지막 1명의 관리자·본인 권한은 회수할 수 없습니다.</b></div>';
+  if(!grant) h+='<div class="form-note">🛡️ 관리자 권한 부여·회수는 <b>👑 대표 관리자</b>만 할 수 있습니다. 현재 로그인: '+esc(actorLabel(currentUser()))+'</div>';
   h+='<div class="card" style="padding:2px 12px">';
   approved.forEach(function(m){
+    var adBadge=adminBadges(m);
     h+='<div class="att-row" style="cursor:default">'
-      + '<button type="button" data-act="member-open" data-id="'+m.id+'" style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-align:left">'+avatarHTML(m)+'<span style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0"><b>'+esc(m.name)+'</b> '+sampleBadge(m)+(m.isAdmin?adminBadge():'')+' '+roleBadge(m.role)+'</span></button>'
-      + (grant?'<button type="button" class="btn xs '+(m.isAdmin?'warn':'gold')+'" data-act="member-admin-toggle" data-id="'+m.id+'">'+(m.isAdmin?'해제':'부여')+'</button>':'')
+      + '<button type="button" data-act="member-open" data-id="'+m.id+'" style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-align:left">'+avatarHTML(m)+'<span style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0"><b>'+esc(m.name)+'</b> '+sampleBadge(m)+(adBadge?' '+adBadge:'')+' '+roleBadge(m.role)+'</span></button>'
+      + ((grant && !m.isSuperAdmin)?'<button type="button" class="btn xs '+(m.isAdmin?'warn':'gold')+'" data-act="member-admin-toggle" data-id="'+m.id+'">'+(m.isAdmin?'회수':'부여')+'</button>':'')
       + '</div>';
   });
   h+='</div>';
@@ -4661,7 +4779,7 @@ function logsTabHTML(){
   state.logs.forEach(function(l){ counts[l.cat]=(counts[l.cat]||0)+1; });
   var h='';
   h+='<div class="section-head"><h2>📜 활동 기록 (감사 로그)</h2><span class="sh-r">총 '+state.logs.length+'건</span></div>';
-  h+='<div class="sub" style="margin:-4px 2px 0">회원 승인·반려, 관리자 권한 부여·해제, 탈퇴·복구, PIN 초기화, 공지·일정·경조사, 회비 상태 변경, 영수증 삭제 등 주요 관리 행동이 <b>{시각 · 수행자 · 내용}</b>으로 자동 기록됩니다. (최근 400건 보관)</div>';
+  h+='<div class="sub" style="margin:-4px 2px 0">회원 승인·반려, 👑 대표 관리자 위임(이양), 🛡️ 관리자 권한 부여·회수, 탈퇴·복구, PIN 초기화, 직책 변경, 공지·일정·경조사, 회비 상태 변경, 영수증 삭제 등 주요 관리 행동이 <b>{시각 · 수행자 · 내용}</b>으로 자동 기록됩니다. (최근 400건 보관)</div>';
   h+='<div class="searchbar"><span class="si">🔍</span><input id="logQ" type="search" placeholder="수행자 · 행동 · 내용 검색" value="'+esc(ui.logQ)+'" autocomplete="off"></div>';
   h+='<div class="chips">'
     + '<button type="button" class="chip'+(ui.logCat==='all'?' on':'')+'" data-act="log-cat" data-cat="all">전체 '+state.logs.length+'</button>'
@@ -4773,7 +4891,7 @@ function bylawTabHTML(){
   var src=bylawSource();
   var cnt=(src.match(/^### /gm)||[]).length;
   var h='<div class="card flat" style="padding:11px 12px;display:flex;gap:9px;align-items:center">'
-    + '<span style="font-size:1.3rem">📜</span><div style="min-width:0"><div style="font-weight:900;font-size:.92rem">(재)안산시부산향우회 회칙(안)</div><div class="tiny">총 '+cnt+'개 조항 · 제정 2026.12.30 · 시행 2027.1.1</div></div></div>';
+    + '<span style="font-size:1.3rem">📜</span><div style="min-width:0"><div style="font-weight:900;font-size:.92rem">(재)안산시부산향우회 회칙</div><div class="tiny">총 '+cnt+'개 조항 · 제정·시행 2026.12.30 · 정식 v'+VERSION+'</div></div></div>';
   h+='<div class="searchbar"><span class="si">🔍</span><input id="bylawQ" type="search" placeholder="조항 키워드 검색 (예: 회비, 총회, 경조사, 화환)" value="'+esc(ui.bylawQ)+'" autocomplete="off"><button type="button" class="clear" id="bylawClear" data-act="bylaw-clear" style="'+(ui.bylawQ?'':'display:none')+'">지우기</button></div>';
   h+='<div class="btn-row">'
     + '<button type="button" class="btn soft sm" data-act="bylaw-download-md">⬇ .md 다운로드</button>'
@@ -4785,12 +4903,12 @@ function bylawTabHTML(){
 }
 function downloadBylaw(ext){
   var src=bylawSource();
-  var name='(재)안산시부산향우회_회칙(안).'+ext;
+  var name='(재)안산시부산향우회_회칙.'+ext;
   downloadText(name, src, ext==='md'?'text/markdown;charset=utf-8':'text/plain;charset=utf-8');
   toast('회칙 '+ext.toUpperCase()+' 파일을 내려받았습니다');
 }
 function printBylaw(){
-  var html='<div class="pr-head"><div><div class="pr-org">'+ORG_NAME+'</div><div>회칙(안)</div></div><div class="pr-meta">출력일 '+fmtFull(todayISO())+'</div></div>';
+  var html='<div class="pr-head"><div><div class="pr-org">'+ORG_NAME+'</div><div>회칙</div></div><div class="pr-meta">출력일 '+fmtFull(todayISO())+'</div></div>';
   html+='<div id="bylawPrintBody">'+bylawHTML('')+'</div>';
   runPrint(html);
 }
@@ -4806,14 +4924,29 @@ function introMessage(){
     '· 공지사항 · 자유게시판 · 경조사·화환 · 활동 사진첩',
     '· 회비관리(연회비 현황 · 입출금 장부 · 영수증 보관함)','',
     '로그인: 전화번호 + 4자리 PIN',
-    '가입: 오른쪽 위 [로그인] → [회원가입 신청] (관리자·회장·총무 승인 후 이용)','',
-    '※ 샘플 데이터로 먼저 둘러볼 수 있고, 실제 회원 명부로 바로 전환할 수 있습니다.'].join('\n');
+    '가입: 오른쪽 위 [로그인] → [회원가입 신청] (임원진 심의·승인 후 정회원 확정)','',
+    '※ [관리 → 백업·설정 → 실제 명부 시작]에서 샘플을 비우고 본인을 👑 대표 관리자로 등록해 바로 시작할 수 있습니다.'].join('\n');
 }
 function settingsTabHTML(){
-  var me=currentUser(); var mgr=canManage();
+  var me=currentUser(); var mgr=canManage(); var superMe=isSuper();
   var bytes=stateBytes();
   var h='';
-  h+='<div class="section-head"><h2>⚙️ 백업 · 설정</h2></div>';
+  h+='<div class="section-head"><h2>⚙️ 백업 · 설정</h2><span class="sh-r">v'+VERSION+'</span></div>';
+
+  /* v2.0.0 🚀 실제 명부 시작 (👑 대표 관리자 전용 정식 전환 흐름) */
+  if(superMe){
+    h+='<div class="super-card" id="realStartCard" style="margin-bottom:2px">'
+      + '<div class="sc-title">🚀 실제 명부 시작 (정식 전환)</div>'
+      + '<div class="sc-sub">샘플 데이터를 깨끗이 비우고 <b>본인을 👑 대표 관리자(최고 관리자)</b>로 등록해 정식 명부를 바로 시작합니다. 이름·전화번호·4자리 PIN·인물사진만 입력하면 됩니다.</div>'
+      + '<div class="btn-row" style="margin-top:9px">'
+        + '<button type="button" class="btn gold sm" data-act="real-start">🚀 실제 명부 시작</button>'
+        + '<button type="button" class="btn soft sm" data-act="backup-json">💾 먼저 JSON 백업</button>'
+      + '</div>'
+      + '<div class="tiny" style="margin-top:6px">⚠️ 샘플 회원·일정·공지·게시글·경조사·사진·회비장부·영수증이 모두 삭제됩니다. 되돌리려면 먼저 JSON 백업을 받아 두세요.</div>'
+      + '</div>';
+  } else if(!me){
+    h+='<div class="form-note">🚀 <b>실제 명부 시작</b>은 👑 대표 관리자 로그인 후 [관리 › 백업·설정]에서 사용할 수 있습니다.</div>';
+  }
 
   /* 글자 크기 */
   h+='<div class="card">'
@@ -4839,11 +4972,11 @@ function settingsTabHTML(){
     + (mgr?'<div class="tiny" style="margin-top:6px">복원은 관리자·회장·총무만 할 수 있으며, 현재 데이터가 백업 파일 내용으로 바뀝니다.</div>':'<div class="tiny" style="margin-top:6px">JSON 복원은 관리자·회장·총무만 할 수 있습니다.</div>')
     + '</div>';
 
-  /* 샘플 데이터 */
+  /* 샘플 데이터 (v2.0.0: 👑 대표 관리자 전용) */
   h+='<div class="card">'
     + '<div class="fee-name" style="font-size:.92rem">🧪 샘플 데이터</div>'
-    + '<div class="sub" style="margin-top:2px">샘플 데이터는 모두 [샘플] 배지가 붙어 있으며 실제 회원 정보가 아닙니다. 실제 명부로 시작하려면 샘플을 지워 주세요.</div>'
-    + (mgr?'<div class="btn-row" style="margin-top:8px"><button type="button" class="btn warn sm" data-act="reset-sample">🧹 샘플 데이터 초기화</button><button type="button" class="btn ghost sm" data-act="seed-demo">↩️ 샘플 다시 채우기</button></div>':'<div class="tiny" style="margin-top:6px">샘플 초기화는 관리자·회장·총무만 할 수 있습니다.</div>')
+    + '<div class="sub" style="margin-top:2px">샘플 데이터는 모두 [샘플] 배지가 붙어 있으며 실제 회원 정보가 아닙니다. 실제 명부로 시작하려면 위의 <b>[🚀 실제 명부 시작]</b>을 사용하세요.</div>'
+    + (superMe?'<div class="btn-row" style="margin-top:8px"><button type="button" class="btn warn sm" data-act="reset-sample">🧹 샘플 데이터 초기화</button><button type="button" class="btn ghost sm" data-act="seed-demo">↩️ 샘플 다시 채우기</button></div>':'<div class="tiny" style="margin-top:6px">샘플 초기화·다시 채우기는 👑 대표 관리자만 할 수 있습니다.</div>')
     + '</div>';
 
   /* 폰 홈 화면 설치 */
@@ -4898,7 +5031,7 @@ function backupJSON(){
   toast('JSON 백업 파일을 내려받았습니다');
 }
 function seedDemoFlow(){
-  if(!requireManager()) return;
+  if(!requireSuper('👑 대표 관리자만 샘플 데이터를 다시 채울 수 있습니다')) return;
   if(!window.confirm('샘플 데이터(회원 13명 · 일정 6개 · 공지 4개 · 게시글 4개 · 경조사 4개 · 장부 15건 · 영수증 3장)를 채웁니다.\n지금 입력한 내용은 사라집니다. 계속할까요?')) return;
   state=buildDemo();
   addLog('설정','샘플 데이터 다시 채우기', '샘플 회원 13명·일정·공지·게시글·경조사·장부·영수증을 다시 채웠습니다');
@@ -4906,10 +5039,10 @@ function seedDemoFlow(){
   setSession('');
   if(!save()) return;
   navReset(); renderAll();
-  toast('샘플 데이터를 채웠습니다 · 체험용 관리자 010-0000-0001 / PIN 0000');
+  toast('샘플 데이터를 채웠습니다 · 👑 대표 관리자 010-0000-0001 / PIN 0000');
 }
 function resetSampleFlow(){
-  if(!requireManager()) return;
+  if(!requireSuper('👑 대표 관리자만 샘플 데이터를 초기화할 수 있습니다')) return;
   if(!window.confirm('샘플 데이터를 모두 지우고 빈 상태로 시작할까요?\n회원·일정·공지·게시글·경조사·사진·회비장부·영수증이 모두 삭제됩니다. 수정한 회비 기준과 계좌도 기본값으로 돌아갑니다.\n(미리 [JSON 백업]을 받아 두면 되돌릴 수 있습니다)')) return;
   state=normalize({sample:false});
   addLog('설정','샘플 데이터 초기화', '샘플 데이터를 모두 지우고 빈 상태로 시작했습니다');
@@ -4917,7 +5050,7 @@ function resetSampleFlow(){
   if(!save()) return;
   ui.tab='home'; ui.memberTab='list'; ui.newsTab='notice'; ui.adminTab='dues'; ui.duesTab='overview';
   navReset(); renderAll();
-  toast('샘플을 지웠습니다. 로그인 화면에서 첫 회원을 등록하면 관리자로 바로 등록됩니다');
+  toast('샘플을 지웠습니다. 로그인 화면에서 첫 회원을 등록하면 👑 대표 관리자로 바로 등록됩니다');
 }
 function restoreJSONFile(file){
   if(!requireManager('JSON 복원은 관리자·회장·총무만 할 수 있습니다')) return;
@@ -4951,6 +5084,7 @@ function restoreJSONFile(file){
 function openGate(mode, msg){
   gateMode = (mode==='signup') ? 'signup' : 'login';
   gateErr=''; gateMsg=msg||''; gatePhone='';
+  draft.signupPhoto='';
   renderGate();
   var g=$('#gate'); if(g) g.hidden=false;
   try{ document.body.style.overflow='hidden'; }catch(e){}
@@ -4979,29 +5113,37 @@ function loginFormHTML(){
     + '<button type="submit" class="btn primary block">로그인</button>'
     + '</form>';
   h+='<div class="demo-box"><div class="db-t">🧪 체험용 계정 안내 (모두 샘플 · 실제 번호 아님)</div>'
-    + '<div class="db-s">· 관리자: <b>010-0000-0001</b> / PIN <b>0000</b> (김해운 · 관리자)<br>· 총무: <b>010-0000-0002</b> / PIN <b>0000</b> (박낙동 · 총무)<br>· 일반회원: <b>010-0000-0008</b> / PIN <b>0000</b> (윤자갈 · 일반회원)<br>샘플 회원의 PIN은 모두 <b>0000</b>입니다.</div>'
-    + '<div class="demo-row"><button type="button" class="btn gold sm" data-act="demo-login" data-role="admin">👑 체험 관리자로 바로 로그인</button><button type="button" class="btn soft sm" data-act="demo-login" data-role="member">🙋 체험 회원으로 로그인</button></div>'
+    + '<div class="db-s">· 👑 대표 관리자: <b>010-0000-0001</b> / PIN <b>0000</b> (김해운 · 👑 대표 관리자)<br>· 🛡️ 일반 관리자(총무): <b>010-0000-0002</b> / PIN <b>0000</b> (박낙동 · 총무)<br>· 일반회원: <b>010-0000-0008</b> / PIN <b>0000</b> (윤자갈 · 일반회원)<br>샘플 회원의 PIN은 모두 <b>0000</b>입니다.</div>'
+    + '<div class="demo-row"><button type="button" class="btn gold sm" data-act="demo-login" data-role="admin">👑 체험 대표 관리자로 바로 로그인</button><button type="button" class="btn soft sm" data-act="demo-login" data-role="member">🙋 체험 회원으로 로그인</button></div>'
     + '</div>';
-  h+='<div class="form-note">'+(noMembers?'등록된 회원이 없습니다. [회원가입 신청] 탭에서 첫 회원을 등록하면 <b>관리자</b>로 바로 등록됩니다.':'처음이신가요? 위의 <b>[회원가입 신청]</b> 탭에서 신청하고 관리자·회장·총무의 승인을 받으세요. 승인 전에는 로그인할 수 없습니다.')+'</div>';
+  h+='<div class="form-note">'+(noMembers?'등록된 회원이 없습니다. [회원가입 신청] 탭에서 첫 회원을 등록하면 <b>👑 대표 관리자</b>로 바로 등록됩니다.':'처음이신가요? 위의 <b>[회원가입 신청]</b> 탭에서 신청하고 <b>임원진의 심의·승인</b>을 받으세요. 승인 전에는 준회원(승인 대기)이며 로그인할 수 없습니다.')+'</div>';
   return h;
 }
 function signupFormHTML(){
   var h='';
   if(gateErr || gateMsg) h+='<div class="'+(gateErr?'gate-err':'gate-ok')+'">'+esc(gateErr||gateMsg)+'</div>';
   h+='<form class="form" data-form="signup" autocomplete="off">'
+    + '<div class="field" id="signupPhotoField"><span class="flabel">인물사진 <b>*</b> <em>필수 · 자동으로 240px로 줄여 저장</em></span>'
+      + '<div class="photo-pick"><span class="ph" id="signupPhotoPrev">'+(draft.signupPhoto?'<img src="'+draft.signupPhoto+'" alt="인물사진 미리보기" style="width:100%;height:100%;object-fit:cover;border-radius:14px">':'👤')+'</span>'
+        + '<div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:140px">'
+          + '<label class="btn soft sm filebtn">📷 카메라로 촬영<input type="file" accept="image/*" capture="user" data-change="signup-photo"></label>'
+          + '<label class="btn soft sm filebtn">🖼️ 앨범에서 선택·변경<input type="file" accept="image/*" data-change="signup-photo"></label>'
+        + '</div></div>'
+      + '<div class="consent-text">회원 명부·조직도에 표시되는 인물사진입니다. 사진은 이 기기에서만 처리되며 자동으로 축소·압축해 저장합니다.</div></div>'
     + '<label class="field"><span class="flabel">이름 <b>*</b></span><input class="inp" name="name" maxlength="20" placeholder="예) 홍길동" required></label>'
     + '<div class="frow">'
       + '<label class="field"><span class="flabel">전화번호 <em>로그인 아이디</em> <b>*</b></span><input class="inp" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" required></label>'
       + '<label class="field"><span class="flabel">4자리 PIN <b>*</b></span><input class="inp pin" name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required></label>'
     + '</div>'
-    + '<label class="field"><span class="flabel">출신 구·군 <em>부산 16개 구·군 + 기타</em></span><select class="inp" name="gu"><option value="">선택</option>'+BUSAN_GU.map(function(g){ return '<option value="'+esc(g)+'">'+esc(g)+'</option>'; }).join('')+'</select></label>'
+    + '<label class="field"><span class="flabel">부산 연고 <em>회칙 제5조 — 부산 출신 또는 부산 거주 경력자</em></span><select class="inp" name="origin"><option value="출신">부산 출신 (태어나고 자란 곳)</option><option value="거주">부산 거주 경력자 (부산에 거주했던 사실 있음)</option></select></label>'
+    + '<label class="field"><span class="flabel">출신·거주 구·군 <em>부산 16개 구·군 + 기타</em></span><select class="inp" name="gu"><option value="">선택</option>'+BUSAN_GU.map(function(g){ return '<option value="'+esc(g)+'">'+esc(g)+'</option>'; }).join('')+'</select></label>'
     + '<div class="frow">'
       + '<label class="field"><span class="flabel">출신 학교·기수 <em>선택</em></span><input class="inp" name="school" maxlength="30" placeholder="예) 부산상고 35회"></label>'
       + '<label class="field"><span class="flabel">안산 거주 동·지회 <em>선택</em></span><input class="inp" name="dong" maxlength="30" placeholder="예) 단원구 원곡동"></label>'
     + '</div>'
     + '<label class="field"><span class="flabel">직업·상호 <em>선택</em></span><input class="inp" name="job" maxlength="30" placeholder="예) 해운인쇄"></label>'
-    + '<label class="checkline"><input type="checkbox" name="consent" required><span><b>개인정보 수집·이용 동의 (필수)</b><div class="consent-text">· 수집 항목: 이름, 전화번호, 4자리 PIN, 출신 구·군, 출신 학교·기수, 안산 거주 동·지회, 직업·상호<br>· 이용 목적: (재)안산시부산향우회 회원 명부 관리, 연락·경조사·행사 안내, 회비 관리<br>· 보관 기간: 회원 자격 유지 기간 (탈퇴 시 삭제)<br>· 이 앱의 데이터는 이 기기의 브라우저 저장소에만 저장됩니다.</div></span></label>'
-    + '<div class="form-note">가입 신청을 보내면 관리자·회장·총무가 [관리 > 승인함]에서 확인한 뒤 승인합니다. 첫 회원(승인된 회원이 없을 때)은 관리자로 바로 등록됩니다.</div>'
+    + '<label class="checkline"><input type="checkbox" name="consent" required><span><b>개인정보 수집·이용 동의 (필수)</b><div class="consent-text">· 수집 항목: 이름, 전화번호, 4자리 PIN, 인물사진, 부산 연고(출신·거주 경력)·구·군, 출신 학교·기수, 안산 거주 동·지회, 직업·상호<br>· 이용 목적: (재)안산시부산향우회 회원 명부 관리, 연락·경조사·행사 안내, 회비 관리<br>· 보관 기간: 회원 자격 유지 기간 (탈퇴 시 삭제)<br>· 이 앱의 데이터는 이 기기의 브라우저 저장소에만 저장됩니다.</div></span></label>'
+    + '<div class="form-note">가입 신청을 보내면 <b>임원진(회장단·이사회 또는 임원회의)</b>이 [관리 > 승인·권한]에서 심의·승인한 뒤 정회원으로 확정됩니다(승인 전: 준회원·승인 대기). 첫 회원(승인된 회원이 없을 때)은 <b>👑 대표 관리자</b>로 바로 등록됩니다.</div>'
     + '<button type="submit" class="btn primary block">가입 신청하기</button>'
     + '</form>';
   return h;
@@ -5011,8 +5153,8 @@ function doLogin(phone, pin){
   if(!m){ gateErr='등록된 전화번호가 없습니다. [회원가입 신청]으로 먼저 가입해 주세요.'; gatePhone=phone; renderGate(); return false; }
   if(!validPin(pin)){ gateErr='PIN은 숫자 4자리입니다.'; gatePhone=phone; renderGate(); return false; }
   if(String(m.pin)!==String(pin)){ gateErr='PIN이 맞지 않습니다. 다시 확인해 주세요.'; gatePhone=phone; renderGate(); return false; }
-  if(isPending(m)){ gateErr='관리자·회장·총무의 가입 승인을 기다리고 있습니다. 승인 후 로그인할 수 있습니다.'; gatePhone=phone; renderGate(); return false; }
-  if(isInactive(m)){ gateErr='탈퇴(비활성) 처리된 계정입니다. 관리자·회장·총무에게 복구를 요청해 주세요.'; gatePhone=phone; renderGate(); return false; }
+  if(isPending(m)){ gateErr='임원진의 가입 승인을 기다리고 있습니다(준회원 · 승인 대기). 승인 후 로그인할 수 있습니다.'; gatePhone=phone; renderGate(); return false; }
+  if(isInactive(m)){ gateErr='탈퇴(비활성) 처리된 계정입니다. 관리자·대표 관리자에게 복구를 요청해 주세요.'; gatePhone=phone; renderGate(); return false; }
   finishLogin(m);
   return true;
 }
@@ -5025,7 +5167,7 @@ function finishLogin(m){
   ui.q=''; ui.guFilter=''; ui.feeFilter='all'; ui.roleFilter='';
   renderAll();
   navReset();
-  toast(m.name+' '+m.role+(m.isAdmin?' · 🛡️ 관리자':'')+'님, 반갑습니다');
+  toast(m.name+' '+m.role+(m.isSuperAdmin?' · 👑 대표 관리자':(m.isAdmin?' · 🛡️ 관리자':''))+'님, 반갑습니다');
 }
 function doDemoLogin(role){
   var phone = role==='member' ? '010-0000-0008' : (role==='staff' ? '010-0000-0002' : '010-0000-0001');
@@ -5045,32 +5187,57 @@ function doSignup(d){
   if(!phoneKey(phone) || phoneKey(phone).length<9){ gateErr='전화번호를 정확히 입력해 주세요 (예: 010-1234-5678).'; renderGate(); return; }
   if(!validPin(pin)){ gateErr='PIN은 숫자 4자리로 입력해 주세요.'; renderGate(); return; }
   if(!d.consent){ gateErr='개인정보 수집·이용 동의(필수)에 체크해 주세요.'; renderGate(); return; }
+  /* v2.0.0: 회원 인물사진 필수 — 입력값을 지우지 않도록 폼을 다시 그리지 않고 오류만 표시 */
+  if(!draft.signupPhoto){
+    gateErr='회원 인물사진을 등록해 주세요.';
+    var gb=$('#gateBody');
+    var eb=gb ? gb.querySelector('.gate-err') : null;
+    if(eb){ eb.textContent=gateErr; eb.style.display=''; }
+    else if(gb){ var de=document.createElement('div'); de.className='gate-err'; de.textContent=gateErr; gb.insertBefore(de, gb.firstChild); }
+    flagMissingPhoto('#signupPhotoField', '회원 인물사진을 등록해 주세요.');
+    return;
+  }
   var dup=findByPhone(phone);
   if(dup && isPending(dup)){ gateErr='이미 가입 신청한 전화번호입니다. 관리자·회장·총무 승인 후 로그인할 수 있습니다.'; gatePhone=phone; renderGate(); return; }
   if(dup && isInactive(dup)){ gateErr='탈퇴(비활성) 처리된 번호입니다. 관리자·회장·총무에게 복구를 요청해 주세요.'; gatePhone=phone; renderGate(); return; }
   if(dup){ gateErr='이미 등록된 전화번호입니다. [로그인] 탭에서 전화번호로 로그인해 주세요.'; gatePhone=phone; renderGate(); return; }
   var isFirst=approvedList().length===0 && inactiveList().length===0;
   var m=normMember({
-    id:uid('m'), name:name, role:'일반회원', isAdmin:isFirst, phone:phone, pin:pin,
+    id:uid('m'), name:name, role:'일반회원', isAdmin:isFirst, isSuperAdmin:isFirst, phone:phone, pin:pin, photo:draft.signupPhoto||'',
+    origin:(d.origin==='거주'?'거주':'출신'),
     gu:String(d.gu||'').trim(), school:String(d.school||'').trim(), dong:String(d.dong||'').trim(), job:String(d.job||'').trim(),
     joined:todayISO(), status:isFirst?'approved':'pending', consent:true, sample:false, createdAt:nowISO()
   });
   if(!m){ gateErr='가입 정보를 저장하지 못했습니다.'; renderGate(); return; }
   state.members.push(m);
+  draft.signupPhoto='';
   if(isFirst){
-    addLog('승인','첫 회원 관리자 등록', name+' 님이 첫 회원으로 등록되어 관리자 권한을 받았습니다');
+    addLog('승인','첫 회원 👑 대표 관리자 등록', name+' 님이 첫 회원으로 등록되어 👑 대표 관리자(최고 관리자) 권한을 받았습니다');
   } else {
-    addLog('승인','가입 승인 대기 접수', name+' ('+(m.gu||'구군 미입력')+') 님이 가입을 신청했습니다');
+    addLog('승인','가입 승인 대기 접수', name+' ('+originLabel(m)+(m.gu?' '+m.gu:'')+') 님이 가입을 신청했습니다 (준회원 · 임원진 승인 대기)');
   }
   if(!save()) return;
   if(isFirst){
     finishLogin(m);
-    toast(name+'님 가입 완료 · 첫 회원이라 관리자 권한으로 등록했습니다');
+    toast(name+'님 가입 완료 · 첫 회원이라 👑 대표 관리자로 등록했습니다');
   } else {
-    gateMode='login'; gateErr=''; gateMsg='가입 신청이 접수되었어요. 관리자·회장·총무의 승인 후 로그인할 수 있습니다.'; gatePhone=phone;
+    gateMode='login'; gateErr=''; gateMsg='가입 신청이 접수되었어요. 임원진(회장단·이사회·임원회의)의 심의·승인 후 정회원으로 확정됩니다.'; gatePhone=phone;
     renderGate();
     renderAll(true);
   }
+}
+/* v2.0.0: 인물사진 미등록 시 사진 영역으로 스크롤 + 강조 */
+function flagMissingPhoto(fieldSel, msg){
+  var f=$(fieldSel);
+  if(f){
+    try{ f.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ try{ f.scrollIntoView(); }catch(e2){} }
+    f.classList.remove('field-attn');
+    /* reflow 후 다시 추가해 애니메이션 재실행 */
+    void f.offsetWidth;
+    f.classList.add('field-attn');
+    setTimeout(function(){ f.classList.remove('field-attn'); }, 2200);
+  }
+  toast(msg||'회원 인물사진을 등록해 주세요.');
 }
 function logoutFlow(){
   setSession('');
@@ -5133,30 +5300,77 @@ function rejectPendingFlow(id, reason){
 function toggleAdminFlow(id){
   if(!requireLogin()) return;
   var me=currentUser();
-  if(!canGrantAdmin()){ toast('관리자 권한 부여·해제는 관리자 권한 보유자만 할 수 있습니다'); return; }
+  if(!canGrantAdmin()){ toast('🛡️ 관리자 권한 부여·회수는 👑 대표 관리자만 할 수 있습니다'); return; }
   var m=findMember(id); if(!m) return;
   if(m.status!=='approved'){ toast('승인된 활성 회원만 관리자 권한을 변경할 수 있습니다'); return; }
+  if(m.isSuperAdmin){ toast('👑 대표 관리자는 권한 해제·강등할 수 없습니다. [👑 대표 관리자 위임(이양)]으로만 바꿀 수 있습니다'); return; }
   if(m.isAdmin){
-    if(isLastAdmin(m)){ toast('⚠️ 관리자 권한을 가진 회원이 1명뿐입니다. 다른 회원에게 먼저 관리자 권한을 부여한 뒤 해제해 주세요'); return; }
-    if(!window.confirm((isSelf(id)?'본인의 ':'')+m.name+' 님의 관리자 권한을 해제할까요?')) return;
+    if(isSelf(id)){ toast('본인의 관리자 권한은 회수할 수 없습니다 (👑 대표 관리자는 항상 유지됩니다)'); return; }
+    if(isLastAdmin(m)){ toast('⚠️ 관리자 권한을 가진 회원이 1명뿐입니다. 다른 회원에게 먼저 관리자 권한을 부여한 뒤 회수해 주세요'); return; }
+    if(!window.confirm(m.name+' ('+m.role+') 님의 🛡️ 일반 관리자 권한을 회수할까요?')) return;
     m.isAdmin=false;
-    addLog('권한','관리자 권한 해제', m.name+' ('+m.role+') 님의 관리자 권한을 해제했습니다');
+    addLog('권한','🛡️ 관리자 권한 회수', m.name+' ('+m.role+') 님의 일반 관리자 권한을 회수했습니다');
     if(!save()) return;
     refreshViewAndSheet();
-    toast(m.name+' 님의 관리자 권한을 해제했습니다');
+    toast(m.name+' 님의 관리자 권한을 회수했습니다');
   } else {
-    if(!window.confirm(m.name+' ('+m.role+') 님에게 관리자 권한을 부여할까요?\n\n관리자 권한을 받으면 승인·공지·일정·회비·경조사 관리와 다른 회원의 관리자 권한 부여·해제를 할 수 있습니다.')) return;
+    if(!window.confirm(m.name+' ('+m.role+') 님에게 🛡️ 일반 관리자 권한을 부여할까요?\n\n일반 관리자는 회원 승인·반려, 공지·일정·회비·경조사·영수증 관리 등 운영 업무를 할 수 있습니다.\n(👑 대표 관리자·다른 관리자의 권한 해제는 할 수 없습니다)')) return;
     m.isAdmin=true;
-    addLog('권한','관리자 권한 부여', m.name+' ('+m.role+') 님에게 관리자 권한을 부여했습니다');
+    addLog('권한','🛡️ 관리자 권한 부여', m.name+' ('+m.role+') 님에게 일반 관리자 권한을 부여했습니다');
     if(!save()) return;
     refreshViewAndSheet();
     toast(m.name+' 님에게 관리자 권한을 부여했습니다 🛡️');
   }
 }
+/* ============================================================
+   v2.0.0 👑 대표 관리자 위임(이양) · 🚀 실제 명부 시작
+   ============================================================ */
+function openSuperTransferSheet(){
+  if(!requireSuper('👑 대표 관리자만 위임(이양)할 수 있습니다')) return;
+  var me=currentUser();
+  var cands=sortMembers(approvedList().filter(function(m){ return m.id!==me.id; }));
+  if(!cands.length){ toast('위임(이양)할 다른 승인 회원이 없습니다. 먼저 회원을 승인해 주세요'); return; }
+  var h='<form class="form" data-form="super-transfer" autocomplete="off">'
+    + '<div class="super-card"><div class="sc-title">👑 대표 관리자 위임(이양)</div><div class="sc-sub">현재 대표 관리자 <b>'+esc(me.name)+'</b> 님의 👑 대표 관리자 지위와 모든 관리 권한을 아래 회원에게 넘깁니다. 이양 후 나는 <b>🛡️ 일반 관리자</b>로 남습니다.</div></div>'
+    + '<label class="field"><span class="flabel">새 대표 관리자 <b>*</b></span><select class="inp" name="targetId" required><option value="">선택</option>'+cands.map(function(m){ return '<option value="'+m.id+'">'+esc(m.name)+' ('+esc(m.role)+' · '+esc(m.phone||'연락처 없음')+')'+(m.isSuperAdmin?' · 👑':(m.isAdmin?' · 🛡️ 관리자':''))+'</option>'; }).join('')+'</select></label>'
+    + '<label class="field"><span class="flabel">확인 문구 <em>아래에 “위임”을 입력해 주세요</em></span><input class="inp" name="confirmText" maxlength="10" placeholder="위임" required autocomplete="off"></label>'
+    + '<label class="checkline"><input type="checkbox" name="ack" required><span>대표 관리자 지위와 권한이 완전히 넘어가며, 이양 후 나는 일반 관리자로 남아 되돌릴 수 없다는 것을 확인했습니다.</span></label>'
+    + '<div class="form-note">🕒 이양 즉시 <b>활동 기록(감사 로그)</b>에 자동 저장됩니다. 이양을 마치면 새 대표 관리자에게 👑 배지가 표시됩니다.</div>'
+    + '<button type="submit" class="btn gold block">👑 대표 관리자 위임(이양)</button></form>';
+  showSheet('👑 대표 관리자 위임(이양)', h, {kind:'super-transfer', id:''});
+}
+function openRealStartSheet(){
+  if(!requireSuper('👑 대표 관리자만 실제 명부를 시작할 수 있습니다')) return;
+  draft.realStartPhoto='';
+  var h='<form class="form" data-form="real-start" autocomplete="off">'
+    + '<div class="super-card"><div class="sc-title">🚀 실제 명부 시작 (정식 전환)</div><div class="sc-sub">샘플 데이터(회원·일정·공지·게시글·경조사·사진·회비장부·영수증)를 모두 비우고, 아래 본인 정보를 <b>👑 대표 관리자(최고 관리자)</b>로 등록해 정식 명부를 시작합니다.</div></div>'
+    + '<div class="field" id="realStartPhotoField"><span class="flabel">인물사진 <b>*</b> <em>필수 · 자동으로 240px로 줄여 저장</em></span>'
+      + '<div class="photo-pick"><span class="ph" id="realStartPhotoPrev">👤</span>'
+        + '<div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:140px">'
+          + '<label class="btn soft sm filebtn">📷 카메라로 촬영<input type="file" accept="image/*" capture="user" data-change="real-start-photo"></label>'
+          + '<label class="btn soft sm filebtn">🖼️ 앨범에서 선택·변경<input type="file" accept="image/*" data-change="real-start-photo"></label>'
+        + '</div></div></div>'
+    + '<label class="field"><span class="flabel">이름 <b>*</b></span><input class="inp" name="name" maxlength="20" placeholder="예) 김찬호" required></label>'
+    + '<div class="frow">'
+      + '<label class="field"><span class="flabel">전화번호 <em>로그인 아이디</em> <b>*</b></span><input class="inp" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" required></label>'
+      + '<label class="field"><span class="flabel">4자리 PIN <b>*</b></span><input class="inp pin" name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required></label>'
+    + '</div>'
+    + '<label class="field"><span class="flabel">PIN 확인 <b>*</b></span><input class="inp pin" name="pin2" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required></label>'
+    + '<label class="field"><span class="flabel">부산 연고 <em>회칙 제5조 — 부산 출신 또는 부산 거주 경력자</em></span><select class="inp" name="origin"><option value="출신">부산 출신</option><option value="거주">부산 거주 경력자 (부산에 거주했던 사실 있음)</option></select></label>'
+    + '<div class="frow">'
+      + '<label class="field"><span class="flabel">출신·거주 구·군</span><select class="inp" name="gu"><option value="">선택</option>'+BUSAN_GU.map(function(g){ return '<option value="'+esc(g)+'">'+esc(g)+'</option>'; }).join('')+'</select></label>'
+      + '<label class="field"><span class="flabel">안산 거주 동·지회</span><input class="inp" name="dong" maxlength="30" placeholder="예) 단원구 원곡동"></label>'
+    + '</div>'
+    + '<label class="field"><span class="flabel">직책</span><select class="inp" name="role">'+ROLES.map(function(r){ return '<option value="'+esc(r)+'"'+(r==='일반회원'?' selected':'')+'>'+esc(r)+'</option>'; }).join('')+'</select></label>'
+    + '<label class="checkline"><input type="checkbox" name="consent" required><span>샘플 데이터를 모두 지우고 실제 명부를 시작하는 것에 동의합니다.<div class="consent-text">⚠️ 지금 데이터는 되돌릴 수 없습니다. 필요하면 먼저 [JSON 백업]을 받아 두세요.</div></span></label>'
+    + '<button type="submit" class="btn gold block">🚀 샘플 비우고 실제 명부 시작</button></form>';
+  showSheet('🚀 실제 명부 시작 (정식 전환)', h, {kind:'real-start', id:''});
+}
 function requestWithdrawFlow(id){
   var m=findMember(id); if(!m) return false;
   if(!isSelf(id)){ toast('본인 계정만 탈퇴 신청을 할 수 있습니다'); return false; }
   if(m.withdrawRequested){ toast('이미 탈퇴 신청을 보냈습니다 · 관리자·회장·총무 승인을 기다려 주세요'); return false; }
+  if(m.isSuperAdmin){ toast('👑 대표 관리자는 스스로 탈퇴 신청을 할 수 없습니다. 먼저 다른 회원에게 대표 관리자를 위임(이양)해 주세요'); return false; }
   if(isLastAdmin(m)){ toast('⚠️ 관리자 권한을 가진 회원이 1명뿐이라 탈퇴 신청을 할 수 없습니다. 다른 회원에게 먼저 관리자 권한을 부여해 주세요'); return false; }
   if(!window.confirm(m.name+' 님의 탈퇴를 신청할까요?\n신청하면 관리자·회장·총무의 승인 후 비활성(탈퇴) 처리됩니다. 승인 전까지는 그대로 이용할 수 있습니다.')) return false;
   m.withdrawRequested=true; m.withdrawAt=nowISO();
@@ -5181,6 +5395,7 @@ function approveDeleteFlow(id){
   var m=findMember(id); if(!m) return false;
   if(m.status==='inactive'){ toast('이미 탈퇴(비활성) 상태입니다'); return false; }
   if(!m.withdrawRequested){ toast('탈퇴 신청이 없는 회원입니다'); return false; }
+  if(m.isSuperAdmin){ toast('👑 대표 관리자는 탈퇴(비활성) 처리할 수 없습니다. 먼저 [👑 대표 관리자 위임(이양)]으로 다른 회원에게 넘겨 주세요'); return false; }
   if(m.isAdmin && !(me && me.isAdmin)){ toast('관리자 권한을 가진 회원의 탈퇴는 관리자 권한 보유자만 처리할 수 있습니다'); return false; }
   if(isLastAdmin(m)){ toast('⚠️ 관리자 권한을 가진 회원이 1명뿐입니다. 마지막 관리자는 탈퇴(비활성) 처리할 수 없습니다. 다른 회원에게 먼저 관리자 권한을 부여해 주세요'); return false; }
   if(isLastManager(m)){ toast('관리 권한을 가진 회원이 1명뿐입니다. 다른 회원에게 먼저 관리자 권한을 부여해 주세요'); return false; }
@@ -5212,6 +5427,7 @@ function deactivateFlow(id){
   var m=findMember(id); if(!m) return false;
   if(m.status==='inactive'){ toast('이미 비활성(탈퇴) 상태입니다'); return false; }
   if(m.status==='pending'){ toast('가입 승인 대기 중인 회원은 반려로 처리해 주세요'); return false; }
+  if(m.isSuperAdmin){ toast('👑 대표 관리자는 탈퇴(비활성) 처리할 수 없습니다. 먼저 [👑 대표 관리자 위임(이양)]으로 다른 회원에게 넘겨 주세요'); return false; }
   if(m.isAdmin && !(me && me.isAdmin)){ toast('관리자 권한을 가진 회원의 탈퇴는 관리자 권한 보유자만 처리할 수 있습니다'); return false; }
   if(isLastAdmin(m)){ toast('⚠️ 관리자 권한을 가진 회원이 1명뿐입니다. 마지막 관리자는 탈퇴(비활성) 처리할 수 없습니다. 다른 회원에게 먼저 관리자 권한을 부여해 주세요'); return false; }
   if(isLastManager(m)){ toast('관리 권한을 가진 회원이 1명뿐입니다. 다른 회원에게 먼저 관리자 권한을 부여해 주세요'); return false; }
@@ -5240,6 +5456,7 @@ function deleteMemberFlow(id){
   if(!requireManager('회원 삭제는 관리자·회장·총무만 할 수 있습니다')) return;
   var me=currentUser();
   var m=findMember(id); if(!m) return;
+  if(m.isSuperAdmin){ toast('👑 대표 관리자는 삭제할 수 없습니다. 먼저 [👑 대표 관리자 위임(이양)]으로 다른 회원에게 넘겨 주세요'); return; }
   if(m.isAdmin && !(me && me.isAdmin)){ toast('관리자 권한을 가진 회원의 삭제는 관리자 권한 보유자만 처리할 수 있습니다'); return; }
   if(isLastAdmin(m)){ toast('⚠️ 관리자 권한을 가진 회원이 1명뿐입니다. 마지막 관리자는 삭제할 수 없습니다'); return; }
   if(isLastManager(m)){ toast('관리 권한을 가진 회원이 1명뿐입니다. 다른 회원에게 먼저 관리자 권한을 부여해 주세요'); return; }
@@ -5513,11 +5730,14 @@ function handleForm(fname, form, d){
     var grantNow=canGrantAdmin();
     if(!id){
       if(!canManage()) return;
+      /* v2.0.0: 회원 추가 시 인물사진 필수 */
+      if(!draft.memberPhoto){ flagMissingPhoto('#memberPhotoField', '회원 인물사진을 등록해 주세요.'); return; }
       var pin=String(d.pin||'0000').trim();
       if(!validPin(pin)){ toast('초기 PIN은 숫자 4자리입니다'); return; }
       var isNewAdmin = grantNow && !!d.isAdmin;
       var nm=normMember({
         id:uid('m'), name:name, role:(ROLES.indexOf(d.role)>=0?d.role:'일반회원'), isAdmin:isNewAdmin, phone:phone, pin:pin,
+        origin:(d.origin==='거주'?'거주':'출신'),
         gu:d.gu, school:d.school, dong:d.dong, job:d.job, birth:d.birth, birthLunar:d.birthLunar,
         photo:draft.memberPhoto, memo:d.memo, senior:!!d.senior, joined:d.joined,
         status:'approved', consent:true, sample:false, createdAt:nowISO()
@@ -5531,13 +5751,17 @@ function handleForm(fname, form, d){
     }
     var m=findMember(id); if(!m) return;
     if(!(canManage() || isSelf(id))){ toast('수정 권한이 없습니다'); return; }
+    if(m.isSuperAdmin && !isSuper() && !isSelf(id)){ toast('👑 대표 관리자 정보는 본인 또는 👑 대표 관리자만 수정할 수 있습니다'); return; }
     var wasAdmin=m.isAdmin;
-    if(grantNow && (!!d.isAdmin)!==wasAdmin){
+    if(m.isSuperAdmin){
+      /* 👑 대표 관리자는 관리자 권한·지위가 보호된다 */
+      m.isAdmin=true;
+    } else if(grantNow && (!!d.isAdmin)!==wasAdmin){
       if(wasAdmin && !d.isAdmin && isLastAdmin(m)){ toast('⚠️ 관리자 권한을 가진 회원이 1명뿐입니다. 다른 회원에게 먼저 관리자 권한을 부여한 뒤 해제해 주세요'); return; }
       m.isAdmin=!!d.isAdmin;
-      addLog('권한','관리자 권한 '+(m.isAdmin?'부여':'해제'), m.name+' ('+m.role+') 님의 관리자 권한을 '+(m.isAdmin?'부여':'해제')+'했습니다');
+      addLog('권한','관리자 권한 '+(m.isAdmin?'부여':'회수'), m.name+' ('+m.role+') 님의 일반 관리자 권한을 '+(m.isAdmin?'부여':'회수')+'했습니다');
     }
-    m.name=name; m.phone=phone; m.gu=String(d.gu||''); m.school=String(d.school||''); m.dong=String(d.dong||''); m.job=String(d.job||'');
+    m.name=name; m.phone=phone; m.origin=(d.origin==='거주'?'거주':'출신'); m.gu=String(d.gu||''); m.school=String(d.school||''); m.dong=String(d.dong||''); m.job=String(d.job||'');
     m.birth=String(d.birth||''); m.birthLunar=d.birthLunar==='음'?'음':'양'; m.photo=draft.memberPhoto||''; m.memo=String(d.memo||'');
     if(isDate(d.joined)) m.joined=d.joined;
     if(canManage()){ if(ROLES.indexOf(d.role)>=0) m.role=d.role; m.senior=!!d.senior; }
@@ -5547,9 +5771,58 @@ function handleForm(fname, form, d){
     toast(m.name+' 회원 정보를 저장했습니다');
     return;
   }
+  if(fname==='super-transfer'){
+    if(!requireSuper('👑 대표 관리자만 위임(이양)할 수 있습니다')) return;
+    var meS=currentUser();
+    var tid=String(d.targetId||'');
+    if(!tid || (meS && tid===meS.id)){ toast('새 대표 관리자를 선택해 주세요'); return; }
+    var t=findMember(tid);
+    if(!t || t.status!=='approved'){ toast('승인된 활성 회원만 대표 관리자로 위임할 수 있습니다'); return; }
+    if(String(d.confirmText||'').trim()!=='위임'){ toast('확인 문구에 “위임”을 정확히 입력해 주세요'); return; }
+    if(!d.ack){ toast('확인 체크를 눌러 주세요'); return; }
+    if(!window.confirm('최종 확인: '+meS.name+' → '+t.name+' 님에게 👑 대표 관리자를 위임(이양)할까요?\n이양 후 나는 🛡️ 일반 관리자로 남습니다.')) return;
+    var prevName=meS.name;
+    /* 활동 기록의 수행자 표기가 '👑 대표 관리자 김해운'으로 남도록 지위를 넘기기 전에 기록 */
+    addLog('권한','👑 대표 관리자 위임(이양)', prevName+' → '+t.name+' ('+t.role+') 님에게 대표 관리자 지위와 모든 관리 권한을 위임(이양)했습니다');
+    t.isSuperAdmin=true; t.isAdmin=true;
+    meS.isSuperAdmin=false; meS.isAdmin=true;
+    if(!save()) return;
+    closeSheet(); renderAll(true);
+    toast('👑 대표 관리자를 '+t.name+' 님에게 위임(이양)했습니다');
+    return;
+  }
+  if(fname==='real-start'){
+    if(!requireSuper('👑 대표 관리자만 실제 명부를 시작할 수 있습니다')) return;
+    var rsName=String(d.name||'').trim(), rsPhone=String(d.phone||'').trim();
+    var rsPin=String(d.pin||'').trim(), rsPin2=String(d.pin2||'').trim();
+    if(!rsName){ toast('이름을 입력해 주세요'); return; }
+    if(!phoneKey(rsPhone) || phoneKey(rsPhone).length<9){ toast('전화번호를 정확히 입력해 주세요 (예: 010-1234-5678)'); return; }
+    if(!validPin(rsPin)){ toast('PIN은 숫자 4자리로 입력해 주세요'); return; }
+    if(rsPin!==rsPin2){ toast('PIN 확인이 일치하지 않습니다'); return; }
+    if(!draft.realStartPhoto){ flagMissingPhoto('#realStartPhotoField', '회원 인물사진을 등록해 주세요.'); return; }
+    if(!d.consent){ toast('샘플 데이터 삭제·실제 명부 시작 동의에 체크해 주세요'); return; }
+    if(!window.confirm('샘플 데이터를 모두 지우고 '+rsName+' 님을 👑 대표 관리자로 등록해 실제 명부를 시작할까요?\n\n지금 데이터(샘플 회원·일정·공지·게시글·경조사·사진·장부·영수증)는 모두 삭제되며 되돌릴 수 없습니다.')) return;
+    var ns=normalize({sample:false});
+    var rm=normMember({id:uid('m'), name:rsName, role:(ROLES.indexOf(d.role)>=0?d.role:'일반회원'), isAdmin:true, isSuperAdmin:true, phone:rsPhone, pin:rsPin,
+      photo:draft.realStartPhoto||'', origin:(d.origin==='거주'?'거주':'출신'), gu:String(d.gu||'').trim(), dong:String(d.dong||'').trim(),
+      joined:todayISO(), status:'approved', consent:true, sample:false, createdAt:nowISO()});
+    ns.members.push(rm);
+    state=ns;
+    setSession(rm.id);
+    addLog('설정','🚀 실제 명부 시작', rsName+' 님을 👑 대표 관리자로 등록하고 샘플 데이터를 모두 비운 뒤 실제 명부를 시작했습니다');
+    draft.realStartPhoto='';
+    if(!save()) return;
+    ui.tab='home'; ui.memberTab='list'; ui.newsTab='notice'; ui.adminTab='dues'; ui.duesTab='overview';
+    if(state.dues.years.indexOf(currentYear())>=0) ui.duesYear=currentYear(); else ui.duesYear=state.dues.years[state.dues.years.length-1]||currentYear();
+    hideSheetNow(); curSheet=null;
+    navReset(); renderAll();
+    toast('🚀 실제 명부를 시작했습니다 · '+rsName+' 님은 👑 대표 관리자로 등록되었습니다');
+    return;
+  }
   if(fname==='role'){
     if(!requireManager()) return;
     var mr=findMember(d.id); if(!mr) return;
+    if(mr.isSuperAdmin && !isSuper()){ toast('👑 대표 관리자의 직책 변경은 👑 대표 관리자만 할 수 있습니다'); return; }
     if(ROLES.indexOf(d.role)<0) return;
     if(mr.role===d.role){ toast('이미 같은 직책입니다'); return; }
     var afterManage=memberCanManage({isAdmin:mr.isAdmin, role:d.role});
@@ -5564,6 +5837,7 @@ function handleForm(fname, form, d){
   if(fname==='pin'){
     if(!requireManager()) return;
     var mp=findMember(d.id); if(!mp) return;
+    if(mp.isSuperAdmin && !isSuper()){ toast('👑 대표 관리자의 PIN 초기화는 👑 대표 관리자만 할 수 있습니다'); return; }
     if(!validPin(d.pin)){ toast('PIN은 숫자 4자리입니다'); return; }
     mp.pin=String(d.pin);
     addLog('회원','PIN 초기화', mp.name+' ('+mp.role+') 님의 PIN을 초기화했습니다');
@@ -5923,6 +6197,9 @@ document.addEventListener('click', function(e){
 
     /* 회원 */
     case 'member-open': openMember(id); break;
+    case 'member-photo': openMemberPhoto(id); break;
+    case 'super-transfer': openSuperTransferSheet(); break;
+    case 'real-start': openRealStartSheet(); break;
     case 'member-add': openMemberForm(null, true); break;
     case 'member-clear': ui.q=''; renderAll(true); break;
     case 'member-copy': copyMemberPhone(id); break;
@@ -6022,6 +6299,8 @@ document.addEventListener('click', function(e){
 
     /* 라이트박스 */
     case 'lb-close': closeLightbox(); break;
+    case 'lb-backdrop': closeLightbox(); break;
+    case 'lb-img': break;
     case 'lb-prev': lbMove(-1); break;
     case 'lb-next': lbMove(1); break;
 
@@ -6116,8 +6395,8 @@ document.addEventListener('input', function(e){
 
 function updatePhotoUI(prevSel, btnSel, url, placeholder){
   var pv=$(prevSel);
-  if(pv) pv.innerHTML = url ? '<img src="'+url+'" alt="" style="width:100%;height:100%;object-fit:cover">' : placeholder;
-  var b=$(btnSel); if(b) b.style.display = url ? '' : 'none';
+  if(pv) pv.innerHTML = url ? '<img src="'+url+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px">' : placeholder;
+  var b=btnSel?$(btnSel):null; if(b) b.style.display = url ? '' : 'none';
 }
 function handleImageFile(file, maxDim, quality, cb){
   fileToResizedDataURL(file, maxDim, quality).then(cb, function(err){
@@ -6154,9 +6433,36 @@ document.addEventListener('change', function(e){
     handleImageFile(f, 240, 0.8, function(url){
       draft.memberPhoto=url;
       updatePhotoUI('#memberPhotoPrev','#memberPhotoRemoveBtn',url,'<span class="ph">👤</span>');
-      toast('프로필 사진을 줄여서 준비했습니다 · [수정 저장]을 누르면 저장됩니다');
+      var mf=$('#memberPhotoField'); if(mf) mf.classList.remove('field-attn');
+      toast('인물사진을 줄여서 준비했습니다 · [저장]을 누르면 저장됩니다');
     });
     t.value='';
+    return;
+  }
+  if(ch==='signup-photo'){
+    var fs1=t.files && t.files[0];
+    t.value='';
+    if(!fs1) return;
+    handleImageFile(fs1, 240, 0.8, function(url){
+      draft.signupPhoto=url;
+      updatePhotoUI('#signupPhotoPrev', null, url, '👤');
+      var sf=$('#signupPhotoField'); if(sf) sf.classList.remove('field-attn');
+      gateErr='';
+      var err=$('#gateBody .gate-err'); if(err) err.style.display='none';
+      toast('회원 인물사진을 준비했습니다 · [가입 신청하기]를 누르면 접수됩니다');
+    });
+    return;
+  }
+  if(ch==='real-start-photo'){
+    var fs2=t.files && t.files[0];
+    t.value='';
+    if(!fs2) return;
+    handleImageFile(fs2, 240, 0.8, function(url){
+      draft.realStartPhoto=url;
+      updatePhotoUI('#realStartPhotoPrev', null, url, '👤');
+      var rf=$('#realStartPhotoField'); if(rf) rf.classList.remove('field-attn');
+      toast('👑 대표 관리자 인물사진을 준비했습니다 · [샘플 비우고 실제 명부 시작]을 누르세요');
+    });
     return;
   }
   if(ch==='president-photo'){
