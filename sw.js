@@ -1,13 +1,16 @@
 /* (재)안산시부산향우회 회원관리 앱 v2.0.4 — 오프라인 서비스 워커 (외부 네트워크 요청 없음)
-   - index.html·네비게이션 요청: network-first (항상 최신 화면 시도 → 오프라인일 때만 캐시 폴백)
-   - ads.json(하단 흐르는 광고 데이터): network-first (항상 최신 광고 시도 → 오프라인일 때만 캐시 폴백)
-   - 그 밖의 같은 출처 자산(아이콘·향우회기 등): cache-first (백그라운드 갱신) */
+   - index.html(앱 첫 화면)·ads.json: network-first (항상 최신 시도 → 오프라인일 때만 캐시 폴백)
+   - 그 밖의 같은 출처 자산(법적 안내 페이지 privacy/terms/delete-account · admin · 아이콘·향우회기 등): cache-first (백그라운드 갱신)
+   - 스토어 등록용 법적 페이지 추가: 하위 페이지 이동이 앱 index 캐시를 덮어쓰지 않도록 isIndexRequest를 경로로만 판단합니다. */
 var CACHE = 'ansan-busan-v2.0.4';
 var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './ads.json',
+  './privacy.html',
+  './terms.html',
+  './delete-account.html',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
@@ -36,13 +39,8 @@ self.addEventListener('activate', function (event) {
 });
 
 function isIndexRequest(request, url) {
-  if (request.mode === 'navigate') return true;
-  var accept = '';
-  try { accept = request.headers.get('accept') || ''; } catch (e) {}
-  if (accept.indexOf('text/html') >= 0) return true;
   var scopePath = new URL('./', self.location.href).pathname;
-  if (url.pathname === scopePath || url.pathname === scopePath + 'index.html') return true;
-  return /\/index\.html$/.test(url.pathname);
+  return url.pathname === scopePath || url.pathname === scopePath + 'index.html';
 }
 
 function isAdsRequest(url) {

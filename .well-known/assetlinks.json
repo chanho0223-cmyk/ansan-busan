@@ -1,0 +1,20 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.ansanbusan.app",
+      "sha256_cert_fingerprints": [
+        "REPLACE_WITH_PLAY_APP_SIGNING_SHA256_FINGERPRINT"
+      ]
+    },
+    "_note": "PLACEHOLDER — Google Play Console에서 앱을 만든 뒤 'Play 앱 서명 키 인증서'의 SHA-256 지문을 여기에 넣으세요. 지문은 Play Console > (앱 선택) > 테스트 및 출시 > 설정 > 앱 무결성 > Play 앱 서명 키 인증서에서 확인할 수 있습니다. PWABuilder로 만든 키스토어를 직접 업로드하는 경우에는 그 업로드 키의 SHA-256 지문도 함께 배열에 추가하세요. 지문은 콜론(:)을 포함한 대문자 16진수 32쌍 형식입니다(예: AA:BB:CC:...:99). 지문을 실제 값으로 바꾸기 전까지는 Android 앱 링크(디지털 자산 링크) 연결이 인증되지 않습니다.",
+    "_package_name_note": "package_name은 PWABuilder에서 설정하는 Android 패키지 이름과 정확히 같아야 합니다. 권장값: kr.ansanbusan.app",
+    "_urls": {
+      "app": "https://chanho0223-cmyk.github.io/ansan-busan/",
+      "assetlinks": "https://chanho0223-cmyk.github.io/ansan-busan/.well-known/assetlinks.json"
+    }
+  }
+]

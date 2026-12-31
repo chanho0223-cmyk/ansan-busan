@@ -5,6 +5,7 @@
   "description": "(재)안산시부산향우회 정식 회원관리 앱 v2.0.4 — 회원명부 · 임원·역대 회장단 · 일정·행사 · 공지 · 자유게시판 · 경조사·화환 · 회비관리 · 영수증 보관함 · 👑 대표 관리자", 
   "lang": "ko",
   "dir": "ltr",
+  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

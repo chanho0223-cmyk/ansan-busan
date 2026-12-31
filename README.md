@@ -56,10 +56,20 @@
 | `assets/emblem-round.jpg` | 앱 내부 원형 엠블럼 (160×160 · index.html에 인라인 포함) |
 | `ads.json` | 하단 흐르는 광고 데이터 (초기: 빈 상태 `ads: []`) — 관리자 페이지가 내보내는 파일과 같은 형식 |
 | `admin/index.html` | PC·폰 겸용 통합 광고·관리자 페이지 (단일 HTML · 외부 CDN 0건 · 비밀번호 잠금 게이트 · 좌측 사이드바/하단 4탭 반응형) |
+| `privacy.html` | 개인정보처리방침 (Google Play 등록 필수 · 시행일 2027-01-01 · 문의 chanho0223@gmail.com) |
+| `terms.html` | 이용약관 (회원 승인·부산 거주 경력·게시물·백업 책임·탈퇴) |
+| `delete-account.html` | 회원 탈퇴 및 데이터 삭제 안내 (Google Play Data Safety 필수) |
+| `.well-known/assetlinks.json` | 디지털 자산 링크 자리표시자 (패키지 `kr.ansanbusan.app` · Play 앱 서명 SHA-256 지문을 나중에 입력) |
 | `README.md` | 이 안내 문서 |
 
 > 참고: `downloads/안산시부산향우회_회원관리.html` 은 같은 앱의 **단일 파일 오프라인 버전 v2.0.4**입니다.
 > 파일을 더블클릭해 PC·폰에서 바로 열어도 100% 동작합니다. (manifest·sw 등록 코드만 제외)
+
+> **스토어 등록 준비(2027-01-01, 앱 버전은 v2.0.4 그대로)**
+> - Google Play 등록에 필요한 법적 페이지 **`privacy.html`**(개인정보처리방침) · **`terms.html`**(이용약관) · **`delete-account.html`**(회원 탈퇴 및 데이터 삭제 안내)와 **`.well-known/assetlinks.json`**(패키지 `kr.ansanbusan.app`, SHA-256 지문 자리표시자)을 추가했습니다. 모두 버건디/크림 테마의 단일 HTML(외부 CDN 0건)입니다.
+> - `manifest.webmanifest`에 `id: "./"`만 추가(PWABuilder 권장).
+> - `sw.js`: 법적 페이지 3개를 사전 캐시 목록에 추가하고, `isIndexRequest()`를 **경로 기반**(`./`, `./index.html`)으로만 판정하도록 보정했습니다. 이제 `privacy.html`·`admin/` 같은 하위 페이지로 이동해도 앱 첫 화면(`./index.html`) 캐시를 덮어쓰지 않습니다(나머지 캐싱 동작은 그대로).
+> - 스토어 그래픽·스크린샷·등록 안내서: `downloads/ansan-busan-store/` (아이콘 512 · 피처 그래픽 1024×500 · 스크린샷 1080×1920 8장 · `등록_안내서.md`)
 
 ## 배포 방법 (GitHub Pages)
 
