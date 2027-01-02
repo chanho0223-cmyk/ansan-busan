@@ -56,7 +56,7 @@
 | `assets/emblem-round.jpg` | 앱 내부 원형 엠블럼 (160×160 · index.html에 인라인 포함) |
 | `ads.json` | 하단 흐르는 광고 데이터 (초기: 빈 상태 `ads: []`) — 관리자 페이지가 내보내는 파일과 같은 형식 |
 | `admin/index.html` | PC·폰 겸용 통합 광고·관리자 페이지 (단일 HTML · 외부 CDN 0건 · 비밀번호 잠금 게이트 · 좌측 사이드바/하단 4탭 반응형) |
-| `privacy.html` | 개인정보처리방침 (Google Play 등록 필수 · 시행일 2027-01-01 · 문의 chanho0223@gmail.com) |
+| `privacy.html` | 개인정보처리방침 (Google Play 등록 필수 · 시행일 2027-01-01 · 문의 orionapp119@gmail.com) |
 | `terms.html` | 이용약관 (회원 승인·부산 거주 경력·게시물·백업 책임·탈퇴) |
 | `delete-account.html` | 회원 탈퇴 및 데이터 삭제 안내 (Google Play Data Safety 필수) |
 | `.well-known/assetlinks.json` | 디지털 자산 링크 자리표시자 (패키지 `kr.ansanbusan.app` · Play 앱 서명 SHA-256 지문을 나중에 입력) |
